@@ -1,0 +1,50 @@
+import React from "react";
+import { FaReact, FaNodeJs } from "react-icons/fa";
+import {
+	SiMongodb,
+	SiJavascript,
+	SiPhp,
+	SiAntdesign,
+	SiChakraui,
+	SiTailwindcss,
+	SiLaravel,
+	SiAmazonaws,
+	SiMysql,
+	SiApollographql,
+} from "react-icons/si";
+import { TbBrandNextjs } from "react-icons/tb";
+import { BsWordpress, BsBootstrapFill, BsGithub } from "react-icons/bs";
+import SkillBox from "../SkillBox";
+
+const Skills = () => {
+	return (
+		<div className="w-full lg:h-screen p-2">
+			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full">
+				<p className="text-xl tracking-widest uppercase">Skills</p>
+				<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+					<SkillBox label="JavaScript" icon={<SiJavascript size={40} />} />
+					<SkillBox label="React.js" icon={<FaReact size={40} />} />
+					<SkillBox label="Node.js" icon={<FaNodeJs size={40} />} />
+					<SkillBox label="MongoDB" icon={<SiMongodb size={40} />} />
+					<SkillBox
+						label="Apollo GraphQL"
+						icon={<SiApollographql size={40} />}
+					/>
+					<SkillBox label="Next.js" icon={<TbBrandNextjs size={40} />} />
+					<SkillBox label="Ant Design" icon={<SiAntdesign size={40} />} />
+					<SkillBox label="Chakra UI" icon={<SiChakraui size={40} />} />
+					<SkillBox label="Tailwind CSS" icon={<SiTailwindcss size={40} />} />
+					<SkillBox label="Bootstrap" icon={<BsBootstrapFill size={40} />} />
+					<SkillBox label="PHP" icon={<SiPhp size={40} />} />
+					<SkillBox label="Laravel" icon={<SiLaravel size={40} />} />
+					<SkillBox label="MySQL" icon={<SiMysql size={40} />} />
+					<SkillBox label="WordPress" icon={<BsWordpress size={40} />} />
+					<SkillBox label="AWS" icon={<SiAmazonaws size={40} />} />
+					<SkillBox label="Github" icon={<BsGithub size={40} />} />
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export default Skills;
