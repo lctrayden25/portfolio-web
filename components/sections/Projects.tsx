@@ -38,7 +38,7 @@ const Projects = () => {
 								title={project?.title}
 								imgSrc={project?.imgSrc}
 								url={project?.url}
-								tags={"s"}
+								tags={""}
 							/>
 						);
 					})}
