@@ -5,7 +5,7 @@ import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 const Main = () => {
 	return (
 		<div className="w-full h-screen text-center">
-			<div className="max-w-[1024px] w-full h-full mx-auto p-2 flex justify-center items-center">
+			<div className="max-w-[1024px] w-full h-full mx-auto p-5 flex justify-center items-center">
 				<div>
 					<p className="uppercase tracking-widest text-sm text-gray-600">
 						Let's build something together

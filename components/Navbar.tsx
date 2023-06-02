@@ -40,8 +40,6 @@ const navLink: NavLink = [
 	},
 ];
 
-
-
 const Navbar = () => {
 	const [navOpen, setNavOpen] = useState<boolean>(false);
 

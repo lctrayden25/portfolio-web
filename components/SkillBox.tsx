@@ -1,6 +1,6 @@
 import React from "react";
 
-interface SkillBoxProps {
+export interface SkillBoxProps {
 	label: string;
 	icon: React.ReactNode;
 	size?: number;
