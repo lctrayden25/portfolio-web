@@ -10,9 +10,9 @@ const Main = () => {
 					<p className="uppercase tracking-widest text-sm text-gray-600">
 						{"Let's build something together"}
 					</p>
-					<h1 className="py-4 text-gray-700">{"Hi, I'm Rayden"}</h1>
+					<h1 className="py-2 md:py-4 text-gray-700">{"Hi, I'm Rayden"}</h1>
 					<h1 className="py-2 text-gray-700">{"A Web developer"}</h1>
-					<p className="p-4 max-w-[70%] md:max-w-[80%] m-auto">
+					<p className="p-4 max-w-[90%] sm:max-w-[70%] md:max-w-[80%] m-auto">
 						{
 							"I'm a web developer specializing in building exceptional digital experience"
 						}
