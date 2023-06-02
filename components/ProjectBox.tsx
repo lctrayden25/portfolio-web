@@ -27,7 +27,7 @@ const ProjectBox = ({ imgSrc, title, url, tags }: ProjectBoxProps) => {
 				<div className="pb-10 pt-2 text-white text-center">{tags}</div>
 				<Link href={url}>
 					<p className="text-center py-2 rounded-lg bg-white text-gray-700 font-bold text-lg cursor-pointer max-w-[160px] max-h-[100px] mx-auto">
-						More Info
+						{"More Info"}
 					</p>
 				</Link>
 			</div>

@@ -87,7 +87,7 @@ const Navbar = () => {
 					}
 				>
 					<div className="flex w-full items-center justify-between">
-						<h3>Rayden Li</h3>
+						<h3>{"Rayden Li"}</h3>
 						<div
 							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500"
 							onClick={onNavClick}
@@ -96,7 +96,7 @@ const Navbar = () => {
 						</div>
 					</div>
 					<div className="border-b border-gray-300 my-4">
-						<p className="py-4">Let's build something.</p>
+						<p className="py-4">{"Let's build something."}</p>
 					</div>
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
@@ -111,7 +111,7 @@ const Navbar = () => {
 							))}
 						</ul>
 						<div className="pt-40">
-							<p className="uppercase tracking-widest">Let's connect</p>
+							<p className="uppercase tracking-widest">{"Let's connect"}</p>
 							<div className="flex pt-10 gap-5">
 								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
 									<FaLinkedinIn size={25} className="" />
