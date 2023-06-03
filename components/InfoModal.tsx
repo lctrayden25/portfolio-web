@@ -1,0 +1,41 @@
+import React, { useEffect, useState } from "react";
+import { AiOutlineCloseCircle } from "react-icons/ai";
+
+interface ModalProps {
+	title?: string | undefined | null;
+	isOpen?: boolean;
+	onClose?: (data?: any) => void;
+	children?: React.ReactNode;
+}
+
+const InfoModal = ({
+	title = null,
+	isOpen = false,
+	onClose = (data?: any) => undefined,
+	children,
+}: ModalProps) => {
+	const onModalClose = () => {
+		onClose();
+	};
+
+	return isOpen ? (
+		<div className="fixed w-full h-full bg-slate-200 bg-opacity-70 top-[50%] left-[50%]  translate-x-[-50%] translate-y-[-50%]">
+			<div className="fixed w-full top-[50%] left-[50%] max-w-[400px] bg-white h-[400px] translate-x-[-50%] translate-y-[-50%] shadow-xl shadow-gray-400 rounded-xl p-8">
+				<div className="flex items-center justify-between">
+					<p>{title}</p>
+					<div
+						className="p-1 cursor-pointer hover:scale-150 ease-in duration-300"
+						onClick={onModalClose}
+					>
+						<AiOutlineCloseCircle size={20} />
+					</div>
+				</div>
+				<div className="mt-4">{children}</div>
+			</div>
+		</div>
+	) : (
+		<></>
+	);
+};
+
+export default InfoModal;

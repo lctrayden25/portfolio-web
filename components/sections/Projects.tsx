@@ -1,9 +1,12 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import swanson from "@/public/images/swanson.png";
 import campbells from "@/public/images/campbells.png";
 import ephmall from "@/public/images/ephmall.png";
 import ProjectBox from "../ProjectBox";
 import { Url } from "url";
+import InfoModal from "../InfoModal";
 
 type ProjectType = {
 	title: string;
@@ -14,7 +17,6 @@ type ProjectType = {
 }[];
 
 const Projects = () => {
-
 	const projectArr: ProjectType = [
 		{
 			title: "Swanson Cooking",
@@ -39,6 +41,14 @@ const Projects = () => {
 		},
 	];
 
+	const [isOpen, setIsOpen] = useState<boolean>(false);
+	const onClose = () => {
+		setIsOpen(false);
+	};
+	const onOpen = () => {
+		setIsOpen(true);
+	};
+
 	return (
 		<div className="w-full">
 			<div className="max-w-[1240px] mx-auto px-2 py-16">
@@ -52,11 +62,15 @@ const Projects = () => {
 								imgSrc={project?.imgSrc}
 								url={project?.url}
 								tags={""}
+								onOpen={onOpen}
 							/>
 						);
 					})}
 				</div>
 			</div>
+			<InfoModal title={"title"} onClose={onClose} isOpen={isOpen}>
+				content
+			</InfoModal>
 		</div>
 	);
 };

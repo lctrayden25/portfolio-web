@@ -6,11 +6,18 @@ import Link from "next/link";
 type ProjectBoxProps = {
 	imgSrc: string;
 	title: string;
-	url: Url | string;
+	url?: Url | string;
 	tags?: string | string[] | React.ReactNode;
+	onOpen?: (data?: any) => void;
 };
 
-const ProjectBox = ({ imgSrc, title, url, tags }: ProjectBoxProps) => {
+const ProjectBox = ({
+	imgSrc,
+	title,
+	url,
+	tags,
+	onOpen = (data?: any) => undefined,
+}: ProjectBoxProps) => {
 	return (
 		<div className="relative flex items-center justify-center h-auto w-full shadow-xl shadow-gray-400 rounded-xl p-4 group hover:bg-gradient-to-r from-[#5651e5] to-[#709dff]">
 			<Image
@@ -25,11 +32,12 @@ const ProjectBox = ({ imgSrc, title, url, tags }: ProjectBoxProps) => {
 					{title}
 				</h3>
 				<div className="pb-10 pt-2 text-white text-center">{tags}</div>
-				<Link href={url}>
-					<p className="text-center py-2 rounded-lg bg-white text-gray-700 font-bold text-lg cursor-pointer max-w-[160px] max-h-[100px] mx-auto">
-						{"More Info"}
-					</p>
-				</Link>
+				<div
+					className="text-center py-2 rounded-lg bg-white text-gray-700 font-bold text-lg cursor-pointer max-w-[160px] max-h-[100px] mx-auto"
+					onClick={onOpen}
+				>
+					{"More Info"}
+				</div>
 			</div>
 		</div>
 	);
