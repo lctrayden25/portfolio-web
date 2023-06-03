@@ -4,8 +4,9 @@ import {
 	SiMongodb,
 	SiJavascript,
 	SiPhp,
-	SiAntdesign,
-	SiChakraui,
+	// SiAntdesign,
+	// SiChakraui,
+	SiTypescript,
 	SiTailwindcss,
 	SiLaravel,
 	SiAmazonaws,
@@ -25,6 +26,7 @@ const Skills = () => {
 				<p className="text-xl tracking-widest uppercase">Skills</p>
 				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-8">
 					<SkillBox label="JavaScript" icon={<SiJavascript size={40} />} />
+					<SkillBox label="Typescript" icon={<SiTypescript size={40} />} />
 					<SkillBox label="React.js" icon={<FaReact size={40} />} />
 					<SkillBox label="Node.js" icon={<FaNodeJs size={40} />} />
 					<SkillBox label="Next.js" icon={<TbBrandNextjs size={40} />} />
@@ -40,7 +42,7 @@ const Skills = () => {
 					<SkillBox label="WooCommerce" icon={<SiWoo size={40} />} />
 					<SkillBox label="Jquery" icon={<SiJquery size={40} />} />
 					<SkillBox label="AWS" icon={<SiAmazonaws size={40} />} />
-					<SkillBox label="Ant Design" icon={<SiAntdesign size={40} />} />
+					{/* <SkillBox label="Ant Design" icon={<SiAntdesign size={40} />} /> */}
 					<SkillBox label="Tailwind CSS" icon={<SiTailwindcss size={40} />} />
 					<SkillBox label="Git" icon={<BsGit size={40} />} />
 					{/* <SkillBox label="Bootstrap" icon={<BsBootstrapFill size={40} />} /> */}

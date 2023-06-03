@@ -1,6 +1,8 @@
+"use client";
+
 import React from "react";
-import { AiOutlineMail } from "react-icons/ai";
-import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { socialLink } from "../Navbar";
+import Link from "next/link";
 
 const Main = () => {
 	return (
@@ -18,15 +20,17 @@ const Main = () => {
 						}
 					</p>
 					<div className="flex pt-10 gap-5 justify-between max-w-[300px] mx-auto items-center">
-						<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-							<FaLinkedinIn size={25} className="" />
-						</div>
-						<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-							<FaGithub size={25} className="" />
-						</div>
-						<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-							<AiOutlineMail size={25} className="" />
-						</div>
+						{socialLink?.map((link) => (
+							<Link
+								key={link?.key}
+								href={link?.href ?? "#"}
+								target={link?.href ? "_blank" : "_self"}
+							>
+								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
+									{link?.icon}
+								</div>
+							</Link>
+						))}
 					</div>
 				</div>
 			</div>

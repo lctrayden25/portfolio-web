@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import contact from "@/public/images/contact.jpeg";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { AiOutlineMail } from "react-icons/ai";
+import { HiOutlineChevronDoubleUp } from "react-icons/hi";
+import Link from "next/link";
+import { socialLink } from "../Navbar";
 
 const Contact = () => {
 	return (
@@ -33,15 +36,17 @@ const Contact = () => {
 								</p>
 							</div>
 							<div className="flex gap-5 py-4 items-center">
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-									<FaLinkedinIn size={25} className="" />
-								</div>
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-									<FaGithub size={25} className="" />
-								</div>
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-									<AiOutlineMail size={25} className="" />
-								</div>
+								{socialLink?.map((link) => (
+									<Link
+										key={link?.key}
+										href={link?.href}
+										target={link?.href ? "_blank" : "_self"}
+									>
+										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
+											{link?.icon}
+										</div>
+									</Link>
+								))}
 							</div>
 						</div>
 					</div>
@@ -105,6 +110,16 @@ const Contact = () => {
 								</form>
 							</div>
 						</div>
+					</div>
+				</div>
+				<div
+					className="flex justify-center py-12"
+					onClick={() => {
+						window.scrollTo(0, 0);
+					}}
+				>
+					<div className="rounded-full shadow-lg shadow-gray-400 p-4 cursor-pointer hover:scale-110 ease-in duration-300">
+						<HiOutlineChevronDoubleUp size={30} />
 					</div>
 				</div>
 			</div>

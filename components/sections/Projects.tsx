@@ -3,26 +3,39 @@ import swanson from "@/public/images/swanson.png";
 import campbells from "@/public/images/campbells.png";
 import ephmall from "@/public/images/ephmall.png";
 import ProjectBox from "../ProjectBox";
+import { Url } from "url";
+
+type ProjectType = {
+	title: string;
+	imgSrc: string;
+	url: Url | string;
+	tags: string | string[];
+	key: string;
+}[];
 
 const Projects = () => {
-	const projectArr = [
+
+	const projectArr: ProjectType = [
 		{
 			title: "Swanson Cooking",
 			imgSrc: swanson.src,
-			url: "#",
+			url: "",
 			tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
+			key: "swansoncooking",
 		},
 		{
 			title: "Campbells Kitchen",
 			imgSrc: campbells.src,
-			url: "#",
+			url: "",
 			tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
+			key: "campbellskitchen",
 		},
 		{
 			title: "Ephmall",
 			imgSrc: ephmall.src,
-			url: "#",
+			url: "",
 			tags: ["PHP", "WooCommerece", "MySQL", "Bootstrap", "Jquery"],
+			key: "ephmall",
 		},
 	];
 

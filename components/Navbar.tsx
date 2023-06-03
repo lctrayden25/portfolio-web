@@ -2,7 +2,7 @@
 
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
-import React, { Key, useState } from "react";
+import React, { Key, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 
@@ -10,6 +10,12 @@ type NavLink = {
 	label: String;
 	url: Url;
 	key: Key;
+}[];
+
+export type SocialLink = {
+	icon: React.ReactNode;
+	href: Url | string;
+	key: string;
 }[];
 
 const navLink: NavLink = [
@@ -40,15 +46,42 @@ const navLink: NavLink = [
 	},
 ];
 
+export const socialLink: SocialLink = [
+	{
+		icon: <FaLinkedinIn size={25} />,
+		href: "https://www.linkedin.com/in/rayden-li-52374b1b3/?originalSubdomain=hk",
+		key: "linkedin",
+	},
+	{
+		icon: <FaGithub size={25} />,
+		href: "https://github.com/lctrayden25",
+		key: "github",
+	},
+	{
+		icon: <AiOutlineMail size={25} />,
+		href: "",
+		key: "mail",
+	},
+];
+
 const Navbar = () => {
 	const [navOpen, setNavOpen] = useState<boolean>(false);
+	const [shadow, setShadow] = useState(false);
 
 	const onNavClick = () => {
 		setNavOpen(!navOpen);
 	};
 
+	useEffect(() => {
+		const handlShadow = () => {
+			window.screenY > 90 ? setShadow(true) : setShadow(false);
+		};
+
+		window.addEventListener("scroll", handlShadow);
+	}, [shadow]);
+
 	return (
-		<div className="fixed w-full h-20 shadow-xl z-[100]">
+		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[100]`}>
 			<div className="flex justify-between items-center w-full h-full px-5 2xl:px-16">
 				<h3>Rayden Li</h3>
 				<div>
@@ -113,15 +146,17 @@ const Navbar = () => {
 						<div className="pt-40">
 							<p className="uppercase tracking-widest">{"Let's connect"}</p>
 							<div className="flex pt-10 gap-5">
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-									<FaLinkedinIn size={25} className="" />
-								</div>
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-									<FaGithub size={25} className="" />
-								</div>
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
-									<AiOutlineMail size={25} className="" />
-								</div>
+								{socialLink?.map((link) => (
+									<Link
+										key={link?.key}
+										href={link?.href}
+										target={link?.href ? "_blank" : "_self"}
+									>
+										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
+											{link?.icon}
+										</div>
+									</Link>
+								))}
 							</div>
 						</div>
 					</div>
