@@ -21,7 +21,7 @@ import SkillBox from "../SkillBox";
 
 const Skills = () => {
 	return (
-		<div className="w-full lg:h-screen p-5">
+		<div id="skills" className="w-full lg:h-screen p-5">
 			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full">
 				<p className="text-xl tracking-widest uppercase">Skills</p>
 				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-8">

@@ -9,7 +9,7 @@ import { socialLink } from "../Navbar";
 
 const Contact = () => {
 	return (
-		<div className="w-full lg:h-screen">
+		<div id="contact" className="w-full lg:h-screen">
 			<div className="max-w-[1240px] m-auto px-2 py-16 w-full">
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					{"Contact"}
@@ -56,7 +56,7 @@ const Contact = () => {
 						<div className="p-4">
 							<div className="p-4">
 								<form
-									action="https://getform.io/f/08ebcd37-f5b5-45be-8c13-714f011ce060"
+									// action="https://getform.io/f/08ebcd37-f5b5-45be-8c13-714f011ce060"
 									method="POST"
 									encType="multipart/form-data"
 								>

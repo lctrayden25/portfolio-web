@@ -21,27 +21,27 @@ export type SocialLink = {
 const navLink: NavLink = [
 	{
 		label: "Home",
-		url: "#",
+		url: "/",
 		key: "home",
 	},
 	{
 		label: "About",
-		url: "#",
+		url: "#about",
 		key: "about",
 	},
 	{
 		label: "Skills",
-		url: "#",
+		url: "#skills",
 		key: "skills",
 	},
 	{
 		label: "Projects",
-		url: "#",
+		url: "#projects",
 		key: "project",
 	},
 	{
 		label: "Contact",
-		url: "#",
+		url: "#contact",
 		key: "contact",
 	},
 ];
