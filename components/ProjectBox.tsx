@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Ref } from "react";
 import { Url } from "url";
 import Image from "next/image";
 import Link from "next/link";

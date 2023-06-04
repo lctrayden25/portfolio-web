@@ -1,16 +1,55 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import contact from "@/public/images/contact.jpeg";
 import { HiOutlineChevronDoubleUp } from "react-icons/hi";
 import Link from "next/link";
 import { socialLink } from "../Navbar";
+import emailjs from "@emailjs/browser";
+
+type ContactForm = {
+	name: string;
+	phone: string;
+	subject: string;
+	message: string;
+	email: string;
+};
 
 const Contact = () => {
+	const formRef = useRef(null);
+	const [contactForm, setContactForm] = useState<ContactForm>({
+		name: "",
+		phone: "",
+		subject: "",
+		message: "",
+		email: "",
+	});
+
+	const handleFormChange = (e: any) => {
+		const { name, value } = e.target;
+		setContactForm({
+			...contactForm,
+			[name]: value,
+		});
+	};
+
+	const onContactSubmit = async (e: any) => {
+		e.preventDefault();
+
+		const res = await emailjs.sendForm(
+			process.env.NEXT_PUBLIC_CONTACT_FORM_SERVICE_ID as any,
+			process.env.NEXT_PUBLIC_CONTACT_TEMPLATE_FORM_ID as any,
+			formRef?.current as any,
+			process.env.NEXT_PUBLIC_CONTACT_PUBLIC_KEY
+		);
+
+		console.log(res);
+	};
+
 	return (
 		<div id="contact" className="w-full lg:h-screen">
-			<div className="max-w-[1240px] m-auto px-2 py-16 w-full">
+			<div className="max-w-[1240px] m-auto px-5 py-16 w-full">
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					{"Contact"}
 				</p>
@@ -59,6 +98,8 @@ const Contact = () => {
 									// action="https://getform.io/f/08ebcd37-f5b5-45be-8c13-714f011ce060"
 									method="POST"
 									encType="multipart/form-data"
+									ref={formRef}
+									onSubmit={onContactSubmit}
 								>
 									<div className="grid md:grid-cols-2 gap-4 w-full py-2">
 										<div className="flex flex-col">
@@ -67,6 +108,9 @@ const Contact = () => {
 												className="border-2 rounded-lg p-3 flex border-gray-300"
 												type="text"
 												name="name"
+												onChange={handleFormChange}
+												value={contactForm.name}
+												placeholder="Enter your name"
 											/>
 										</div>
 										<div className="flex flex-col">
@@ -77,6 +121,9 @@ const Contact = () => {
 												className="border-2 rounded-lg p-3 flex border-gray-300"
 												type="text"
 												name="phone"
+												onChange={handleFormChange}
+												value={contactForm.phone}
+												placeholder="Enter your phone number"
 											/>
 										</div>
 									</div>
@@ -86,6 +133,9 @@ const Contact = () => {
 											className="border-2 rounded-lg p-3 flex border-gray-300"
 											type="email"
 											name="email"
+											onChange={handleFormChange}
+											value={contactForm.email}
+											placeholder="Enter your email"
 										/>
 									</div>
 									<div className="flex flex-col py-2">
@@ -94,6 +144,9 @@ const Contact = () => {
 											className="border-2 rounded-lg p-3 flex border-gray-300"
 											type="text"
 											name="subject"
+											onChange={handleFormChange}
+											value={contactForm.subject}
+											placeholder="Enter the email subject"
 										/>
 									</div>
 									<div className="flex flex-col py-2">
@@ -102,6 +155,9 @@ const Contact = () => {
 											className="border-2 rounded-lg p-3 border-gray-300"
 											rows={10}
 											name="message"
+											onChange={handleFormChange}
+											value={contactForm.message}
+											placeholder="Let's talk..."
 										></textarea>
 									</div>
 									<button className="w-full p-4 text-gray-100 mt-4">

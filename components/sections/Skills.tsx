@@ -23,7 +23,8 @@ const Skills = () => {
 	return (
 		<div id="skills" className="w-full lg:h-screen p-5">
 			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full">
-				<p className="text-xl tracking-widest uppercase">Skills</p>
+				<p className="text-xl tracking-widest uppercase text-[#5651e5]">Skills</p>
+				<h2 className="py-4">{"What I Use"}</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-8">
 					<SkillBox label="JavaScript" icon={<SiJavascript size={40} />} />
 					<SkillBox label="Typescript" icon={<SiTypescript size={40} />} />

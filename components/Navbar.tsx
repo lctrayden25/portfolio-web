@@ -19,11 +19,11 @@ export type SocialLink = {
 }[];
 
 const navLink: NavLink = [
-	{
-		label: "Home",
-		url: "/",
-		key: "home",
-	},
+	// {
+	// 	label: "Home",
+	// 	url: "/",
+	// 	key: "home",
+	// },
 	{
 		label: "About",
 		url: "#about",
@@ -91,6 +91,7 @@ const Navbar = () => {
 								key={link?.key}
 								href={link?.url}
 								className="ml-10 text-sm uppercase"
+								onClick={() => alert("hi")}
 							>
 								{link?.label}
 							</Link>
