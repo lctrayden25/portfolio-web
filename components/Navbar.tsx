@@ -26,22 +26,22 @@ const navLink: NavLink = [
 	// },
 	{
 		label: "About",
-		url: "#about",
+		url: "/#about",
 		key: "about",
 	},
 	{
 		label: "Skills",
-		url: "#skills",
+		url: "/#skills",
 		key: "skills",
 	},
 	{
 		label: "Projects",
-		url: "#projects",
+		url: "/#projects",
 		key: "project",
 	},
 	{
 		label: "Contact",
-		url: "#contact",
+		url: "/#contact",
 		key: "contact",
 	},
 ];
@@ -72,6 +72,10 @@ const Navbar = () => {
 		setNavOpen(!navOpen);
 	};
 
+	const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+		e.preventDefault();
+	};
+
 	useEffect(() => {
 		const handlShadow = () => {
 			window.screenY > 90 ? setShadow(true) : setShadow(false);
@@ -81,7 +85,11 @@ const Navbar = () => {
 	}, [shadow]);
 
 	return (
-		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[100]`}>
+		<div
+			className={`fixed w-full h-20 ${
+				shadow ? "shadow-xl" : ""
+			} z-[100] backdrop-blur-sm`}
+		>
 			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
 				<h3>Rayden Li</h3>
 				<div>
@@ -91,6 +99,7 @@ const Navbar = () => {
 								key={link?.key}
 								href={link?.url}
 								className="ml-10 text-sm uppercase"
+								// onClick={handleScroll}			
 							>
 								{link?.label}
 							</Link>
@@ -129,7 +138,9 @@ const Navbar = () => {
 						</div>
 					</div>
 					<div className="border-b border-gray-300 my-4">
-						<p className="py-4">{"Let's build something."}</p>
+						<p className="py-4 tracking-wider">
+							{"Let's build something together."}
+						</p>
 					</div>
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
@@ -138,6 +149,7 @@ const Navbar = () => {
 									key={link?.key}
 									href={link?.url}
 									className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500"
+									// onClick={handleScroll}
 								>
 									{link?.label}
 								</Link>
@@ -150,7 +162,7 @@ const Navbar = () => {
 									<Link
 										key={link?.key}
 										href={link?.href}
-										target={link?.href ? "_blank" : "_self"}
+										target={link?.href ? "_blank" : "_self"}	
 									>
 										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
 											{link?.icon}
