@@ -29,7 +29,7 @@ const Skills = () => {
 				<h2 className="py-4">{"What I Use"}</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-8">
 					<SkillBox label="JavaScript" icon={<SiJavascript size={40} />} />
-					<SkillBox label="TypeSript" icon={<SiTypescript size={40} />} />
+					<SkillBox label="TypeScript" icon={<SiTypescript size={40} />} />
 					<SkillBox label="React.js" icon={<FaReact size={40} />} />
 					<SkillBox label="Node.js" icon={<FaNodeJs size={40} />} />
 					<SkillBox label="Next.js" icon={<TbBrandNextjs size={40} />} />
