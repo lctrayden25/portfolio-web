@@ -1,21 +1,17 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import swanson from "@/public/images/swanson.png";
-import campbells from "@/public/images/campbells.png";
-import ephmall from "@/public/images/ephmall.png";
-import orientalPatron from "@/public/images/oriental-patron.png";
-import hectoron from "@/public/images/hectoron.png";
-import charityToday from "@/public/images/charity-today.png";
 import ProjectBox from "../ProjectBox";
 import { Url } from "url";
 import InfoModal from "../InfoModal";
+import SkillTag from "../SkillTag";
+import { projectData } from "@/utils/dataset";
 
 type ProjectType = {
 	title: string;
 	imgSrc: string;
 	url: Url | string;
-	tags: string | string[];
+	tags: string[] | [string];
 	key: string;
 }[];
 
@@ -25,50 +21,7 @@ const Projects = () => {
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	const projectArr: ProjectType = useMemo(() => {
-		return [
-			{
-				title: "Charity Today",
-				imgSrc: charityToday.src,
-				url: "",
-				tags: ["React.js", "Next.js", "Apollo GraphQL", "Ant Design"],
-				key: "charityToday",
-			},
-			{
-				title: "Ephmall",
-				imgSrc: ephmall.src,
-				url: "",
-				tags: ["PHP", "WooCommerece", "MySQL", "Bootstrap", "Jquery"],
-				key: "ephmall",
-			},
-			{
-				title: "Campbells Kitchen",
-				imgSrc: campbells.src,
-				url: "",
-				tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
-				key: "campbellskitchen",
-			},
-			{
-				title: "Swanson Cooking",
-				imgSrc: swanson.src,
-				url: "",
-				tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
-				key: "swansoncooking",
-			},
-			{
-				title: "Hectoron",
-				imgSrc: hectoron.src,
-				url: "",
-				tags: ["PHP", "Jquery", "JavaScript"],
-				key: "hectoron",
-			},
-			{
-				title: "Oriental Patron",
-				imgSrc: orientalPatron.src,
-				url: "",
-				tags: ["PHP", "Laravel", "Bootstrap", "Jquery"],
-				key: "orientalPatron",
-			},
-		];
+		return projectData;
 	}, []);
 
 	const onClose = () => {
@@ -101,7 +54,6 @@ const Projects = () => {
 								title={project?.title}
 								imgSrc={project?.imgSrc}
 								url={project?.url}
-								tags={""}
 								onOpen={() => onOpen(project?.key)}
 							/>
 						);
@@ -109,7 +61,10 @@ const Projects = () => {
 				</div>
 			</div>
 			<InfoModal title={info?.[0]?.title} onClose={onClose} isOpen={isOpen}>
-				{info && info?.[0]?.title}
+				<div className="flex gap-5 items-center flex-wrap">
+					{info &&
+						info?.[0]?.tags?.map((tag) => <SkillTag key={tag} skill={tag} />)}
+				</div>
 			</InfoModal>
 		</div>
 	);
