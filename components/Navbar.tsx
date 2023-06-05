@@ -91,7 +91,6 @@ const Navbar = () => {
 								key={link?.key}
 								href={link?.url}
 								className="ml-10 text-sm uppercase"
-								onClick={() => alert("hi")}
 							>
 								{link?.label}
 							</Link>
