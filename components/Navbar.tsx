@@ -99,7 +99,7 @@ const Navbar = () => {
 								key={link?.key}
 								href={link?.url}
 								className="ml-10 text-sm uppercase"
-								// onClick={handleScroll}			
+								// onClick={handleScroll}
 							>
 								{link?.label}
 							</Link>
@@ -117,15 +117,15 @@ const Navbar = () => {
 			<div
 				className={
 					navOpen
-						? "fixed left-0 top-0 w-full h-screen bg-black/60 md:hidden"
+						? "fixed left-0 top-0 w-full h-screen md:hidden"
 						: ""
 				}
 			>
 				<div
 					className={
 						navOpen
-							? `fixed left-0 top-0 w-[75%] sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500`
-							: "fixed left-[-100%] top-0 w-[75%] sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500"
+							? `fixed left-0 top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500 opacity-100`
+							: "fixed left-[-100%] top-[-100%] w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500 opacity-0"
 					}
 				>
 					<div className="flex w-full items-center justify-between">
@@ -162,7 +162,7 @@ const Navbar = () => {
 									<Link
 										key={link?.key}
 										href={link?.href}
-										target={link?.href ? "_blank" : "_self"}	
+										target={link?.href ? "_blank" : "_self"}
 									>
 										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
 											{link?.icon}
