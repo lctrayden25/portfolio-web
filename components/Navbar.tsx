@@ -82,7 +82,7 @@ const Navbar = () => {
 
 	return (
 		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[100]`}>
-			<div className="flex justify-between items-center w-full h-full px-5 2xl:px-16">
+			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
 				<h3>Rayden Li</h3>
 				<div>
 					<ul className="hidden md:flex">

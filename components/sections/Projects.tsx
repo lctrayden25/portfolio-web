@@ -4,6 +4,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import swanson from "@/public/images/swanson.png";
 import campbells from "@/public/images/campbells.png";
 import ephmall from "@/public/images/ephmall.png";
+import orientalPatron from "@/public/images/oriental-patron.png";
+import hectoron from "@/public/images/hectoron.png";
+import charityToday from "@/public/images/charity-today.png";
 import ProjectBox from "../ProjectBox";
 import { Url } from "url";
 import InfoModal from "../InfoModal";
@@ -24,11 +27,18 @@ const Projects = () => {
 	const projectArr: ProjectType = useMemo(() => {
 		return [
 			{
-				title: "Swanson Cooking",
-				imgSrc: swanson.src,
+				title: "Charity Today",
+				imgSrc: charityToday.src,
 				url: "",
-				tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
-				key: "swansoncooking",
+				tags: ["React.js", "Next.js", "Apollo GraphQL", "Ant Design"],
+				key: "charityToday",
+			},
+			{
+				title: "Ephmall",
+				imgSrc: ephmall.src,
+				url: "",
+				tags: ["PHP", "WooCommerece", "MySQL", "Bootstrap", "Jquery"],
+				key: "ephmall",
 			},
 			{
 				title: "Campbells Kitchen",
@@ -38,11 +48,25 @@ const Projects = () => {
 				key: "campbellskitchen",
 			},
 			{
-				title: "Ephmall",
-				imgSrc: ephmall.src,
+				title: "Swanson Cooking",
+				imgSrc: swanson.src,
 				url: "",
-				tags: ["PHP", "WooCommerece", "MySQL", "Bootstrap", "Jquery"],
-				key: "ephmall",
+				tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
+				key: "swansoncooking",
+			},
+			{
+				title: "Hectoron",
+				imgSrc: hectoron.src,
+				url: "",
+				tags: ["PHP", "Jquery", "JavaScript"],
+				key: "hectoron",
+			},
+			{
+				title: "Oriental Patron",
+				imgSrc: orientalPatron.src,
+				url: "",
+				tags: ["PHP", "Laravel", "Bootstrap", "Jquery"],
+				key: "orientalPatron",
 			},
 		];
 	}, []);
@@ -65,7 +89,9 @@ const Projects = () => {
 	return (
 		<div id="projects" className="w-full">
 			<div className="max-w-[1240px] mx-auto px-5 py-16">
-				<p className="text-xl tracking-widest uppercase text-[#5651e5]">{"Projects"}</p>
+				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
+					{"Projects"}
+				</p>
 				<h2 className="py-4">{"What I've Bulit"}</h2>
 				<div className="grid md:grid-cols-2 gap-8">
 					{projectArr?.map((project) => {
