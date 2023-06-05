@@ -59,7 +59,7 @@ export const socialLink: SocialLink = [
 	},
 	{
 		icon: <AiOutlineMail size={25} />,
-		href: "",
+		href: "mailto:raydentao25@gmail.com",
 		key: "mail",
 	},
 ];
