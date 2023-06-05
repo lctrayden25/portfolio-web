@@ -72,8 +72,8 @@ const Navbar = () => {
 		setNavOpen(!navOpen);
 	};
 
-	const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-		e.preventDefault();
+	const onLinkClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+		setNavOpen(!navOpen);
 	};
 
 	useEffect(() => {
@@ -149,7 +149,7 @@ const Navbar = () => {
 									key={link?.key}
 									href={link?.url}
 									className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500"
-									// onClick={handleScroll}
+									onClick={onLinkClick}
 								>
 									{link?.label}
 								</Link>
