@@ -12,6 +12,7 @@ export const projectData = [
 		url: "",
 		tags: [
 			"Content Management System",
+			"TypeScript",
 			"React.js",
 			"Next.js",
 			"Apollo GraphQL",
@@ -30,7 +31,7 @@ export const projectData = [
 		title: "Campbells Kitchen",
 		imgSrc: campbells.src,
 		url: "",
-		tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
+		tags: ["PHP", "WordPress", "MySQL", "JavaScript", "GSAP"],
 		key: "campbellskitchen",
 	},
 	{
