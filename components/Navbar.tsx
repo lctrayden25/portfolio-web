@@ -91,7 +91,7 @@ const Navbar = () => {
 			} z-[100] backdrop-blur-sm`}
 		>
 			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
-				<h3>Rayden Li</h3>
+				<h3 className="text-lg font-mono">{"Rayden Li"}</h3>
 				<div>
 					<ul className="hidden md:flex">
 						{navLink?.map((link) => (
@@ -116,9 +116,7 @@ const Navbar = () => {
 
 			<div
 				className={
-					navOpen
-						? "fixed left-0 top-0 w-full h-screen md:hidden"
-						: ""
+					navOpen ? "fixed left-0 top-0 w-full h-screen md:hidden" : ""
 				}
 			>
 				<div
@@ -129,7 +127,7 @@ const Navbar = () => {
 					}
 				>
 					<div className="flex w-full items-center justify-between">
-						<h3>{"Rayden Li"}</h3>
+						<h3 className="text-lg font-mono">{"Rayden Li"}</h3>
 						<div
 							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500"
 							onClick={onNavClick}

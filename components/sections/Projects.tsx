@@ -12,6 +12,7 @@ type ProjectType = {
 	imgSrc: string;
 	url: Url | string;
 	tags: string[] | [string];
+	descriptions: string[]
 	key: string;
 }[];
 
@@ -61,9 +62,16 @@ const Projects = () => {
 				</div>
 			</div>
 			<InfoModal title={info?.[0]?.title} onClose={onClose} isOpen={isOpen}>
-				<div className="flex gap-5 items-center flex-wrap">
-					{info &&
-						info?.[0]?.tags?.map((tag) => <SkillTag key={tag} skill={tag} />)}
+				<div className="flex flex-col gap-4">
+					<div className="flex gap-5 items-center flex-wrap">
+						{info &&
+							info?.[0]?.tags?.map((tag) => <SkillTag key={tag} skill={tag} />)}
+					</div>
+					<ul className="flex flex-col gap-5 mt-5 list-disc px-5">
+						{info?.[0]?.descriptions?.map((desc, index) => {
+							return <li key={index}>{desc}</li>
+						})}
+					</ul>
 				</div>
 			</InfoModal>
 		</div>
