@@ -67,7 +67,7 @@ const Projects = () => {
 						{info &&
 							info?.[0]?.tags?.map((tag) => <SkillTag key={tag} skill={tag} />)}
 					</div>
-					<ul className="flex flex-col gap-5 mt-5 list-disc px-5">
+					<ul className="flex flex-col gap-5 mt-5 list-disc px-5 pr-0">
 						{info?.[0]?.descriptions?.map((desc, index) => {
 							return <li key={index}>{desc}</li>
 						})}
