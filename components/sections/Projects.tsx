@@ -12,7 +12,7 @@ type ProjectType = {
 	imgSrc: string;
 	url: Url | string;
 	tags: string[] | [string];
-	descriptions: string[]
+	descriptions: string[];
 	key: string;
 }[];
 
@@ -36,7 +36,7 @@ const Projects = () => {
 
 	useEffect(() => {
 		if (projectKey) {
-			setInfo(projectArr?.filter((pj) => pj?.key === projectKey) as any);
+			setInfo(projectArr?.filter((pj) => pj?.key === projectKey));
 		}
 	}, [projectArr, projectKey]);
 
@@ -69,7 +69,7 @@ const Projects = () => {
 					</div>
 					<ul className="flex flex-col gap-5 mt-5 list-disc px-5 pr-0">
 						{info?.[0]?.descriptions?.map((desc, index) => {
-							return <li key={index}>{desc}</li>
+							return <li key={index}>{desc}</li>;
 						})}
 					</ul>
 				</div>
