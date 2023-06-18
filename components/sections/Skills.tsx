@@ -16,7 +16,7 @@ import {
 	SiJquery,
 } from "react-icons/si";
 import { TbBrandNextjs } from "react-icons/tb";
-import { BsWordpress, BsBootstrapFill, BsGithub, BsGit } from "react-icons/bs";
+import { BsWordpress, BsGit } from "react-icons/bs";
 import SkillBox from "../SkillBox";
 
 const Skills = () => {
@@ -43,7 +43,7 @@ const Skills = () => {
 					<SkillBox label="Laravel" icon={<SiLaravel size={40} />} />
 					<SkillBox label="WordPress" icon={<BsWordpress size={40} />} />
 					<SkillBox label="WooCommerce" icon={<SiWoo size={40} />} />
-					<SkillBox label="Jquery" icon={<SiJquery size={40} />} />
+					<SkillBox label="jQuery" icon={<SiJquery size={40} />} />
 					<SkillBox label="AWS" icon={<SiAmazonaws size={40} />} />
 					{/* <SkillBox label="Ant Design" icon={<SiAntdesign size={40} />} /> */}
 					<SkillBox label="Tailwind CSS" icon={<SiTailwindcss size={40} />} />

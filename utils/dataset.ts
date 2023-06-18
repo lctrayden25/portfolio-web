@@ -18,6 +18,7 @@ export const projectData = [
 			"Apollo GraphQL",
 			"Ant Design",
 		],
+		descriptions: [""],
 		key: "charityToday",
 	},
 	{
@@ -25,6 +26,7 @@ export const projectData = [
 		imgSrc: ephmall.src,
 		url: "",
 		tags: ["PHP", "WooCommerece", "MySQL", "Bootstrap", "Jquery"],
+		descriptions: [],
 		key: "ephmall",
 	},
 	{
@@ -32,6 +34,7 @@ export const projectData = [
 		imgSrc: campbells.src,
 		url: "",
 		tags: ["PHP", "WordPress", "MySQL", "JavaScript", "GSAP"],
+		descriptions: [],
 		key: "campbellskitchen",
 	},
 	{
@@ -39,20 +42,23 @@ export const projectData = [
 		imgSrc: swanson.src,
 		url: "",
 		tags: ["PHP", "WordPress", "MySQL", "JavaScript"],
+		descriptions: [],
 		key: "swansoncooking",
 	},
 	{
 		title: "Hectoron",
 		imgSrc: hectoron.src,
 		url: "",
-		tags: ["PHP", "Jquery", "JavaScript"],
+		tags: ["PHP", "jQuery", "JavaScript"],
+		descriptions: [],
 		key: "hectoron",
 	},
 	{
 		title: "Oriental Patron",
 		imgSrc: orientalPatron.src,
 		url: "",
-		tags: ["PHP", "Laravel", "Bootstrap", "Jquery"],
+		tags: ["PHP", "Laravel", "Bootstrap", "jQuery"],
+		descriptions: [],
 		key: "orientalPatron",
 	},
 ];

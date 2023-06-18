@@ -125,7 +125,7 @@ const Navbar = () => {
 					className={
 						navOpen
 							? `fixed left-0 top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500 opacity-100`
-							: "fixed left-[-100%] top-[-100%] w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500 opacity-0"
+							: "fixed left-[-100%] top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500 opacity-0"
 					}
 				>
 					<div className="flex w-full items-center justify-between">
