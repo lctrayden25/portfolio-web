@@ -126,7 +126,7 @@ const Navbar = () => {
 							: "fixed left-[-100%] top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-500 opacity-0"
 					}
 				>
-					<div className="flex w-full items-center justify-between">
+					<div className="flex w-full items-center justify-between border-b border-gray-300 py-5">
 						<h3 className="text-lg font-mono">{"Rayden Li"}</h3>
 						<div
 							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500"
@@ -135,11 +135,11 @@ const Navbar = () => {
 							<AiOutlineClose size={25} />
 						</div>
 					</div>
-					<div className="border-b border-gray-300 my-4">
+					{/* <div className="border-b border-gray-300 my-4">
 						<p className="py-4  font-mono">
 							{"Let's build something together."}
 						</p>
-					</div>
+					</div> */}
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
 							{navLink?.map((link) => (
