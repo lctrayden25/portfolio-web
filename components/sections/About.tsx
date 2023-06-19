@@ -9,12 +9,12 @@ const About = () => {
 		<div id="about" className="w-full h-screen text-center">
 			<div className="max-w-[1024px] w-full h-full mx-auto p-5 flex justify-center items-center">
 				<div>
-					<p className="uppercase tracking-widest text-sm text-gray-600">
+					<p className="uppercase tracking-widest text-sm text-gray-600 font-mono">
 						{"Let's build something together"}
 					</p>
 					<h1 className="py-2 md:py-4 text-gray-700">{"Hi, I'm "}<span className="text-[#5651e5]">{"Rayden"}</span></h1>
 					<h1 className="py-2 text-gray-700">{"A Web developer"}</h1>
-					<p className="p-2 lg:p-4 max-w-[90%] sm:max-w-[70%] md:max-w-[8s0%] m-auto">
+					<p className="p-2 lg:p-4 max-w-[90%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono">
 						{
 							"I'm a web developer specializing in building exceptional digital experience"
 						}

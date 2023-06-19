@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 export default function Home() {
 	return (
 		<>
-			<Navbar />
 			<About />
 			<Skills />
 			<Projects />

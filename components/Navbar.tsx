@@ -136,7 +136,7 @@ const Navbar = () => {
 						</div>
 					</div>
 					<div className="border-b border-gray-300 my-4">
-						<p className="py-4 tracking-wider">
+						<p className="py-4  font-mono">
 							{"Let's build something together."}
 						</p>
 					</div>
