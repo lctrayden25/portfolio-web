@@ -21,9 +21,9 @@ export default function RootLayout({
 		<html lang="en">
 			<body className={inter.className}>
 				<FramerMotionProvider>
-					<Navbar />
+					{/* <Navbar /> */}
 					{children}
-					<Footer />
+					{/* <Footer /> */}
 				</FramerMotionProvider>
 			</body>
 		</html>

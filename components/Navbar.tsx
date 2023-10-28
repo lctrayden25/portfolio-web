@@ -91,14 +91,19 @@ const Navbar = () => {
 			} z-[100] backdrop-blur-sm`}
 		>
 			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
-				<h3 className="text-lg font-mono">{"Rayden Li"}</h3>
+				<h3
+					className="text-2xl font-mono cursor-pointer hover:scale-110 transition-all"
+					onClick={() => window.scroll(0, 0)}
+				>
+					{"Rayden's web"}
+				</h3>
 				<div>
 					<ul className="hidden md:flex">
 						{navLink?.map((link) => (
 							<Link
 								key={link?.key}
 								href={link?.url}
-								className="ml-10 text-sm uppercase"
+								className="ml-10 text-md uppercase font-semibold hover:underline"
 								// onClick={handleScroll}
 							>
 								{link?.label}

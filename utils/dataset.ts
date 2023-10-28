@@ -71,7 +71,7 @@ export const projectData = [
 		title: "Oriental Patron",
 		imgSrc: orientalPatron.src,
 		url: "",
-		tags: ["PHP", "Laravel", "Bootstrap", "jQuery"],
+		tags: ["PHP", "Laravel", "Bootstrap", "jQuery", "MySQL"],
 		descriptions: [
 			"Responsive fullstack web development of Oriental Patron.",
 			"Php Laraval as backend and Twill as CMS for client managing content",
