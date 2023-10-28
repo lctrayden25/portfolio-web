@@ -39,11 +39,11 @@ const navLink: NavLink = [
 		url: "/#projects",
 		key: "project",
 	},
-	{
-		label: "Contact",
-		url: "/#contact",
-		key: "contact",
-	},
+	// {
+	// 	label: "Contact",
+	// 	url: "/#contact",
+	// 	key: "contact",
+	// },
 ];
 
 export const socialLink: SocialLink = [
