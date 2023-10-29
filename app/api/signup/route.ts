@@ -35,9 +35,3 @@ export const POST = async (req: NextRequest, res: NextResponse) => {
 		status: 200,
 	});
 };
-
-export const GET = async (req: Request, res: NextResponse) => {
-	return new NextResponse(JSON.stringify({ message: "Get ok" }), {
-		status: 200,
-	});
-};
