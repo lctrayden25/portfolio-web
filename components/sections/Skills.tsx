@@ -17,9 +17,9 @@ import {
 } from "react-icons/si";
 import { TbBrandNextjs } from "react-icons/tb";
 import { BsWordpress, BsGit } from "react-icons/bs";
-import SkillBox from "../SkillBox";
+import SkillBox, { SkillBoxProps } from "../SkillBox";
 
-const data = [
+const data: SkillBoxProps[] = [
 	{
 		label: "JavaScript",
 		icon: <SiJavascript size={40} />,
@@ -94,7 +94,7 @@ const Skills = () => {
 					Skills
 				</p>
 				<h2 className="py-4">{"What I Use"}</h2>
-				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-8">
+				<div className="grid grid-cols-2 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
 					{data?.map((skill) => (
 						<SkillBox
 							key={skill?.label}
