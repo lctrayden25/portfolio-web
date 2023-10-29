@@ -12,10 +12,10 @@ export const useApiDomain = () => {
 	return { env, domain };
 };
 
-export const useFetch = (endpoint: string, method: string, data: any) => {
+export const useFetch = (endpoint: string, method: string, bodyData: any) => {
 	const { domain } = useApiDomain();
 
-	const [resData, setResData] = useState();
+	const [data, setData] = useState();
 	const [loading, setLoading] = useState<boolean>(false);
 	const [error, setError] = useState("");
 
@@ -27,11 +27,11 @@ export const useFetch = (endpoint: string, method: string, data: any) => {
 			const res = await fetch(`${domain}${endpoint}`, {
 				method,
 			});
-			const getData = await res?.json();
-			if (getData?.error) {
+			const resData = await res?.json();
+			if (resData?.error) {
 				setError("Something went wrong");
 			}
-			setResData(getData);
+			setData(resData);
 			setLoading(false);
 		} catch (err) {
 			setError(err as any);
