@@ -2,7 +2,7 @@
 
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
-import React, { Key, useEffect, useState } from "react";
+import React, { Key, useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 
@@ -84,6 +84,19 @@ const Navbar = () => {
 		window.addEventListener("scroll", handlShadow);
 	}, [shadow]);
 
+	const login = useCallback(async() => {
+		try {
+			const res = await fetch(`/api/signup`, {
+				method: "GET"
+			})
+
+			const data = await res?.json();
+			console.log(data)
+		} catch (error) {
+			console.log(error)
+		}
+	},[])
+
 	return (
 		<div
 			className={`fixed w-full h-20 ${
@@ -100,15 +113,19 @@ const Navbar = () => {
 				<div>
 					<ul className="hidden md:flex">
 						{navLink?.map((link) => (
-							<Link
-								key={link?.key}
-								href={link?.url}
-								className="ml-10 text-md uppercase font-semibold hover:underline"
-								// onClick={handleScroll}
-							>
-								{link?.label}
-							</Link>
+							<li key={link?.key}>
+								<Link
+									href={link?.url}
+									className="ml-10 text-md uppercase font-semibold hover:underline"
+									// onClick={handleScroll}
+								>
+									{link?.label}
+								</Link>
+							</li>
 						))}
+						<li>
+							<button onClick={login}>Login</button>
+						</li>
 					</ul>
 					<div
 						className="md:hidden hover:scale-105 cursor-pointer"
