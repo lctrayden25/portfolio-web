@@ -1,22 +1,45 @@
-import mongoose from "mongoose";
+import mongoose, { Mongoose } from "mongoose";
 
 const MONGO_URI = process.env.NEXT_PUBLIC_MONGO_URI;
 
-if(!MONGO_URI){
-    throw new Error(
-        "Please define the MONGO_URI environment variabla inside .env.local"
-    )
+if (!MONGO_URI) {
+	throw new Error(
+		"Please define the MONGO_URI environment variabla inside .env.local"
+	);
 }
 
-
 declare global {
-    let mongoose: any
+	var mongoose: any; // This must be a `var` and not a `let / const`
 }
 
 let cached = global.mongoose;
 
+if (!cached) {
+	cached = global.mongoose = { conn: null, promise: null };
+}
 
+const connectDB = async () => {
+	if (cached.conn) {
+		return cached.conn;
+	}
 
-const connectDB = () => {};
+	if (!cached.promise) {
+		const opts = {
+			useNewUrlParser: true,
+			useUnifiedTopology: true,
+			bufferCommands: false,
+			bufferMaxEntries: 0,
+			useFindAndModify: true,
+			useCreateIndex: true,
+		};
+
+		cached.promise = mongoose.connect(MONGO_URI, opts).then((mongoose) => {
+			return mongoose;
+		});
+	}
+
+	cached.conn = await cached.promise;
+	return cached.conn;
+};
 
 export default connectDB;

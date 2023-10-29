@@ -1,5 +1,4 @@
-import { NextResponse, NextRequest } from "next/server";
-
-export const GET = async() => {
-    return NextResponse.json("login")
-}
+export const POST = async (req: Request) => {
+    const { name } = await req.json();
+    return new Response(name);
+};
