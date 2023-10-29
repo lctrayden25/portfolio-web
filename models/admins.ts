@@ -11,7 +11,7 @@ const admins = new Schema({
 		type: String,
 		required: true,
 	},
-});
+}, { timestamps: true });
 
 const Admins = mongoose.model("Admins", admins);
 
