@@ -1,5 +1,6 @@
 "use client";
 
+import { useApi } from "@/helper/hook";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
 import React, { Key, useCallback, useEffect, useState } from "react";
@@ -67,6 +68,7 @@ export const socialLink: SocialLink = [
 const Navbar = () => {
 	const [navOpen, setNavOpen] = useState<boolean>(false);
 	const [shadow, setShadow] = useState(false);
+	const { endpoint } = useApi();
 
 	const onNavClick = () => {
 		setNavOpen(!navOpen);
@@ -86,7 +88,7 @@ const Navbar = () => {
 
 	const login = useCallback(async () => {
 		try {
-			const res = await fetch(`/api/signup`, {
+			const res = await fetch(`${endpoint}/api/signup`, {
 				method: "POST",
 			});
 
