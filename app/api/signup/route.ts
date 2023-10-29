@@ -10,5 +10,5 @@ export const POST = async (req: Request) => {
 
 
 export const GET = async(req: Response) => {
-     return NextResponse.json("hhih")
+    return new NextResponse(JSON.stringify({name: "hihsssi"}), { status: 200})
 }
