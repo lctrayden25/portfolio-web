@@ -84,18 +84,18 @@ const Navbar = () => {
 		window.addEventListener("scroll", handlShadow);
 	}, [shadow]);
 
-	const login = useCallback(async() => {
+	const login = useCallback(async () => {
 		try {
 			const res = await fetch(`/api/signup`, {
-				method: "POST"
-			})
+				method: "POST",
+			});
 
 			const data = await res?.json();
-			console.log(data)
+			console.log(data);
 		} catch (error) {
-			console.log(error)
+			console.log(error);
 		}
-	},[])
+	}, []);
 
 	return (
 		<div
@@ -108,10 +108,10 @@ const Navbar = () => {
 					className="text-2xl font-mono cursor-pointer hover:scale-110 transition-all"
 					onClick={() => window.scroll(0, 0)}
 				>
-					{"Rayden's web"}
+					{"Rayden's log"}
 				</h3>
 				<div>
-					<ul className="hidden md:flex">
+					<ul className="hidden md:flex md:items-center">
 						{navLink?.map((link) => (
 							<li key={link?.key}>
 								<Link
@@ -123,8 +123,10 @@ const Navbar = () => {
 								</Link>
 							</li>
 						))}
-						<li>
-							<button onClick={login}>Login</button>
+						<li className="ml-10 text-md uppercase font-semibold hover:underline">
+							<button onClick={login} className="px-5 py-3">
+								Login
+							</button>
 						</li>
 					</ul>
 					<div
