@@ -1,45 +1,59 @@
-import mongoose, { Mongoose } from "mongoose";
-
-const MONGO_URI = process.env.NEXT_PUBLIC_MONGO_URI;
-
-if (!MONGO_URI) {
-	throw new Error(
-		"Please define the MONGO_URI environment variabla inside .env.local"
-	);
-}
+import _mongoose, { connect } from "mongoose";
 
 declare global {
-	var mongoose: any; // This must be a `var` and not a `let / const`
+  var mongoose: {
+    promise: ReturnType<typeof connect> | null;
+    conn: typeof _mongoose | null;
+  };
 }
 
+const MONGODB_URI = process.env.NEXT_PUBLIC_MONGODB_URI;
+
+if (!MONGODB_URI || MONGODB_URI.length === 0) {
+  throw new Error("Please add your MongoDB URI to .env.local");
+}
+
+/**
+ * Global is used here to maintain a cached connection across hot reloads
+ * in development. This prevents connections from growing exponentially
+ * during API Route usage.
+ */
 let cached = global.mongoose;
 
 if (!cached) {
-	cached = global.mongoose = { conn: null, promise: null };
+  cached = global.mongoose = { conn: null, promise: null };
 }
 
-const dbConnect = async () => {
-	if (cached.conn) {
-		return cached.conn;
-	}
+async function dbConnect() {
+  if (cached.conn) {
+    console.log("🚀 Using cached connection");
+    return cached.conn;
+  }
 
-	if (!cached.promise) {
-		const opts = {
-			useNewUrlParser: true,
-			useUnifiedTopology: true,
-			bufferCommands: false,
-			bufferMaxEntries: 0,
-			useFindAndModify: true,
-			useCreateIndex: true,
-		};
+  if (!cached.promise) {
+    const opts = {
+      bufferCommands: false,
+    };
 
-		cached.promise = mongoose.connect(MONGO_URI, opts).then((mongoose) => {
-			return mongoose;
-		});
-	}
+    cached.promise = connect(MONGODB_URI!, opts)
+      .then((mongoose) => {
+        console.log("✅ New connection established");
+        return mongoose;
+      })
+      .catch((error) => {
+        console.error("❌ Connection to database failed");
+        throw error;
+      });
+  }
 
-	cached.conn = await cached.promise;
-	return cached.conn;
-};
+  try {
+    cached.conn = await cached.promise;
+  } catch (e) {
+    cached.promise = null;
+    throw e;
+  }
+
+  return cached.conn;
+}
 
 export default dbConnect;
