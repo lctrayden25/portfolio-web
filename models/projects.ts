@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-const Schema = mongoose.Schema;
+import mongoose, { Mongoose } from "mongoose";
+const { Schema } = mongoose as Mongoose;
 
 const projects = new Schema(
 	{

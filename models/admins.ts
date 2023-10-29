@@ -1,17 +1,17 @@
-import mongoose from "mongoose";
-const Schema = mongoose.Schema;
+import mongoose, { Mongoose } from "mongoose";
+const { Schema } = mongoose as Mongoose;
 
 const admins = new Schema({
-    email: {
-        type: String,
-        required: true,
-        unique: true
-    },
-    password: {
-        type: String,
-        required: true,
-    }
-})
+	email: {
+		type: String,
+		required: true,
+		unique: true,
+	},
+	password: {
+		type: String,
+		required: true,
+	},
+});
 
 const Admins = mongoose.model("Admins", admins);
 
