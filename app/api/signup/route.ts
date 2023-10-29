@@ -9,6 +9,6 @@ export const POST = async (req: Request) => {
 };
 
 
-export const GET = async(req: Response) => {
+export const GET = async(req: Request) => {
     return new NextResponse(JSON.stringify({name: "hihsssi"}), { status: 200})
 }
