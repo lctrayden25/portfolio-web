@@ -12,7 +12,7 @@ export const useApiDomain = () => {
 	return { env, domain };
 };
 
-export const useFetch = (endpoint: string, method: string, bodyData: any) => {
+export const useFetch = (endpoint: string, method: string) => {
 	const { domain } = useApiDomain();
 
 	const [data, setData] = useState();
