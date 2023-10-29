@@ -87,7 +87,7 @@ const Navbar = () => {
 	const login = useCallback(async() => {
 		try {
 			const res = await fetch(`/api/signup`, {
-				method: "GET"
+				method: "POST"
 			})
 
 			const data = await res?.json();
