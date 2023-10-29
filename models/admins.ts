@@ -13,6 +13,6 @@ const admins = new Schema({
     }
 })
 
-const Admins = mongoose.model("Admin", admins);
+const Admins = mongoose.model("Admins", admins);
 
 export default Admins;

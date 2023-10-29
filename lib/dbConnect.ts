@@ -18,7 +18,7 @@ if (!cached) {
 	cached = global.mongoose = { conn: null, promise: null };
 }
 
-const connectDB = async () => {
+const dbConnect = async () => {
 	if (cached.conn) {
 		return cached.conn;
 	}
@@ -42,4 +42,4 @@ const connectDB = async () => {
 	return cached.conn;
 };
 
-export default connectDB;
+export default dbConnect;
