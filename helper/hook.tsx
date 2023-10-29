@@ -28,7 +28,7 @@ export const useFetch = (endpoint: string, method: string, data: any) => {
 				method,
 			});
 			const getData = await res?.json();
-			if (!getData) {
+			if (getData?.error) {
 				setError("Something went wrong");
 			}
 			setResData(getData);
