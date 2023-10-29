@@ -161,14 +161,9 @@ const Navbar = () => {
 							<AiOutlineClose size={25} />
 						</div>
 					</div>
-					{/* <div className="border-b border-gray-300 my-4">
-						<p className="py-4  font-mono">
-							{"Let's build something together."}
-						</p>
-					</div> */}
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
-							{navLink?.map((link) => (
+							{/* {navLink?.map((link) => (
 								<Link
 									key={link?.key}
 									href={link?.url}
@@ -177,10 +172,34 @@ const Navbar = () => {
 								>
 									{link?.label}
 								</Link>
+							))} */}
+
+							{navLink?.map((link) => (
+								<li
+									key={link?.key}
+									className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500"
+								>
+									<Link href={link?.url} onClick={onLinkClick}>
+										{link?.label}
+									</Link>
+								</li>
 							))}
+							{/* <li className="mt-5 text-md uppercase font-semibold hover:underline">
+								<button onClick={login} className="px-5 py-3">
+									Login
+								</button>
+							</li> */}
 						</ul>
 						<div className="pt-40">
-							<p className="uppercase tracking-widest">{"Let's connect"}</p>
+							<div className="flex flex-col gap-10">
+								<button
+									onClick={login}
+									className="px-5 py-3 text-md uppercase font-semibold hover:scale-110 ease duration-500 max-w-[150px]"
+								>
+									Login
+								</button>
+								<p className="uppercase tracking-widest">{"Let's connect"}</p>
+							</div>
 							<div className="flex pt-10 gap-5">
 								{socialLink?.map((link) => (
 									<Link
