@@ -3,9 +3,11 @@ import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
+import { useApiDomain } from "@/helper/hook";
 
 const Login = () => {
 	const router = useRouter();
+	const { domain } = useApiDomain();
 	const {
 		register,
 		handleSubmit,
@@ -14,7 +16,19 @@ const Login = () => {
 	} = useForm();
 
 	const onFormSubmit = useCallback(async (data: any) => {
-		console.log(data);
+		try {
+			const res = await fetch(`${domain}/api/auth/login`, {
+				method: "POST",
+				credentials: "include",
+				body: JSON.stringify(data),
+			});
+
+			const resData = await res?.json();
+			console.log(resData);
+      alert(resData)
+		} catch (error) {
+			console.log(error);
+		}
 	}, []);
 
 	useEffect(() => {
