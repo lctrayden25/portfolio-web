@@ -88,18 +88,18 @@ const Navbar = () => {
 		window.addEventListener("scroll", handlShadow);
 	}, [shadow]);
 
-	const login = useCallback(async () => {
-		try {
-			const res = await fetch(`${domain}/api/auth/signup`, {
-				method: "POST",
-			});
+	// const login = useCallback(async () => {
+	// 	try {
+	// 		const res = await fetch(`${domain}/api/auth/signup`, {
+	// 			method: "POST",
+	// 		});
 
-			const data = await res?.json();
-			console.log(data?.error);
-		} catch (error) {
-			console.log(error);
-		}
-	}, [domain]);
+	// 		const data = await res?.json();
+	// 		console.log(data?.error);
+	// 	} catch (error) {
+	// 		console.log(error);
+	// 	}
+	// }, [domain]);
 
 	return (
 		<div
