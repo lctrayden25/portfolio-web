@@ -1,7 +1,8 @@
 import mongoose, { Mongoose } from "mongoose";
 const { Schema } = mongoose as Mongoose;
 
-const admins = new Schema({
+
+const adminsSchema = new Schema({
 	email: {
 		type: String,
 		required: true,
@@ -13,6 +14,6 @@ const admins = new Schema({
 	},
 }, { timestamps: true });
 
-const Admins = mongoose.model("Admins", admins);
+const Admins = mongoose.model("Admins", adminsSchema);
 
 export default Admins;

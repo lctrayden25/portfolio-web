@@ -1,7 +1,7 @@
 import mongoose, { Mongoose } from "mongoose";
 const { Schema } = mongoose as Mongoose;
 
-const projects = new Schema(
+const projectsSchema = new Schema(
 	{
 		title: {
 			type: String,
@@ -22,6 +22,6 @@ const projects = new Schema(
 	}
 );
 
-const Projects = mongoose.model("Projects", projects);
+const Projects = mongoose.model("Projects", projectsSchema);
 
 export default Projects;
