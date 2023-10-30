@@ -3,6 +3,7 @@
 import { useApiDomain } from "@/helper/hook";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { Key, useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
@@ -69,6 +70,7 @@ const Navbar = () => {
 	const [navOpen, setNavOpen] = useState<boolean>(false);
 	const [shadow, setShadow] = useState(false);
 	const { domain } = useApiDomain();
+	const router = useRouter();
 
 	const onNavClick = () => {
 		setNavOpen(!navOpen);
@@ -126,7 +128,10 @@ const Navbar = () => {
 							</li>
 						))}
 						<li className="ml-10 text-md uppercase font-semibold hover:underline">
-							<button onClick={login} className="px-5 py-3">
+							<button
+								onClick={() => router.push("/login")}
+								className="px-5 py-3"
+							>
 								Login
 							</button>
 						</li>
@@ -184,16 +189,11 @@ const Navbar = () => {
 									</Link>
 								</li>
 							))}
-							{/* <li className="mt-5 text-md uppercase font-semibold hover:underline">
-								<button onClick={login} className="px-5 py-3">
-									Login
-								</button>
-							</li> */}
 						</ul>
 						<div className="pt-40">
 							<div className="flex flex-col gap-10">
 								<button
-									onClick={login}
+									onClick={() => router.push("/login")}
 									className="px-5 py-3 text-md uppercase font-semibold hover:scale-110 ease duration-500 max-w-[150px]"
 								>
 									Login
