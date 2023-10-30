@@ -48,6 +48,12 @@ const Login = () => {
 		[dispatch, domain, router]
 	);
 
+	useEffect(() => {
+		if (currentUser?._id) {
+			router.push("/");
+		}
+	}, [currentUser?._id, router]);
+
 	return (
 		<div className="w-full h-screen p-3 relative flex items-center justify-center">
 			<div className="flex flex-col items-center gap-5 max-w-xl shadow-lg rounded-lg p-10 w-full">
@@ -69,7 +75,9 @@ const Login = () => {
 						{...register("password", { required: true })}
 					/>
 					<div className="flex items-center gap-5 w-full">
-						<button className="p-3 w-full">Submit</button>
+						<button className="p-3 w-full" disabled={loading}>
+							Submit
+						</button>
 						<Link
 							href="/"
 							className="w-full text-center shadow-xl p-3 shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
