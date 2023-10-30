@@ -23,7 +23,7 @@ export const POST = async (req: NextRequest) => {
 				{ status: 401 }
 			);
 
-		const { password: pass, _v, ...rest } = verifyAdmin?._doc;
+		const { password: pass, ...rest } = verifyAdmin?._doc;
 
 		const token = jwt.sign(
 			{ id: verifyAdmin?._id },

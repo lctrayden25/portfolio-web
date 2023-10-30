@@ -1,6 +1,15 @@
 import mongoose, { Mongoose } from "mongoose";
 const { Schema } = mongoose as Mongoose;
 
+interface DocumentResult<T> {
+	_doc: T;
+}
+
+interface AdminsType extends DocumentResult<AdminsType> {
+	_id: any,
+	email: string,
+	password: string
+}
 
 const adminsSchema = new Schema({
 	email: {
@@ -12,8 +21,8 @@ const adminsSchema = new Schema({
 		type: String,
 		required: true,
 	},
-}, { timestamps: true });
+}, { timestamps: true, versionKey: false  });
 
-const Admins = mongoose.model("Admins", adminsSchema);
+const Admins = mongoose.model<AdminsType>("Admins", adminsSchema);
 
 export default Admins;

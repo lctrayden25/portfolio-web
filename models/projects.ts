@@ -19,6 +19,7 @@ const projectsSchema = new Schema(
 	},
 	{
 		timestamps: true,
+		versionKey: false
 	}
 );
 
