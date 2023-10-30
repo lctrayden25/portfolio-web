@@ -1,8 +1,8 @@
 "use client";
 
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import Projects from "@/components/sections/Projects";
+import About from "@/components/homepage/About";
+import Skills from "@/components/homepage/Skills";
+import Projects from "@/components/homepage/Projects";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 // import Contact from "@/components/sections/Contact";

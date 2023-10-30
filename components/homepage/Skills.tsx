@@ -94,7 +94,7 @@ const Skills = () => {
 					Skills
 				</p>
 				<h2 className="py-4">{"What I Use"}</h2>
-				<div className="grid grid-cols-2 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-8">
+				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-8">
 					{data?.map((skill) => (
 						<SkillBox
 							key={skill?.label}
