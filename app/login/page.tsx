@@ -29,7 +29,7 @@ const Login = () => {
 		} catch (error) {
 			console.log(error);
 		}
-	}, []);
+	}, [domain]);
 
 	useEffect(() => {
 		if (errors) {
