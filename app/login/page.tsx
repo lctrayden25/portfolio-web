@@ -4,8 +4,17 @@ import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
 import { useApiDomain } from "@/helper/hook";
+import { useDispatch, useSelector } from "react-redux";
+import {
+	loginFailure,
+	loginStart,
+	loginSuccess,
+} from "@/redux/admin/adminSlice";
 
 const Login = () => {
+	const { currentUser, loading } = useSelector((state: any) => state.admin);
+	const dispatch = useDispatch();
+
 	const router = useRouter();
 	const { domain } = useApiDomain();
 	const {
@@ -18,6 +27,7 @@ const Login = () => {
 	const onFormSubmit = useCallback(
 		async (data: any) => {
 			try {
+				dispatch(loginStart());
 				const res = await fetch(`${domain}/api/auth/login`, {
 					method: "POST",
 					credentials: "include",
@@ -25,20 +35,18 @@ const Login = () => {
 				});
 
 				const resData = await res?.json();
-				console.log(resData);
-				alert(JSON.stringify(resData));
+				if (!resData) {
+					dispatch(loginFailure());
+				}
+				dispatch(loginSuccess(resData));
+				router.push(`/`);
 			} catch (error) {
 				console.log(error);
+				dispatch(loginFailure());
 			}
 		},
-		[domain]
+		[dispatch, domain, router]
 	);
-
-	useEffect(() => {
-		if (errors) {
-			console.log(errors);
-		}
-	}, [errors]);
 
 	return (
 		<div className="w-full h-screen p-3 relative flex items-center justify-center">
