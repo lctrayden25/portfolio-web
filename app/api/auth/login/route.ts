@@ -23,17 +23,19 @@ export const POST = async (req: NextRequest) => {
 				{ status: 401 }
 			);
 
-		const { password: pass, ...rest } = verifyAdmin?._doc;
+		const { password: pass, ...rest } = await verifyAdmin?._doc;
 
-		const token = jwt.sign({ id: verifyAdmin?._id }, process.env.JWT_SECRET as string);
+		// const token = jwt.sign(
+		// 	{ id: verifyAdmin?._id },
+		// 	process.env.JWT_SECRET as string
+		// );          
 
-		// return new NextResponse(JSON.stringify(rest), {
-		// 	status: 200,
-		// 	headers: {
-		// 		"Set-Cookie": `token=${token}; httpOnly=true; sameSite=Lax`,
-		// 	},
-		// });
-		return new NextResponse(JSON.stringify(rest), { status: 200 });
+		return new NextResponse(JSON.stringify('rest'), {
+			status: 200,
+			headers: {
+				"Set-Cookie": `token=${"sssss"}; httpOnly=true; sameSite=Lax`,
+			},
+		});
 	} catch (error) {
 		console.log(error);
 		return new NextResponse(JSON.stringify(error), { status: 500 });
