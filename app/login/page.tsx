@@ -1,15 +1,27 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import Link from "next/link";
 
 const Login = () => {
 	const router = useRouter();
-	const { register, handleSubmit, watch } = useForm();
+	const {
+		register,
+		handleSubmit,
+		watch,
+		formState: { errors },
+	} = useForm();
 
-	const onFormSubmit = useCallback(async (e: any) => {
-		e.preventDefault();
+	const onFormSubmit = useCallback(async (data: any) => {
+		console.log(data);
 	}, []);
+
+	useEffect(() => {
+		if (errors) {
+			console.log(errors);
+		}
+	}, [errors]);
 
 	return (
 		<div className="w-full h-screen p-3 relative flex items-center justify-center">
@@ -23,17 +35,22 @@ const Login = () => {
 						type="text"
 						className="w-full p-3 rounded-lg"
 						placeholder="Email"
+						{...register("email", { required: true })}
 					/>
 					<input
 						type="password"
 						className="w-full p-3 rounded-lg"
 						placeholder="Password"
+						{...register("password", { required: true })}
 					/>
 					<div className="flex items-center gap-5 w-full">
 						<button className="p-3 w-full">Submit</button>
-						<button className="p-3 w-full" onClick={() => router.replace("/")}>
+						<Link
+							href="/"
+							className="w-full text-center shadow-xl p-3 shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
+						>
 							Cancel
-						</button>
+						</Link>
 					</div>
 				</form>
 			</div>
