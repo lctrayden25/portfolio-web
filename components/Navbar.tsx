@@ -130,21 +130,12 @@ const Navbar = () => {
 							</li>
 						))}
 						<li>
-							{currentUser?._id ? (
-								<Link
-									href={"/"}
-									className="px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
-								>
-									Add New Project
-								</Link>
-							) : (
-								<Link
-									href="/login"
-									className="px-5 py-3 shadow-xl  shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
-								>
-									Login
-								</Link>
-							)}
+							<Link
+								href={currentUser?._id ? "/create-project" : "/login"}
+								className="px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
+							>
+								{currentUser?._id ? "Add New Project" : "Login"}
+							</Link>
 						</li>
 					</ul>
 					<div
@@ -209,7 +200,7 @@ const Navbar = () => {
 							</div>
 						</div>
 						<Link
-							href="/login"
+							href={currentUser?._id ? "/create-project" : "/login"}
 							className="mt-10 px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white text-center"
 						>
 							{currentUser?._id ? "Add New Project" : "Login"}
