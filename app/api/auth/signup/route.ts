@@ -7,8 +7,8 @@ export const POST = async (req: NextRequest, res: NextResponse) => {
 	await dbConnect();
 
 	const data = {
-		email: "lctrayden0925@gmail.com",
-		password: "lctrayden1997",
+		email: process.env.USER_EMAIL as string,
+		password: process.env.USER_PASSWORD as string,
 	};
 
 	const { email, password } = data ?? {};
