@@ -25,7 +25,7 @@ const Login = () => {
 
 			const resData = await res?.json();
 			console.log(resData);
-      alert(resData)
+      alert(JSON.stringify(resData))
 		} catch (error) {
 			console.log(error);
 		}
