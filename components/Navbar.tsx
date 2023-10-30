@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import React, { Key, useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { useSelector } from "react-redux";
 
 type NavLink = {
 	label: String;
@@ -69,6 +70,7 @@ export const socialLink: SocialLink = [
 const Navbar = () => {
 	const [navOpen, setNavOpen] = useState<boolean>(false);
 	const [shadow, setShadow] = useState(false);
+	const { currentUser, loading } = useSelector((state: any) => state.admin);
 	const { domain } = useApiDomain();
 	const router = useRouter();
 
@@ -115,25 +117,34 @@ const Navbar = () => {
 					{"Rayden's log"}
 				</h3>
 				<div>
-					<ul className="hidden md:flex md:items-center">
+					<ul className="hidden md:flex md:items-center gap-5">
 						{navLink?.map((link) => (
 							<li key={link?.key}>
 								<Link
 									href={link?.url}
-									className="ml-10 text-md uppercase font-semibold hover:underline"
+									className="text-md uppercase font-semibold hover:underline"
 									// onClick={handleScroll}
 								>
 									{link?.label}
 								</Link>
 							</li>
 						))}
-						<li className="ml-10 text-md uppercase font-semibold hover:underline">
-							<button
-								onClick={() => router.push("/login")}
-								className="px-5 py-3"
-							>
-								Login
-							</button>
+						<li>
+							{currentUser?._id ? (
+								<Link
+									href={"/"}
+									className="px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
+								>
+									Add New Project
+								</Link>
+							) : (
+								<Link
+									href="/login"
+									className="px-5 py-3 shadow-xl  shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
+								>
+									Login
+								</Link>
+							)}
 						</li>
 					</ul>
 					<div
@@ -168,17 +179,6 @@ const Navbar = () => {
 					</div>
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
-							{/* {navLink?.map((link) => (
-								<Link
-									key={link?.key}
-									href={link?.url}
-									className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500"
-									onClick={onLinkClick}
-								>
-									{link?.label}
-								</Link>
-							))} */}
-
 							{navLink?.map((link) => (
 								<li
 									key={link?.key}
@@ -192,12 +192,6 @@ const Navbar = () => {
 						</ul>
 						<div className="pt-40">
 							<div className="flex flex-col gap-10">
-								<button
-									onClick={() => router.push("/login")}
-									className="px-5 py-3 text-md uppercase font-semibold hover:scale-110 ease duration-500 max-w-[150px]"
-								>
-									Login
-								</button>
 								<p className="uppercase tracking-widest">{"Let's connect"}</p>
 							</div>
 							<div className="flex pt-10 gap-5">
@@ -214,6 +208,12 @@ const Navbar = () => {
 								))}
 							</div>
 						</div>
+						<Link
+							href="/login"
+							className="mt-10 px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white text-center"
+						>
+							{currentUser?._id ? "Add New Project" : "Login"}
+						</Link>
 					</div>
 				</div>
 			</div>
