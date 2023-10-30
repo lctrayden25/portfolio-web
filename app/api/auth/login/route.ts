@@ -33,7 +33,7 @@ export const POST = async (req: NextRequest) => {
 		return new NextResponse(JSON.stringify(rest), {
 			status: 200,
 			headers: {
-				"Set-Cookie": `token=${token}; httpOnly=true; sameSite=Lax`,
+				"Set-Cookie": `token=${token}; httpOnly=false; sameSite=Lax`,
 			},
 		});
 	} catch (error) {
