@@ -90,7 +90,7 @@ const Navbar = () => {
 
 	const login = useCallback(async () => {
 		try {
-			const res = await fetch(`${domain}/api/signup`, {
+			const res = await fetch(`${domain}/api/auth/signup`, {
 				method: "POST",
 			});
 
