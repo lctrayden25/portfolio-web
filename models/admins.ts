@@ -6,23 +6,28 @@ interface DocumentResult<T> {
 }
 
 interface AdminsType extends DocumentResult<AdminsType> {
-	_id: any,
-	email: string,
-	password: string
+	_id: any;
+	email: string;
+	password: string;
 }
 
-const adminsSchema = new Schema({
-	email: {
-		type: String,
-		required: true,
-		unique: true,
+const adminsSchema = new Schema(
+	{
+		email: {
+			type: String,
+			required: true,
+			unique: true,
+		},
+		password: {
+			type: String,
+			required: true,
+		},
 	},
-	password: {
-		type: String,
-		required: true,
-	},
-}, { timestamps: true, versionKey: false  });
+	{ timestamps: true, versionKey: false }
+);
 
-const Admins = mongoose.model<AdminsType>("Admins", adminsSchema);
+const Admins =
+	mongoose.models.Admins<AdminsType> ||
+	mongoose.model<AdminsType>("Admins", adminsSchema);
 
 export default Admins;

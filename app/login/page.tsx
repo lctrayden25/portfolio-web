@@ -15,21 +15,24 @@ const Login = () => {
 		formState: { errors },
 	} = useForm();
 
-	const onFormSubmit = useCallback(async (data: any) => {
-		try {
-			const res = await fetch(`${domain}/api/auth/login`, {
-				method: "POST",
-				credentials: "include",
-				body: JSON.stringify(data),
-			});
+	const onFormSubmit = useCallback(
+		async (data: any) => {
+			try {
+				const res = await fetch(`${domain}/api/auth/login`, {
+					method: "POST",
+					credentials: "include",
+					body: JSON.stringify(data),
+				});
 
-			const resData = await res?.json();
-			console.log(resData);
-      alert(JSON.stringify(resData))
-		} catch (error) {
-			console.log(error);
-		}
-	}, [domain]);
+				const resData = await res?.json();
+				console.log(resData);
+				alert(JSON.stringify(resData));
+			} catch (error) {
+				console.log(error);
+			}
+		},
+		[domain]
+	);
 
 	useEffect(() => {
 		if (errors) {

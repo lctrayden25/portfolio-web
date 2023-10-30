@@ -23,6 +23,6 @@ const projectsSchema = new Schema(
 	}
 );
 
-const Projects = mongoose.model("Projects", projectsSchema);
+const Projects = mongoose.models.Projects || mongoose.model("Projects", projectsSchema);
 
 export default Projects;
