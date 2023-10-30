@@ -4,11 +4,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AnimatePresence } from "framer-motion";
 import FramerMotionProvider from "@/provider/FramerMotionProvider";
+import ReduxProvider from "@/provider/ReduxProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-	title: "Rayden Li: Personal Portfolio",
+	title: "Rayden Li Portfolio",
 	description: "Web Developer",
 };
 
@@ -20,11 +21,13 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={inter.className}>
-				<FramerMotionProvider>
-					{/* <Navbar /> */}
-					{children}
-					{/* <Footer /> */}
-				</FramerMotionProvider>
+				<ReduxProvider>
+					<FramerMotionProvider>
+						{/* <Navbar /> */}
+						{children}
+						{/* <Footer /> */}
+					</FramerMotionProvider>
+				</ReduxProvider>
 			</body>
 		</html>
 	);
