@@ -2,8 +2,8 @@
 
 import FieldInput from "@/components/form/FieldInput";
 import Link from "next/link";
-import React, { InputHTMLAttributes } from "react";
-import { FieldValue, FieldValues, useForm } from "react-hook-form";
+import React from "react";
+import { useForm } from "react-hook-form";
 
 type ProjectInput = {};
 
@@ -22,7 +22,12 @@ const InputWrapper = ({ label, children }: InputWrapperProps) => {
 };
 
 const CreateProject = () => {
-	const { register, handleSubmit, watch } = useForm();
+	const {
+		register,
+		handleSubmit,
+		watch,
+		formState: { errors },
+	} = useForm();
 
 	const onFormSubmit = (data: ProjectInput) => {
 		console.log(data);
