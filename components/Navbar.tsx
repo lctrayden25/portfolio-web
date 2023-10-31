@@ -81,11 +81,7 @@ const Navbar = () => {
 			const res = await fetch(`${domain}/api/auth/logout`, {
 				method: "GET",
 			});
-			const data = await res?.json();
-			if (data?.delete) {
-				dispatch(logoutSuccess());
-				alert(data?.delete)
-			}
+			dispatch(logoutSuccess());
 		} catch (error) {
 			console.log(error);
 		}
@@ -107,19 +103,6 @@ const Navbar = () => {
 		window.addEventListener("scroll", handlShadow);
 	}, [shadow]);
 
-	// const login = useCallback(async () => {
-	// 	try {
-	// 		const res = await fetch(`${domain}/api/auth/signup`, {
-	// 			method: "POST",
-	// 		});
-
-	// 		const data = await res?.json();
-	// 		console.log(data?.error);
-	// 	} catch (error) {
-	// 		console.log(error);
-	// 	}
-	// }, [domain]);
-
 	return (
 		<div
 			className={`fixed w-full h-20 ${
@@ -127,12 +110,6 @@ const Navbar = () => {
 			} z-[100] backdrop-blur-sm`}
 		>
 			<div className="flex max-w-[1240px] mx-auto justify-end items-center w-full h-full px-5">
-				{/* <h3
-					className="text-2xl font-mono cursor-pointer hover:scale-110 transition-all"
-					onClick={() => window.scroll(0, 0)}
-				>
-					{"Rayden's log"}
-				</h3> */}
 				<div>
 					<ul className="hidden md:flex md:items-center gap-5">
 						{navLink?.map((link) => (
