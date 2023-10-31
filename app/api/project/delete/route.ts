@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export const DELETE = async ( req: NextRequest ) => {
-    return new NextResponse(JSON.stringify("hihi"), { status: 200 })
+    try {
+        return new NextResponse(JSON.stringify("delete"), { status: 200 })
+    } catch (error) {
+        return new NextResponse(JSON.stringify(error), { status: 500 })
+    }
 }
