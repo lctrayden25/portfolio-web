@@ -55,8 +55,8 @@ const Profile = () => {
 		<div className="w-full h-screen p-5">
 			<div className="flex flex-col gap-10 items-center justify-center max-w-3xl mx-auto">
 				<div className="flex flex-col gap-4 items-center mt-10">
-					<p className="text-md md:text-2xl">Welcome back,</p>
-					<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap">
+					<p className="text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">Welcome back,</p>
+					<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap text-[#5651e5]">
 						{currentUser?.email}
 					</p>
 				</div>
