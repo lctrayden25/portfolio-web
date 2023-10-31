@@ -28,12 +28,12 @@ export const POST = async (req: NextRequest) => {
 		const token = jwt.sign(
 			{ id: verifyAdmin?._id },
 			process.env.JWT_SECRET as string
-		);          
+		);
 
 		return new NextResponse(JSON.stringify(rest), {
 			status: 200,
 			headers: {
-				"Set-Cookie": `token=${token}; httpOnly=true; sameSite=Lax`,
+				"Set-Cookie": `token=${token}; httpOnly=true; sameSite=Lax; max-age: 2`,
 			},
 		});
 	} catch (error) {

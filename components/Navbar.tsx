@@ -109,13 +109,13 @@ const Navbar = () => {
 				shadow ? "shadow-xl" : ""
 			} z-[100] backdrop-blur-sm`}
 		>
-			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
-				<h3
+			<div className="flex max-w-[1240px] mx-auto justify-end items-center w-full h-full px-5">
+				{/* <h3
 					className="text-2xl font-mono cursor-pointer hover:scale-110 transition-all"
 					onClick={() => window.scroll(0, 0)}
 				>
 					{"Rayden's log"}
-				</h3>
+				</h3> */}
 				<div>
 					<ul className="hidden md:flex md:items-center gap-5">
 						{navLink?.map((link) => (
