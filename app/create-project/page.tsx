@@ -43,6 +43,7 @@ const CreateProject = () => {
 			try {
 				const res = await fetch(`${domain}/api/project/create`, {
 					method: "POST",
+					cache: 'no-store',
 					body: JSON.stringify(data),
 				});
 				const resData = await res?.json();

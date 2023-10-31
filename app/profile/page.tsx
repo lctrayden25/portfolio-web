@@ -24,6 +24,7 @@ const Profile = () => {
 		try {
 			const res = await fetch(`${domain}/api/project/listing`, {
 				method: "GET",
+                cache: 'no-store',
 			});
 			const data = await res?.json();
 			if (data) {
@@ -39,6 +40,7 @@ const Profile = () => {
 			try {
 				const res = await fetch(`${domain}/api/project/delete/`, {
 					method: "delete",
+                    cache: 'no-store',
 				});
 			} catch (error) {
 				console.log(error);
