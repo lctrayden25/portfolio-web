@@ -3,11 +3,20 @@ import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (req: NextRequest) => {
-	await dbConnect();
-	
-	const { name, imageSrc, tags, descriptions } = await req?.json();
+	try {
+		await dbConnect();
 
-	const addProject = await Projects.create({name, imageSrc: "ss", tags, descriptions});
-	
-	return new NextResponse(JSON.stringify(name), { status: 200 });
+		const { name, imageSrc, tags, descriptions } = await req?.json();
+
+		const addProject = await Projects.create({
+			name,
+			imageSrc: "ss",
+			tags,
+			descriptions,
+		});
+
+		return new NextResponse(JSON.stringify(addProject), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
 };

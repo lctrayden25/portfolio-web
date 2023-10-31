@@ -53,7 +53,7 @@ const Profile = () => {
 
 	return (
 		<div className="w-full h-screen p-5">
-			<div className="flex flex-col gap-10 items-center justify-center max-w-3xl mx-auto p-5">
+			<div className="flex flex-col gap-10 items-center justify-center max-w-3xl mx-auto">
 				<div className="flex flex-col gap-4 items-center mt-10">
 					<p className="text-md md:text-2xl">Welcome back,</p>
 					<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap">
