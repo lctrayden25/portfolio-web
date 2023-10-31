@@ -20,9 +20,27 @@ const adminSlice = createSlice({
 			state.loading = false;
 			state.currentUser = null;
 		},
+		logoutStart: (state) => {
+			state.loading = true;
+		},
+		logoutSuccess: (state) => {
+			state.loading = false;
+			state.currentUser = null;
+		},
+		logoutFailure: (state) => {
+			state.loading = false;
+			state.currentUser = null;
+		},
 	},
 });
 
-export const { loginStart, loginSuccess, loginFailure } = adminSlice.actions;
+export const {
+	loginStart,
+	loginSuccess,
+	loginFailure,
+	logoutStart,
+	logoutSuccess,
+	logoutFailure,
+} = adminSlice.actions;
 
 export default adminSlice.reducer;

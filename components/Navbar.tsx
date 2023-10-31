@@ -1,13 +1,14 @@
 "use client";
 
 import { useApiDomain } from "@/helper/hook";
+import { logoutStart, logoutSuccess } from "@/redux/admin/adminSlice";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { Key, useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 type NavLink = {
 	label: String;
@@ -72,7 +73,22 @@ const Navbar = () => {
 	const [shadow, setShadow] = useState(false);
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
 	const { domain } = useApiDomain();
-	const router = useRouter();
+	const dispatch = useDispatch();
+
+	const onLogout = useCallback(async () => {
+		try {
+			dispatch(logoutStart());
+			const res = await fetch(`${domain}/api/auth/logout`, {
+				method: "GET",
+			});
+			const data = await res?.json();
+			if (data?.delete) {
+				dispatch(logoutSuccess());
+			}
+		} catch (error) {
+			console.log(error);
+		}
+	}, [dispatch, domain]);
 
 	const onNavClick = () => {
 		setNavOpen(!navOpen);
@@ -199,12 +215,22 @@ const Navbar = () => {
 								))}
 							</div>
 						</div>
-						<Link
-							href={currentUser?._id ? "/profile" : "/login"}
-							className="mt-10 px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white text-center hover:opacity-95"
-						>
-							{currentUser?._id ? "Profile" : "Login"}
-						</Link>
+						<div className="flex flex-col w-full gap-4">
+							<Link
+								href={currentUser?._id ? "/profile" : "/login"}
+								className="mt-10 px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white text-center hover:opacity-95"
+							>
+								{currentUser?._id ? "Profile" : "Login"}
+							</Link>
+							{currentUser?._id && (
+								<button
+									className="bg-gradient-to-r from-[red] to-[#dd7575]"
+									onClick={onLogout}
+								>
+									Logout
+								</button>
+							)}
+						</div>
 					</div>
 				</div>
 			</div>
