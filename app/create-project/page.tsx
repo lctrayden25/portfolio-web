@@ -3,6 +3,7 @@
 import FieldInput from "@/components/form/FieldInput";
 import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 
@@ -29,6 +30,7 @@ const InputWrapper = ({ label, children }: InputWrapperProps) => {
 
 const CreateProject = () => {
 	const { domain } = useApiDomain();
+	const router = useRouter();
 	const {
 		register,
 		handleSubmit,
@@ -44,12 +46,14 @@ const CreateProject = () => {
 					body: JSON.stringify(data),
 				});
 				const resData = await res?.json();
-				console.log(resData);
+				if (!resData?.errors) {
+					router.push(`/profile`);
+				}
 			} catch (error) {
 				console.log(error);
 			}
 		},
-		[domain]
+		[domain, router]
 	);
 
 	return (
