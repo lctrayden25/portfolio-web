@@ -3,7 +3,7 @@ const { Schema } = mongoose as Mongoose;
 
 const projectsSchema = new Schema(
 	{
-		title: {
+		name: {
 			type: String,
 			required: true,
 		},

@@ -1,11 +1,17 @@
 "use client";
 
 import FieldInput from "@/components/form/FieldInput";
+import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
-import React from "react";
+import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
 
-type ProjectInput = {};
+type ProjectInput = {
+	name?: string;
+	imageSrc?: string;
+	tags?: string | string[];
+	descriptions?: string | string[];
+};
 
 type InputWrapperProps = {
 	label: string;
@@ -22,6 +28,7 @@ const InputWrapper = ({ label, children }: InputWrapperProps) => {
 };
 
 const CreateProject = () => {
+	const { domain } = useApiDomain();
 	const {
 		register,
 		handleSubmit,
@@ -29,9 +36,21 @@ const CreateProject = () => {
 		formState: { errors },
 	} = useForm();
 
-	const onFormSubmit = (data: ProjectInput) => {
-		console.log(data);
-	};
+	const onFormSubmit = useCallback(
+		async (data?: ProjectInput) => {
+			try {
+				const res = await fetch(`${domain}/api/project/create`, {
+					method: "POST",
+					body: JSON.stringify(data),
+				});
+				const resData = await res?.json();
+				console.log(resData);
+			} catch (error) {
+				console.log(error);
+			}
+		},
+		[domain]
+	);
 
 	return (
 		<div className="position flex flex-col p-3 max-w-5xl mx-auto h-screen items-center justify-center">
@@ -46,8 +65,8 @@ const CreateProject = () => {
 							<FieldInput type="text" {...register("name")} />
 						</InputWrapper>
 
-						<InputWrapper label="cover">
-							<FieldInput type="file" {...register("cover")} />
+						<InputWrapper label="imageSrc">
+							<FieldInput type="file" {...register("imageSrc")} />
 						</InputWrapper>
 
 						<InputWrapper label="tags">

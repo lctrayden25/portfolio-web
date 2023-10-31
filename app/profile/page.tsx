@@ -1,0 +1,101 @@
+"use client";
+
+import { useApiDomain } from "@/helper/hook";
+import Link from "next/link";
+import React, { useCallback, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+
+type ListingData = {
+	createdAt: string;
+	descriptions: string | string[];
+	imageSrc: string;
+	name: string;
+	tags: string | string[];
+	updatedAt: string;
+	_id: string;
+}[];
+
+const Profile = () => {
+	const { currentUser } = useSelector((state: any) => state.admin);
+	const [listing, setListing] = useState<ListingData>([]);
+	const { domain } = useApiDomain();
+
+	const fetchProjectList = useCallback(async () => {
+		try {
+			const res = await fetch(`${domain}/api/project/listing`, {
+				method: "GET",
+			});
+			const data = await res?.json();
+			if (data) {
+				setListing(data);
+			}
+		} catch (error) {
+			console.log(error);
+		}
+	}, [domain]);
+
+	const onDelete = useCallback(
+		async (id: string) => {
+			try {
+				const res = await fetch(`${domain}/api/project/delete/`, {
+					method: "delete",
+				});
+			} catch (error) {
+				console.log(error);
+			}
+		},
+		[domain]
+	);
+
+	useEffect(() => {
+		fetchProjectList();
+	}, [fetchProjectList]);
+
+	return (
+		<div className="w-full h-screen p-5">
+			<div className="flex flex-col gap-10 items-center justify-center max-w-3xl mx-auto">
+				<div className="flex flex-col gap-4 items-center mt-10">
+					<p className="text-3xl">Welcome back,</p>
+					<h2>{currentUser?.email}</h2>
+				</div>
+				<Link
+					href="/"
+					className="py-3 px-5 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
+				>
+					Add New Project
+				</Link>
+				<div className="flex flex-col gap-5 w-full">
+					{listing &&
+						listing?.map((list) => {
+							return (
+								<div
+									key={list?._id}
+									className="p-5 border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 hover:scale-[1.01] ease duration-200"
+								>
+									<div className="flex items-center justify-between">
+										<p className="font-semibold text-xl">{list?.name}</p>
+										<div className="flex items-center gap-5">
+											<button className="uppercase hover:opacity-95 py-3 px-5">
+												Edit
+											</button>
+											<button
+												className="uppercase hover:opacity-95 py-3 px-5 text-white bg-red-600"
+												onClick={() => onDelete(list?._id)}
+											>
+												Delete
+											</button>
+										</div>
+									</div>
+								</div>
+							);
+						})}
+				</div>
+				<Link href="/" className="uppercase hover:underline">
+					Back To Home
+				</Link>
+			</div>
+		</div>
+	);
+};
+
+export default Profile;
