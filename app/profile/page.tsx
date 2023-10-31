@@ -24,7 +24,8 @@ const Profile = () => {
 		try {
 			const res = await fetch(`${domain}/api/project/listing`, {
 				method: "GET",
-                cache: 'no-store',
+				cache: "no-store",
+				next: { revalidate: 0 },
 			});
 			const data = await res?.json();
 			if (data) {
@@ -37,10 +38,11 @@ const Profile = () => {
 
 	const onDelete = useCallback(
 		async (id: string) => {
+			alert(id);
 			try {
 				const res = await fetch(`${domain}/api/project/delete/`, {
 					method: "delete",
-                    cache: 'no-store',
+					cache: "no-store",
 				});
 			} catch (error) {
 				console.log(error);
@@ -81,20 +83,24 @@ const Profile = () => {
 							return (
 								<div
 									key={list?._id}
-									className="p-5 border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 hover:scale-[1.01] ease duration-200"
+									className="p-5 border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200"
 								>
 									<div className="flex items-center justify-between">
 										<p className="font-semibold text-xl">{list?.name}</p>
-										<div className="flex items-center gap-5">
-											<button className="uppercase hover:opacity-95 py-3 px-5">
+										<div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-5">
+											<Link
+												href="javascript:void(0)"
+												className="uppercase hover:opacity-95 text-sm"
+											>
 												Edit
-											</button>
-											<button
-												className="uppercase hover:opacity-95 py-3 px-5 text-white bg-red-600"
+											</Link>
+											<Link
+												className="uppercase hover:opacity-95 text-red-600 text-sm"
 												onClick={() => onDelete(list?._id)}
+												href="javascript:void(0)"
 											>
 												Delete
-											</button>
+											</Link>
 										</div>
 									</div>
 								</div>
