@@ -62,12 +62,17 @@ const Profile = () => {
 						{currentUser?.email}
 					</p>
 				</div>
-				<Link
-					href="/create-project"
-					className="py-3 px-5 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
-				>
-					Add New Project
-				</Link>
+				<div className="flex items-center gap-5 flex-col md:flex-row">
+					<Link
+						href="/create-project"
+						className="py-3 px-5 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
+					>
+						Add New Project
+					</Link>
+					<Link href="/" className="uppercase hover:underline">
+						Back To Home
+					</Link>
+				</div>
 				<div className="flex flex-col gap-5 w-full">
 					{listing &&
 						listing?.map((list) => {
@@ -94,9 +99,6 @@ const Profile = () => {
 							);
 						})}
 				</div>
-				<Link href="/" className="uppercase hover:underline">
-					Back To Home
-				</Link>
 			</div>
 		</div>
 	);

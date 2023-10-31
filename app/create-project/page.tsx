@@ -46,6 +46,7 @@ const CreateProject = () => {
 					body: JSON.stringify(data),
 				});
 				const resData = await res?.json();
+				alert(resData);
 				if (!resData?.errors) {
 					router.push(`/profile`);
 				}
@@ -84,7 +85,7 @@ const CreateProject = () => {
 					<div className="flex items-end gap-5 justify-between">
 						<button className="p-3">Submit</button>
 						<Link
-							href="/"
+							href="/profile"
 							className="text-red-700 hover:opacity-96 hover:underline"
 						>
 							Cancel
