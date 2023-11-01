@@ -81,7 +81,7 @@ const Login = () => {
 						</button>
 						<Link
 							href="/"
-							className="w-full text-center shadow-xl p-3 shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white"
+							className="w-full text-center shadow-xl p-3 shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[red] to-[#dd7575] text-white"
 						>
 							Cancel
 						</Link>
