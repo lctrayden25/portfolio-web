@@ -41,7 +41,7 @@ const CreateProject = () => {
 	const onFormSubmit = useCallback(
 		async (data?: ProjectInput) => {
 			try {
-				const res = await fetch(`${domain}/api/project/create`, {
+				const res = await fetch(`${domain}/api/project`, {
 					method: "POST",
 					cache: "no-store",
 					body: JSON.stringify(data),

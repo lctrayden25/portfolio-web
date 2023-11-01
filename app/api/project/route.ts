@@ -1,0 +1,41 @@
+import dbConnect from "@/lib/dbConnect";
+import Projects from "@/models/projects";
+import { NextRequest, NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+export const GET = async (req: NextRequest) => {
+	try {
+		await dbConnect();
+		const listing = await Projects.find();
+		return new NextResponse(JSON.stringify(listing), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 200 });
+	}
+};
+
+export const POST = async (req: NextRequest) => {
+	try {
+		await dbConnect();
+		const { name, imageSrc, tags, descriptions } = await req?.json();
+
+		const addProject = await Projects.create({
+			name,
+			imageSrc: "ss",
+			tags,
+			descriptions,
+		});
+
+		return new NextResponse(JSON.stringify(addProject), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
+};
+
+export const DELETE = async (req: NextRequest) => {
+	try {
+		await dbConnect();
+		return new NextResponse(JSON.stringify("delete"), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
+};
