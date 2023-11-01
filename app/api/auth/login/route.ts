@@ -11,7 +11,7 @@ export const POST = async (req: NextRequest) => {
 		const { email, password } = await req.json();
 		const verifyAdmin = await Admins.findOne({ email });
 		if (!verifyAdmin)
-			return new NextResponse(JSON.stringify("No admin found"), {
+			return new NextResponse(JSON.stringify({ error: "No admin found" }), {
 				status: 404,
 			});
 
@@ -19,7 +19,7 @@ export const POST = async (req: NextRequest) => {
 
 		if (!verifyPassword)
 			return new NextResponse(
-				JSON.stringify({ message: "Incorrect credentials." }),
+				JSON.stringify({ error: "Incorrect credentials." }),
 				{ status: 401 }
 			);
 

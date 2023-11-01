@@ -35,8 +35,9 @@ const Login = () => {
 				});
 
 				const resData = await res?.json();
-				if (!resData) {
+				if (resData?.error) {
 					dispatch(loginFailure());
+					return;
 				}
 				dispatch(loginSuccess(resData));
 				router.push(`/`);
