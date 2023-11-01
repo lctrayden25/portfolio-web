@@ -88,13 +88,13 @@ const Profile = () => {
 							return (
 								<div
 									key={list?._id}
-									className="p-5 border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200"
+									className="p-5 w-full border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200"
 								>
 									<div className="flex items-center justify-between">
 										<p className="font-semibold text-xl">{list?.name}</p>
 										<div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-5">
 											<Link
-												href="javascript:void(0)"
+												href={`/create-project/${list?._id}`}
 												className="uppercase hover:opacity-95 text-sm"
 											>
 												Edit
