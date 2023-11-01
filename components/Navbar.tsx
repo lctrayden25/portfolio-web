@@ -175,10 +175,7 @@ const Navbar = () => {
 								</li>
 							))}
 						</ul>
-						<div className="pt-40">
-							<div className="flex flex-col gap-10">
-								<p className="uppercase tracking-widest">{"Let's connect"}</p>
-							</div>
+						<div className="pt-20">
 							<div className="flex pt-10 gap-5">
 								{socialLink?.map((link) => (
 									<Link

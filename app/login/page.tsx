@@ -35,12 +35,12 @@ const Login = () => {
 				});
 
 				const resData = await res?.json();
-				if (resData?.error) {
+				if (resData?.error || !resData) {
 					dispatch(loginFailure());
 					return;
 				}
 				dispatch(loginSuccess(resData));
-				router.push(`/`);
+				router.push(`/profile`);
 			} catch (error) {
 				console.log(error);
 				dispatch(loginFailure());
@@ -77,7 +77,7 @@ const Login = () => {
 					/>
 					<div className="flex items-center gap-5 w-full">
 						<button className="p-3 w-full" disabled={loading}>
-							Submit
+							Login
 						</button>
 						<Link
 							href="/"

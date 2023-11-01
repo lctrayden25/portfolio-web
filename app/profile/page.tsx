@@ -77,7 +77,7 @@ const Profile = () => {
 						Back To Home
 					</Link>
 				</div>
-				<div className="flex flex-col gap-5 w-full">
+				<div className="flex flex-col gap-5 w-full mb-10">
 					{listing &&
 						listing?.map((list) => {
 							return (
