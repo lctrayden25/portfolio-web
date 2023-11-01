@@ -82,7 +82,6 @@ const Navbar = () => {
 				method: "GET",
 			});
 			const data = await res?.json();
-			alert(data?.delete)
 			if (data?.delete) {
 				dispatch(logoutSuccess());
 			}
