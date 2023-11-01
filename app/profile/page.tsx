@@ -47,13 +47,13 @@ const Profile = () => {
 				});
 				const data = await res?.json();
 				if (data?.message) {
-					router.refresh();
+					setListing(listing?.filter(list => list?._id !== id))
 				}
 			} catch (error) {
 				console.log(error);
 			}
 		},
-		[domain, router]
+		[domain, listing]
 	);
 
 	useEffect(() => {
