@@ -2,6 +2,7 @@
 
 import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -19,10 +20,11 @@ const Profile = () => {
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<ListingData>([]);
 	const { domain } = useApiDomain();
+	const router = useRouter();
 
 	const fetchProjectList = useCallback(async () => {
 		try {
-			const res = await fetch(`${domain}/api/project/listing`, {
+			const res = await fetch(`${domain}/api/project`, {
 				method: "GET",
 				cache: "no-store",
 				next: { revalidate: 0 },
@@ -38,17 +40,20 @@ const Profile = () => {
 
 	const onDelete = useCallback(
 		async (id: string) => {
-			alert(id);
 			try {
-				const res = await fetch(`${domain}/api/project/delete/`, {
-					method: "delete",
+				const res = await fetch(`${domain}/api/project/${id}`, {
+					method: "DELETE",
 					cache: "no-store",
 				});
+				const data = await res?.json();
+				if (data?.message) {
+					router.refresh();
+				}
 			} catch (error) {
 				console.log(error);
 			}
 		},
-		[domain]
+		[domain, router]
 	);
 
 	useEffect(() => {
@@ -77,8 +82,8 @@ const Profile = () => {
 						Back To Home
 					</Link>
 				</div>
-				<div className="flex flex-col gap-5 w-full mb-10">
-					{listing &&
+				<div className="flex flex-col gap-5 w-full mb-10 items-center">
+					{listing && listing?.length > 0 ? (
 						listing?.map((list) => {
 							return (
 								<div
@@ -105,7 +110,10 @@ const Profile = () => {
 									</div>
 								</div>
 							);
-						})}
+						})
+					) : (
+						<p className="text-red-700 text-xl">No Projects</p>
+					)}
 				</div>
 			</div>
 		</div>

@@ -1,0 +1,23 @@
+import dbConnect from "@/lib/dbConnect";
+import Projects from "@/models/projects";
+import { NextRequest, NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+export const DELETE = async (
+	req: NextRequest,
+	{ params }: { params: { id: string } }
+) => {
+	try {
+		await dbConnect();
+		const listing = await Projects.findById({ _id: params?.id });
+		if (!listing)
+			return new NextResponse(JSON.stringify({ error: "Not data found." }), {
+				status: 404,
+			});
+
+		await Projects.deleteOne({ _id: params.id });
+		return new NextResponse(JSON.stringify({ message: "Deleted"}), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
+};

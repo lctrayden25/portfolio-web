@@ -30,12 +30,3 @@ export const POST = async (req: NextRequest) => {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}
 };
-
-export const DELETE = async (req: NextRequest) => {
-	try {
-		await dbConnect();
-		return new NextResponse(JSON.stringify("delete"), { status: 200 });
-	} catch (error) {
-		return new NextResponse(JSON.stringify(error), { status: 500 });
-	}
-};
