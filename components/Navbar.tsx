@@ -134,6 +134,16 @@ const Navbar = () => {
 								{currentUser?._id ? "Profile" : "Login"}
 							</Link>
 						</li>
+						{currentUser?._id && (
+							<li>
+								<button
+									className="bg-gradient-to-r from-[red] to-[#dd7575] px-5 py-3"
+									onClick={onLogout}
+								>
+									Logout
+								</button>
+							</li>
+						)}
 					</ul>
 					<div
 						className="md:hidden hover:scale-105 cursor-pointer"

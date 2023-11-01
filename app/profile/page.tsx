@@ -47,7 +47,7 @@ const Profile = () => {
 				});
 				const data = await res?.json();
 				if (data?.message) {
-					setListing(listing?.filter(list => list?._id !== id))
+					setListing(listing?.filter((list) => list?._id !== id));
 				}
 			} catch (error) {
 				console.log(error);

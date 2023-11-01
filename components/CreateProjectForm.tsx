@@ -89,7 +89,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						</InputWrapper>
 					</div>
 					<div className="flex items-end gap-5 justify-between">
-						<button className="p-3">Submit</button>
+						<button className="px-5 py-3">Submit</button>
 						<Link
 							href="/profile"
 							className="text-red-700 hover:opacity-96 hover:underline"
