@@ -56,8 +56,8 @@ const Login = () => {
 	}, [currentUser?._id, router]);
 
 	return (
-		<div className="w-full h-screen p-3 relative flex items-center justify-center">
-			<div className="flex flex-col items-center gap-5 max-w-xl shadow-lg rounded-lg p-10 w-full">
+		<div className="w-full h-screen p-5 relative flex items-center justify-center">
+			<div className="flex flex-col items-center gap-5 max-w-xl shadow-lg rounded-lg p-5 w-full">
 				<p className="text-slate-800 text-3xl font-semibold">Login to CMS</p>
 				<form
 					onSubmit={handleSubmit(onFormSubmit)}

@@ -43,7 +43,7 @@ const CreateProject = () => {
 			try {
 				const res = await fetch(`${domain}/api/project/create`, {
 					method: "POST",
-					cache: 'no-store',
+					cache: "no-store",
 					body: JSON.stringify(data),
 				});
 				const resData = await res?.json();
@@ -59,14 +59,14 @@ const CreateProject = () => {
 	);
 
 	return (
-		<div className="position flex flex-col p-3 max-w-5xl mx-auto h-screen items-center justify-center">
+		<div className="position flex flex-col p-5 max-w-5xl mx-auto h-screen items-center justify-center">
 			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto ">
 				<h2>Add New Project</h2>
 				<form
 					onSubmit={handleSubmit(onFormSubmit)}
 					className="w-full flex flex-col gap-10"
 				>
-					<div className="flex flex-col gap-5">
+					<div className="flex flex-col gap-5 w-full items-center justify-center">
 						<InputWrapper label="Name">
 							<FieldInput type="text" {...register("name")} />
 						</InputWrapper>
