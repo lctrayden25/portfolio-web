@@ -51,7 +51,7 @@ const Login = () => {
 
 	useEffect(() => {
 		if (currentUser?._id) {
-			router.push("/");
+			router.push("/profile");
 		}
 	}, [currentUser?._id, router]);
 
