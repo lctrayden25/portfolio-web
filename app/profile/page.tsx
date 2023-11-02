@@ -56,6 +56,21 @@ const Profile = () => {
 		[domain, listing]
 	);
 
+	const onDeleteAll = useCallback(async () => {
+		try {
+			const res = await fetch(`${domain}/api/project`, {
+				method: "DELETE",
+				cache: "no-store",
+			});
+			const data = await res?.json();
+			if (data?.message) {
+				setListing([]);
+			}
+		} catch (error) {
+			console.log(error);
+		}
+	}, [domain]);
+
 	useEffect(() => {
 		fetchProjectList();
 	}, [fetchProjectList]);
@@ -72,12 +87,21 @@ const Profile = () => {
 					</p>
 				</div>
 				<div className="flex items-center gap-5 flex-col md:flex-row">
-					<Link
-						href="/create-project"
-						className="py-3 px-5 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
-					>
-						Add New Project
-					</Link>
+					<div className="flex items-center gap-5">
+						<Link
+							href="/create-project"
+							className="py-3 px-5 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
+						>
+							Add New Project
+						</Link>
+						<Link
+							className="py-3 px-5 rounded-lg uppercase hover:opacity-95 bg-gradient-to-r from-[red] to-[#dd7575] text-white"
+							onClick={onDeleteAll}
+							href="javascript:void(0)"
+						>
+							Delete
+						</Link>
+					</div>
 					<Link href="/" className="uppercase hover:underline">
 						Back To Home
 					</Link>

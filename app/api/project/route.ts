@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 export const GET = async (req: NextRequest) => {
 	try {
 		await dbConnect();
-		const listing = await Projects.find();
-		return new NextResponse(JSON.stringify(listing), { status: 200 });
+		const projectListing = await Projects.find();
+		return new NextResponse(JSON.stringify(projectListing), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 200 });
 	}
@@ -26,6 +26,17 @@ export const POST = async (req: NextRequest) => {
 		});
 
 		return new NextResponse(JSON.stringify(addProject), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
+};
+
+export const DELETE = async (req: NextRequest) => {
+	try {
+		await dbConnect();
+		const deleteAll = await Projects.deleteMany({});
+		console.log(deleteAll);
+		return new NextResponse(JSON.stringify(deleteAll), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}

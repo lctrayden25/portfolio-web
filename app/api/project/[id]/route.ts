@@ -16,7 +16,20 @@ export const DELETE = async (
 			});
 
 		await Projects.deleteOne({ _id: params.id });
-		return new NextResponse(JSON.stringify({ message: "Deleted"}), { status: 200 });
+		return new NextResponse(JSON.stringify({ message: "Deleted" }), {
+			status: 200,
+		});
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
+};
+
+export const GET = async (
+	req: NextRequest,
+	{ params }: { params: { id: string } }
+) => {
+	try {
+		return new NextResponse(JSON.stringify(params), { status: 500 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}

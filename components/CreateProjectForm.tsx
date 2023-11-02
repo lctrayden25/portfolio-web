@@ -76,15 +76,15 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							<FieldInput type="text" {...register("name")} />
 						</InputWrapper>
 
-						<InputWrapper label="imageSrc">
+						<InputWrapper label="Images">
 							<FieldInput type="file" {...register("imageSrc")} />
 						</InputWrapper>
 
-						<InputWrapper label="tags">
+						<InputWrapper label="Tags">
 							<FieldInput type="text" {...register("tags")} />
 						</InputWrapper>
 
-						<InputWrapper label="descriptions">
+						<InputWrapper label="Descriptions">
 							<FieldInput type="text" {...register("descriptions")} />
 						</InputWrapper>
 					</div>
