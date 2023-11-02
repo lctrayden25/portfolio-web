@@ -100,7 +100,7 @@ const Profile = () => {
 							onClick={onDeleteAll}
 							href="javascript:void(0)"
 						>
-							Delete
+							Delete All
 						</Link>
 					</div>
 					<Link href="/" className="uppercase hover:underline">
@@ -115,8 +115,8 @@ const Profile = () => {
 									key={list?._id}
 									className="p-5 w-full border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200"
 								>
-									<div className="flex items-center justify-between">
-										<div className="flex items-center gap-3">
+									<div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+										<div className="flex items-center gap-3 w-full">
 											<div className="w-20 h-20 object-cover border border-slate-300 flex justify-center items-center">
 												<Image
 													src={list?.imageSrc}
@@ -125,24 +125,24 @@ const Profile = () => {
 													alt={list?.name}
 												/>
 											</div>
-											<p className="font-semibold text-lg sm:text-xl">
-												{list?.name}
-											</p>
+											<p className="font-semibold text-xl">{list?.name}</p>
 										</div>
-										<div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5">
-											<Link
-												href={`/create-project/${list?._id}`}
-												className="uppercase hover:opacity-95 hover:underline text-sm font-semibold"
-											>
-												Edit
-											</Link>
-											<Link
-												className="uppercase hover:opacity-95 hover:underline text-red-600 text-sm font-semibold"
-												onClick={() => onDelete(list?._id)}
-												href="javascript:void(0)"
-											>
-												Delete
-											</Link>
+										<div>
+											<div className="flex flex-row items-start sm:items-center gap-4 sm:gap-5 justify-end w-full">
+												<Link
+													href={`/create-project/${list?._id}`}
+													className="uppercase hover:opacity-95 hover:underline text-sm font-semibold"
+												>
+													Edit
+												</Link>
+												<Link
+													className="uppercase hover:opacity-95 hover:underline text-red-600 text-sm font-semibold"
+													onClick={() => onDelete(list?._id)}
+													href="javascript:void(0)"
+												>
+													Delete
+												</Link>
+											</div>
 										</div>
 									</div>
 								</div>
