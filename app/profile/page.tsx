@@ -63,7 +63,7 @@ const Profile = () => {
 				cache: "no-store",
 			});
 			const data = await res?.json();
-			if (data?.message) {
+			if (data?.acknowledged) {
 				setListing([]);
 			}
 		} catch (error) {
