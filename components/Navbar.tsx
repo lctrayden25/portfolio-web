@@ -110,7 +110,7 @@ const Navbar = () => {
 		<div
 			className={`fixed w-full h-20 ${
 				shadow ? "shadow-xl" : ""
-			} z-[100] backdrop-blur-sm`}
+			} z-[100]`}
 		>
 			<div className="flex max-w-[1240px] mx-auto justify-end items-center w-full h-full px-5">
 				<div>
@@ -146,7 +146,7 @@ const Navbar = () => {
 						)}
 					</ul>
 					<div
-						className="md:hidden hover:scale-105 cursor-pointer rounded-full shadow-lg shadow-gray-400 p-3 ease-in duration-500"
+						className="md:hidden hover:scale-105 cursor-pointer rounded-full shadow-lg shadow-gray-400 p-3 ease-in duration-500 bg-white"
 						onClick={onNavClick}
 					>
 						<AiOutlineMenu size={25} color="#5651e5" />
