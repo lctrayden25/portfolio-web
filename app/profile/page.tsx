@@ -117,23 +117,27 @@ const Profile = () => {
 								>
 									<div className="flex items-center justify-between">
 										<div className="flex items-center gap-3">
-											<Image
-												src={list?.imageSrc}
-												height={100}
-												width={100}
-												alt={list?.name}
-											/>
-											<p className="font-semibold text-xl">{list?.name}</p>
+											<div className="w-20 h-20 object-cover border border-slate-300 flex justify-center items-center">
+												<Image
+													src={list?.imageSrc}
+													height={100}
+													width={100}
+													alt={list?.name}
+												/>
+											</div>
+											<p className="font-semibold text-lg sm:text-xl">
+												{list?.name}
+											</p>
 										</div>
-										<div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-5">
+										<div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5">
 											<Link
 												href={`/create-project/${list?._id}`}
-												className="uppercase hover:opacity-95 text-sm"
+												className="uppercase hover:opacity-95 hover:underline text-sm font-semibold"
 											>
 												Edit
 											</Link>
 											<Link
-												className="uppercase hover:opacity-95 text-red-600 text-sm"
+												className="uppercase hover:opacity-95 hover:underline text-red-600 text-sm font-semibold"
 												onClick={() => onDelete(list?._id)}
 												href="javascript:void(0)"
 											>

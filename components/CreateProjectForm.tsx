@@ -77,7 +77,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const handleImageUpload = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>): void => {
 			const file: File = e.target.files?.[0] as File;
-			console.log(file);
+
 			if (!file) {
 				setImageFile(undefined);
 				setImageUrl("");
@@ -122,7 +122,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 			deleteObject(deserfRef)
 				.then(() => {
-					console.log("delete from firebase");
+					console.log("deleted from firebase");
 					setImageFile(undefined);
 					setImageUrl(null);
 				})
@@ -139,6 +139,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				const res = await fetch(`${domain}/api/project`, {
 					method: "POST",
 					cache: "no-store",
+					headers: {
+						"Content-type": "application/json",
+					},
 					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
 				});
 				const resData = await res?.json();
@@ -152,9 +155,28 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		[domain, imageUrl, router]
 	);
 
-	const onUpdateFormSubmit = useCallback(async (data: ProjectInput) => {
-		alert("update");
-	}, []);
+	const onUpdateFormSubmit = useCallback(
+		async (data: ProjectInput) => {
+			try {
+				const res = await fetch(`${domain}/api/project/${projectId}`, {
+					method: "POST",
+					headers: {
+						"Content-type": "application/json",
+					},
+					cache: "no-store",
+					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
+				});
+				const resData = await res?.json();
+				if (resData) {
+					console.log(resData);
+					alert("updated");
+				}
+			} catch (error) {
+				console.log(error);
+			}
+		},
+		[domain, imageUrl, projectId]
+	);
 
 	const formDefaultValues = useMemo(() => {
 		const { name, imageSrc, tags, descriptions } = project ?? {};
@@ -228,7 +250,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						</InputWrapper>
 
 						<InputWrapper label="Descriptions">
-							<FieldInput type="text" {...register("descriptions")} />
+							<textarea
+								{...register("descriptions")}
+								className="rounded-lg p-3"
+								rows={5}
+							/>
 						</InputWrapper>
 					</div>
 					<div className="flex items-end gap-5 justify-between">

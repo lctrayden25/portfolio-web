@@ -35,3 +35,36 @@ export const GET = async (
 		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}
 };
+
+export const POST = async (
+	req: NextRequest,
+	{ params }: { params: { id: string } }
+) => {
+	try {
+		const { id } = params ?? {};
+		if (!id)
+			return new NextResponse(JSON.stringify({ error: `ID ${id} not found` }), {
+				status: 404,
+			});
+
+		const { name, imageSrc, tags, descriptions } = (await req.json()) ?? {};
+		const updated = await Projects.findByIdAndUpdate(
+			id,
+			{
+				$set: {
+					name,
+					imageSrc: imageSrc ?? "",
+					tags,
+					descriptions,
+				},
+			},
+			{
+				new: true,
+			}
+		);
+
+		return new NextResponse(JSON.stringify(updated), { status: 200 });
+	} catch (error) {
+		return new NextResponse(JSON.stringify(error), { status: 500 });
+	}
+};
