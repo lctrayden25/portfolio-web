@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import Image from "next/image";
 
 type ListingData = {
 	createdAt: string;
@@ -115,7 +116,15 @@ const Profile = () => {
 									className="p-5 w-full border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200"
 								>
 									<div className="flex items-center justify-between">
-										<p className="font-semibold text-xl">{list?.name}</p>
+										<div className="flex items-center gap-3">
+											<Image
+												src={list?.imageSrc}
+												height={100}
+												width={100}
+												alt={list?.name}
+											/>
+											<p className="font-semibold text-xl">{list?.name}</p>
+										</div>
 										<div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-5">
 											<Link
 												href={`/create-project/${list?._id}`}

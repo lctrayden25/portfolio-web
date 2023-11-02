@@ -30,7 +30,7 @@ export const GET = async (
 ) => {
 	try {
 		const listing = await Projects.findById({ _id: params?.id });
-		return new NextResponse(JSON.stringify(listing), { status: 500 });
+		return new NextResponse(JSON.stringify(listing), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}

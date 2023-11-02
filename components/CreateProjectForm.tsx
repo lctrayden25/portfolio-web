@@ -3,9 +3,17 @@
 import FieldInput from "@/components/form/FieldInput";
 import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useCallback } from "react";
+import { useParams, useRouter } from "next/navigation";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
+import Image from "next/image";
+import { storage } from "@/firebase/page";
+import {
+	ref,
+	getDownloadURL,
+	uploadBytesResumable,
+	deleteObject,
+} from "firebase/storage";
 
 type ProjectInput = {
 	name?: string;
@@ -29,14 +37,101 @@ const InputWrapper = ({ label, children }: InputWrapperProps) => {
 };
 
 const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
-	const { domain } = useApiDomain();
 	const router = useRouter();
+	const { domain } = useApiDomain();
+	const params = useParams();
+	const projectId = params?.id as string;
+	const [project, setProject] = useState<any>();
+
+	const [imageUrl, setImageUrl] = useState<string | null>(null);
+	const [imageFile, setImageFile] = useState<File>();
+	const [progressPercent, setProgressPercent] = useState<number>(0);
+
 	const {
 		register,
 		handleSubmit,
 		watch,
 		formState: { errors },
-	} = useForm();
+		reset,
+	} = useForm({
+		mode: "onBlur",
+	});
+
+	const getProject = useCallback(async () => {
+		if (!projectId) return;
+
+		try {
+			const res = await fetch(`${domain}/api/project/${projectId}`, {
+				method: "GET",
+				credentials: "include",
+			});
+			const data = await res?.json();
+			if (data) {
+				setProject(data);
+			}
+		} catch (error) {
+			console.log(error);
+		}
+	}, [domain, projectId]);
+
+	const handleImageUpload = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement>): void => {
+			const file: File = e.target.files?.[0] as File;
+			console.log(file);
+			if (!file) {
+				setImageFile(undefined);
+				setImageUrl("");
+				return;
+			}
+
+			setImageFile(file);
+			const storageRef = ref(storage, `images/${file.name}`);
+			const uploadTask = uploadBytesResumable(storageRef, file);
+
+			uploadTask.on(
+				"state_changed",
+				(snapshot) => {
+					const progress = Math.round(
+						(snapshot.bytesTransferred / snapshot.totalBytes) * 100
+					);
+					setProgressPercent(progress);
+				},
+				(error) => {
+					console.log("upload failure: ", error);
+				},
+				() => {
+					getDownloadURL(uploadTask.snapshot.ref).then((downloadUrl) => {
+						setImageUrl(downloadUrl);
+					});
+				}
+			);
+		},
+		[]
+	);
+
+	const handleImageRemove = useCallback(
+		(e: React.MouseEvent<HTMLElement>): void => {
+			if (!project?.imageSrc && !imageFile?.name) return;
+
+			const httpsReference = ref(storage, project?.imageSrc);
+
+			const deserfRef = ref(
+				storage,
+				`images/${imageFile?.name ?? httpsReference?.name}`
+			);
+
+			deleteObject(deserfRef)
+				.then(() => {
+					console.log("delete from firebase");
+					setImageFile(undefined);
+					setImageUrl(null);
+				})
+				.catch((error: any) => {
+					console.log("delete failure: ", error);
+				});
+		},
+		[imageFile?.name, project?.imageSrc]
+	);
 
 	const onCreateFormSubmit = useCallback(
 		async (data?: ProjectInput) => {
@@ -44,7 +139,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				const res = await fetch(`${domain}/api/project`, {
 					method: "POST",
 					cache: "no-store",
-					body: JSON.stringify(data),
+					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
 				});
 				const resData = await res?.json();
 				if (!resData?.errors) {
@@ -54,12 +149,32 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				console.log(error);
 			}
 		},
-		[domain, router]
+		[domain, imageUrl, router]
 	);
 
 	const onUpdateFormSubmit = useCallback(async (data: ProjectInput) => {
 		alert("update");
 	}, []);
+
+	const formDefaultValues = useMemo(() => {
+		const { name, imageSrc, tags, descriptions } = project ?? {};
+		return { name, imageSrc, tags, descriptions };
+	}, [project]);
+
+	useEffect(() => {
+		if (!project) {
+			getProject();
+		}
+	}, [getProject, project]);
+
+	useEffect(() => {
+		if (isUpdate && formDefaultValues) {
+			setImageUrl(formDefaultValues?.imageSrc);
+			reset(formDefaultValues, {
+				keepDirtyValues: true,
+			});
+		}
+	}, [formDefaultValues, isUpdate, reset]);
 
 	return (
 		<div className="position flex flex-col p-5 max-w-5xl mx-auto h-screen items-center justify-center">
@@ -76,9 +191,37 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							<FieldInput type="text" {...register("name")} />
 						</InputWrapper>
 
-						<InputWrapper label="Images">
-							<FieldInput type="file" {...register("imageSrc")} />
-						</InputWrapper>
+						<div className="flex flex-col w-full gap-3">
+							<InputWrapper label="Images">
+								<div className="flex flex-col gap-3">
+									{imageUrl && (
+										<Image
+											src={imageUrl}
+											alt="Project Cover"
+											height={500}
+											width={500}
+										/>
+									)}
+									<div className="flex flex-row items-center gap-2">
+										<FieldInput
+											type="file"
+											{...register("imageSrc")}
+											onChange={handleImageUpload}
+										/>
+										<button
+											type="button"
+											className="bg-red-500 rounded-md text-white"
+											onClick={handleImageRemove}
+										>
+											remove
+										</button>
+									</div>
+								</div>
+							</InputWrapper>
+							{/* {progressPercent > 0 && progressPercent <= 100 && (
+								<p>{progressPercent}</p>
+							)} */}
+						</div>
 
 						<InputWrapper label="Tags">
 							<FieldInput type="text" {...register("tags")} />

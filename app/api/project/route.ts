@@ -20,7 +20,7 @@ export const POST = async (req: NextRequest) => {
 
 		const addProject = await Projects.create({
 			name,
-			imageSrc: "ss",
+			imageSrc,
 			tags,
 			descriptions,
 		});
