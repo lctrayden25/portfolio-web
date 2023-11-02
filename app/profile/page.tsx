@@ -88,15 +88,15 @@ const Profile = () => {
 					</p>
 				</div>
 				<div className="flex items-center gap-5 flex-col md:flex-row">
-					<div className="flex items-center gap-5">
+					<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
 						<Link
 							href="/create-project"
-							className="py-3 px-5 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
+							className="w-full whitespace-nowrap py-3 px-5 shadow-xl shadow-gray-400 rounded-lg uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
 						>
 							Add New Project
 						</Link>
 						<Link
-							className="py-3 px-5 rounded-lg uppercase hover:opacity-95 bg-gradient-to-r from-[red] to-[#dd7575] text-white"
+							className="w-full whitespace-nowrap py-3 px-5 rounded-lg uppercase hover:opacity-95 bg-gradient-to-r from-[red] to-[#dd7575] text-white text-center"
 							onClick={onDeleteAll}
 							href="javascript:void(0)"
 						>
