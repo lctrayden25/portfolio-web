@@ -146,10 +146,10 @@ const Navbar = () => {
 						)}
 					</ul>
 					<div
-						className="md:hidden hover:scale-105 cursor-pointer"
+						className="md:hidden hover:scale-105 cursor-pointer rounded-full shadow-lg shadow-gray-400 p-3 ease-in duration-500"
 						onClick={onNavClick}
 					>
-						<AiOutlineMenu size={25} />
+						<AiOutlineMenu size={25} color="#5651e5" />
 					</div>
 				</div>
 			</div>
@@ -172,7 +172,7 @@ const Navbar = () => {
 							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500"
 							onClick={onNavClick}
 						>
-							<AiOutlineClose size={25} />
+							<AiOutlineClose size={25} color={"#5651e5"} />
 						</div>
 					</div>
 					<div className="flex flex-col">
