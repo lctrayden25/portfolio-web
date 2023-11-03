@@ -1,12 +1,13 @@
 "use client";
 import CreateProjectForm from "@/components/CreateProjectForm";
+import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import React from "react";
 
 const UpdateProject = () => {
 	return (
-		<div>
+		<AnimateWrapper>
 			<CreateProjectForm isUpdate={true} />
-		</div>
+		</AnimateWrapper>
 	);
 };
 
