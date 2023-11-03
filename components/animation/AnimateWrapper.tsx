@@ -13,7 +13,7 @@ const AnimateWrapper = ({ children }: { children: React.ReactNode }) => {
 			variants={variants}
 			initial="hidden"
 			animate="enter"
-			transition={{ type: "ease-in" }}
+			transition={{ type: "ease-in", duration: "0.5" }}
 		>
 			{children}
 		</motion.main>
