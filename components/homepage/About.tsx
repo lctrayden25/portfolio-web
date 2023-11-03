@@ -13,12 +13,29 @@ const About = () => {
 					<p className="uppercase tracking-widest text-sm text-gray-600 font-mono">
 						{"Let's build something together"}
 					</p>
-					<h1 className="py-2 md:py-4 text-gray-700">
+					<motion.h1
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ delay: 0.7, type: "spring" }}
+						className="py-2 md:py-4 text-gray-700"
+					>
 						{"Hi, I'm "}
 						<span className="text-[#5651e5]">{"Rayden"}</span>
-					</h1>
-					<h1 className="py-2 text-gray-700">{"A Web developer"}</h1>
-					<motion.p className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono">
+					</motion.h1>
+					<motion.h1
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ delay: 0.8, type: "spring" }}
+						className="py-2 text-gray-700"
+					>
+						{"A Web developer"}
+					</motion.h1>
+					<motion.p
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ delay: 0.9, type: "spring" }}
+						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono"
+					>
 						{
 							"I'm a web developer specializing in building exceptional digital experience, love to develop something with different tools. Let's chat with me for the cooperation."
 						}
@@ -30,7 +47,7 @@ const About = () => {
 								href={link?.href ?? "#"}
 								target={link?.href ? "_blank" : "_self"}
 							>
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
+								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
 									{link?.icon}
 								</div>
 							</Link>

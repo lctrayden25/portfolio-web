@@ -169,7 +169,7 @@ const Navbar = () => {
 					<div className="flex w-full items-center justify-between border-b border-gray-300 py-5">
 						<h3 className="text-lg font-mono">{"Rayden Li"}</h3>
 						<div
-							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500"
+							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500 bg-white"
 							onClick={onNavClick}
 						>
 							<AiOutlineClose size={25} color={"#5651e5"} />
@@ -196,7 +196,7 @@ const Navbar = () => {
 										href={link?.href}
 										target={link?.href ? "_blank" : "_self"}
 									>
-										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500">
+										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
 											{link?.icon}
 										</div>
 									</Link>
