@@ -5,6 +5,11 @@ import { socialLink } from "../Navbar";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+const fadeInit = {
+	initial: { opacity: 0 },
+	animate: { opacity: 1 },
+};
+
 const About = () => {
 	return (
 		<div id="about" className="w-full h-screen text-center">
@@ -14,26 +19,26 @@ const About = () => {
 						{"Let's build something together"}
 					</p> */}
 					<motion.h1
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ delay: 0.7, type: "spring" }}
+						initial={fadeInit.initial}
+						animate={fadeInit.animate}
+						transition={{ delay: 0.5, type: "spring" }}
 						className="py-2 md:py-4 text-gray-700"
 					>
 						{"Hi, I'm "}
 						<span className="text-[#5651e5]">{"Rayden"}</span>
 					</motion.h1>
 					<motion.h1
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ delay: 0.8, type: "spring" }}
+						initial={fadeInit.initial}
+						animate={fadeInit.animate}
+						transition={{ delay: 0.6, type: "spring" }}
 						className="py-2 text-gray-700"
 					>
 						{"A Web developer"}
 					</motion.h1>
 					<motion.p
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ delay: 0.9, type: "spring" }}
+						initial={fadeInit.initial}
+						animate={fadeInit.animate}
+						transition={{ delay: 0.7, type: "spring" }}
 						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono"
 					>
 						{
@@ -41,16 +46,22 @@ const About = () => {
 						}
 					</motion.p>
 					<div className="flex pt-10 gap-5 justify-between max-w-[300px] mx-auto items-center">
-						{socialLink?.map((link) => (
-							<Link
+						{socialLink?.map((link, index) => (
+							<motion.div
 								key={link?.key}
-								href={link?.href ?? "#"}
-								target={link?.href ? "_blank" : "_self"}
+								initial={fadeInit.initial}
+								animate={fadeInit.animate}
+								transition={{ delay: 0.8 + index / 10, type: "spring" }}
 							>
-								<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
-									{link?.icon}
-								</div>
-							</Link>
+								<Link
+									href={link?.href ?? "#"}
+									target={link?.href ? "_blank" : "_self"}
+								>
+									<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
+										{link?.icon}
+									</div>
+								</Link>
+							</motion.div>
 						))}
 					</div>
 				</div>
