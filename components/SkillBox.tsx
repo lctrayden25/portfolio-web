@@ -18,7 +18,7 @@ const SkillBox = ({ label, icon, size }: SkillBoxProps) => {
 		<motion.div
 			style={{
 				opacity: scaleProgress,
-				scale: scaleProgress,
+				// scale: scaleProgress,
 			}}
 			ref={ref}
 		>
