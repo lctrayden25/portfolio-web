@@ -10,9 +10,9 @@ const About = () => {
 		<div id="about" className="w-full h-screen text-center">
 			<div className="max-w-[1024px] w-full h-full mx-auto p-5 flex justify-center items-center">
 				<div>
-					<p className="uppercase tracking-widest text-sm text-gray-600 font-mono">
+					{/* <p className="uppercase tracking-widest text-sm text-gray-600 font-mono">
 						{"Let's build something together"}
-					</p>
+					</p> */}
 					<motion.h1
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
