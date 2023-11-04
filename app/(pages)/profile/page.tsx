@@ -53,6 +53,7 @@ const Profile = () => {
 				const data = await res?.json();
 				if (data?.message) {
 					setListing(listing?.filter((list) => list?._id !== id));
+					alert("deleted")
 				}
 			} catch (error) {
 				console.log(error);
