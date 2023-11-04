@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import Image from "next/image";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import LinkButton from "@/components/LinkButton";
+import InfoModal from "@/components/InfoModal";
 
 type ListingData = {
 	createdAt: string;
@@ -22,6 +23,7 @@ type ListingData = {
 const Profile = () => {
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<ListingData>([]);
+	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const { domain } = useApiDomain();
 	const router = useRouter();
 
@@ -96,7 +98,7 @@ const Profile = () => {
 							{listing && listing?.length > 0 && (
 								<LinkButton
 									label="Delete All"
-									onClick={onDeleteAll}
+									onClick={() => setIsOpen(true)}
 									href="javascript:void(0)"
 									variant="error"
 								/>
@@ -156,6 +158,31 @@ const Profile = () => {
 					</div>
 				</div>
 			</div>
+			<InfoModal
+				title={"Delete All Project"}
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				titleCenter={true}
+			>
+				<div className="flex flex-col gap-5">
+					<p className="text-center text-xl">
+						Are you sure delete all projects ?
+					</p>
+					<div className="flex gap-4 justify-end">
+						<LinkButton
+							label="Yes"
+							href={"javascript:void(0)"}
+							variant="error"
+							onClick={onDeleteAll}
+						/>
+						<LinkButton
+							label="No"
+							href={"javascript:void(0)"}
+							onClick={() => setIsOpen(false)}
+						/>
+					</div>
+				</div>
+			</InfoModal>
 		</AnimateWrapper>
 	);
 };
