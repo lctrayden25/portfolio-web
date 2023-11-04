@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Image from "next/image";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
+import LinkButton from "@/components/LinkButton";
 
 type ListingData = {
 	createdAt: string;
@@ -79,7 +80,7 @@ const Profile = () => {
 
 	return (
 		<AnimateWrapper>
-			<div className="w-full h-screen p-5">
+			<div className="w-full min-h-screen p-5">
 				<div className="flex flex-col gap-10 items-center justify-center max-w-3xl mx-auto">
 					<div className="flex flex-col gap-4 items-center mt-10">
 						<p className="text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">
@@ -91,21 +92,18 @@ const Profile = () => {
 					</div>
 					<div className="flex items-center gap-5 flex-col md:flex-row">
 						<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
-							<Link
-								href="/create-project"
-								className="w-full whitespace-nowrap py-3 px-5 shadow-xl shadow-gray-400 rounded-lg uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
-							>
-								Add New Project
-							</Link>
-							<Link
-								className="w-full whitespace-nowrap py-3 px-5 rounded-lg uppercase hover:opacity-95 bg-gradient-to-r from-[red] to-[#dd7575] text-white text-center"
+							<LinkButton label="Add New Project" href="/create-project" />
+							<LinkButton
+								label="Delete All"
 								onClick={onDeleteAll}
 								href="javascript:void(0)"
-							>
-								Delete All
-							</Link>
+								variant="error"
+							/>
 						</div>
-						<Link href="/" className="uppercase hover:underline">
+						<Link
+							href="/"
+							className="uppercase hover:underline w-full text-center"
+						>
 							Back To Home
 						</Link>
 					</div>

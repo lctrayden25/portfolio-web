@@ -11,6 +11,7 @@ import {
 	loginSuccess,
 } from "@/redux/admin/adminSlice";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
+import LinkButton from "@/components/LinkButton";
 
 const Login = () => {
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
@@ -81,12 +82,7 @@ const Login = () => {
 							<button className="p-3 w-full" disabled={loading}>
 								Login
 							</button>
-							<Link
-								href="/"
-								className="w-full text-center shadow-xl p-3 shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[red] to-[#dd7575] text-white"
-							>
-								Cancel
-							</Link>
+							<LinkButton href="/" label={"Cancel"} variant="error" />
 						</div>
 					</form>
 				</div>

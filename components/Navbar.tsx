@@ -9,6 +9,7 @@ import React, { Key, useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
+import LinkButton from "./LinkButton";
 
 type NavLink = {
 	label: String;
@@ -107,11 +108,7 @@ const Navbar = () => {
 	}, [shadow]);
 
 	return (
-		<div
-			className={`fixed w-full h-20 ${
-				shadow ? "shadow-xl" : ""
-			} z-[100]`}
-		>
+		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[100]`}>
 			<div className="flex max-w-[1240px] mx-auto justify-end items-center w-full h-full px-5">
 				<div>
 					<ul className="hidden md:flex md:items-center gap-5">
@@ -120,19 +117,16 @@ const Navbar = () => {
 								<Link
 									href={link?.url}
 									className="text-md uppercase font-semibold hover:underline"
-									// onClick={handleScroll}
 								>
 									{link?.label}
 								</Link>
 							</li>
 						))}
 						<li>
-							<Link
+							<LinkButton
+								label={currentUser?._id ? "Profile" : "Login"}
 								href={currentUser?._id ? "/profile" : "/login"}
-								className="px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95"
-							>
-								{currentUser?._id ? "Profile" : "Login"}
-							</Link>
+							/>
 						</li>
 						{currentUser?._id && (
 							<li>
@@ -203,20 +197,18 @@ const Navbar = () => {
 								))}
 							</div>
 						</div>
-						<div className="flex flex-col w-full gap-4">
-							<Link
+						<div className="flex flex-col w-full gap-4 mt-10">
+							<LinkButton
+								label={currentUser?._id ? "Profile" : "Login"}
 								href={currentUser?._id ? "/profile" : "/login"}
-								className="mt-10 px-5 py-3 shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white text-center hover:opacity-95"
-							>
-								{currentUser?._id ? "Profile" : "Login"}
-							</Link>
+							/>
 							{currentUser?._id && (
-								<button
-									className="bg-gradient-to-r from-[red] to-[#dd7575]"
+								<LinkButton
+									label="Logout"
+									href={"javascript:void(0)"}
 									onClick={onLogout}
-								>
-									Logout
-								</button>
+									variant="error"
+								/>
 							)}
 						</div>
 					</div>

@@ -199,7 +199,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	}, [formDefaultValues, isUpdate, reset]);
 
 	return (
-		<div className="position flex flex-col p-5 max-w-5xl mx-auto h-screen items-center justify-center">
+		<div className="position flex flex-col p-5 max-w-5xl mx-auto min-h-screen items-center justify-center">
 			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto ">
 				<h2>{isUpdate ? "Update Project" : "Add New Project"}</h2>
 				<form
