@@ -242,9 +242,15 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 									</div>
 								</div>
 							</InputWrapper>
-							{/* {progressPercent > 0 && progressPercent <= 100 && (
-								<p>{progressPercent}</p>
-							)} */}
+							{progressPercent > 0 && progressPercent <= 100 && (
+								<p
+									className={`${
+										progressPercent < 100 ? `text-slate-600` : `text-green-600`
+									} font-semibold`}
+								>{`${
+									progressPercent < 100 ? `Uploading` : `Completed`
+								}...${progressPercent}%`}</p>
+							)}
 						</div>
 
 						<InputWrapper label="Tags">
@@ -264,7 +270,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						</InputWrapper>
 					</div>
 					<div className="flex items-end gap-5 justify-between">
-						<button className="px-5 py-3">
+						<button
+							type="submit"
+							className="px-5 py-3 bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white  disabled:from-[#94A3B8] disabled:to-[#94A3B8] disabled:cursor-not-allowed"
+							disabled={progressPercent > 0 && progressPercent < 100}
+						>
 							{isUpdate ? "Update" : "Create"}
 						</button>
 						<Link

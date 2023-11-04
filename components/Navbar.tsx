@@ -10,6 +10,7 @@ import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import LinkButton from "./LinkButton";
+import { motion } from "framer-motion";
 
 type NavLink = {
 	label: String;
@@ -171,15 +172,16 @@ const Navbar = () => {
 					</div>
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
-							{navLink?.map((link) => (
-								<li
+							{navLink?.map((link, index) => (
+								<motion.div
 									key={link?.key}
-									className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500"
 								>
-									<Link href={link?.url} onClick={onLinkClick}>
-										{link?.label}
-									</Link>
-								</li>
+									<li className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500">
+										<Link href={link?.url} onClick={onLinkClick}>
+											{link?.label}
+										</Link>
+									</li>
+								</motion.div>
 							))}
 						</ul>
 						<div className="pt-20">
