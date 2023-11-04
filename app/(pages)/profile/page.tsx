@@ -93,12 +93,14 @@ const Profile = () => {
 					<div className="flex items-center gap-5 flex-col md:flex-row">
 						<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
 							<LinkButton label="Add New Project" href="/create-project" />
-							<LinkButton
-								label="Delete All"
-								onClick={onDeleteAll}
-								href="javascript:void(0)"
-								variant="error"
-							/>
+							{listing && listing?.length > 0 && (
+								<LinkButton
+									label="Delete All"
+									onClick={onDeleteAll}
+									href="javascript:void(0)"
+									variant="error"
+								/>
+							)}
 						</div>
 						<Link
 							href="/"
