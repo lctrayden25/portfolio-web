@@ -165,7 +165,7 @@ const Profile = () => {
 				titleCenter={true}
 			>
 				<div className="flex flex-col gap-5">
-					<p className="text-center text-xl">
+					<p className="text-center text-md md:text-xl">
 						Are you sure delete all projects ?
 					</p>
 					<div className="flex gap-4 justify-end">
