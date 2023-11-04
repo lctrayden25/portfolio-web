@@ -139,6 +139,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				const res = await fetch(`${domain}/api/project`, {
 					method: "POST",
 					cache: "no-store",
+					credentials: "include",
 					headers: {
 						"Content-type": "application/json",
 					},
@@ -157,9 +158,12 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
+			const { tags, descriptions } = data ?? {};
+			const tagsArr = tags?.[0]?.split("\n");
 			try {
 				const res = await fetch(`${domain}/api/project/${projectId}`, {
 					method: "POST",
+					credentials: "include",
 					headers: {
 						"Content-type": "application/json",
 					},
@@ -232,8 +236,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 										/>
 										<button
 											type="button"
-											className="bg-red-500 rounded-md text-white"
+											className="bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed"
 											onClick={handleImageRemove}
+											disabled={!imageFile && !imageUrl}
 										>
 											remove
 										</button>
@@ -246,7 +251,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						</div>
 
 						<InputWrapper label="Tags">
-							<FieldInput type="text" {...register("tags")} />
+							<textarea
+								{...register("tags")}
+								className="rounded-lg p-3"
+								rows={5}
+							/>
 						</InputWrapper>
 
 						<InputWrapper label="Descriptions">

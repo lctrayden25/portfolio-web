@@ -11,10 +11,10 @@ const projectsSchema = new Schema(
 			type: String,
 		},
 		tags: {
-			type: [String],
+			type: String,
 		},
 		descriptions: {
-			type: [String],
+			type: String,
 		},
 	},
 	{

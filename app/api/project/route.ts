@@ -17,7 +17,6 @@ export const POST = async (req: NextRequest) => {
 	try {
 		await dbConnect();
 		const { name, imageSrc, tags, descriptions } = await req?.json();
-		console.log(descriptions)
 
 		const addProject = await Projects.create({
 			name,
