@@ -158,7 +158,6 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
-
 			try {
 				const res = await fetch(`${domain}/api/project/${projectId}`, {
 					method: "POST",
@@ -170,14 +169,14 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
 				});
 				const resData = await res?.json();
-				// if (resData) {
-				// 	console.log(resData);
-				// }
+				if (resData) {
+					router.push(`/profile`);
+				}
 			} catch (error) {
 				console.log(error);
 			}
 		},
-		[domain, imageUrl, projectId]
+		[domain, imageUrl, projectId, router]
 	);
 
 	const formDefaultValues = useMemo(() => {
@@ -265,7 +264,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						</InputWrapper>
 					</div>
 					<div className="flex items-end gap-5 justify-between">
-						<button className="px-5 py-3">Submit</button>
+						<button className="px-5 py-3">
+							{isUpdate ? "Update" : "Create"}
+						</button>
 						<Link
 							href="/profile"
 							className="text-red-700 hover:opacity-96 hover:underline"
