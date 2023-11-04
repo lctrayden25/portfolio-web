@@ -158,8 +158,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
-			const { tags, descriptions } = data ?? {};
-			const tagsArr = tags?.[0]?.split("\n");
+
 			try {
 				const res = await fetch(`${domain}/api/project/${projectId}`, {
 					method: "POST",
@@ -171,10 +170,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
 				});
 				const resData = await res?.json();
-				if (resData) {
-					console.log(resData);
-					alert("updated");
-				}
+				// if (resData) {
+				// 	console.log(resData);
+				// }
 			} catch (error) {
 				console.log(error);
 			}
@@ -272,7 +270,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							href="/profile"
 							className="text-red-700 hover:opacity-96 hover:underline"
 						>
-							Cancel
+							Back
 						</Link>
 					</div>
 				</form>
