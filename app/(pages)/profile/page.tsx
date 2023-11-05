@@ -26,9 +26,11 @@ const Profile = () => {
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<ListingData>([]);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
+	const [loading, setLoading] = useState<boolean>(false);
 	const { domain } = useApiDomain();
 
 	const fetchProjectList = useCallback(async () => {
+		setLoading(true);
 		try {
 			const res = await fetch(`${domain}/api/project`, {
 				method: "GET",
@@ -38,9 +40,11 @@ const Profile = () => {
 			const data = await res?.json();
 			if (data) {
 				setListing(data);
+				setLoading(false);
 			}
 		} catch (error) {
 			console.log(error);
+			setLoading(false);
 		}
 	}, [domain]);
 
@@ -122,7 +126,9 @@ const Profile = () => {
 						</div>
 					</div>
 					<div className="flex flex-col gap-5 w-full mb-10 items-center">
-						{listing && listing?.length > 0 ? (
+						{loading ? (
+							"loading"
+						) : listing && listing?.length > 0 ? (
 							listing?.map((list) => {
 								return (
 									<div
