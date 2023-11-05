@@ -122,7 +122,7 @@ const Profile = () => {
 									>
 										<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
 											<div className="flex items-center gap-3 w-full">
-												<div className="w-20 h-20 object-cover rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none group-hover:scale-110 ease transition-all">
+												<div className="w-20 h-20 object-cover rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none ease transition-all">
 													<Image
 														src={list?.imageSrc}
 														height={100}
@@ -143,7 +143,7 @@ const Profile = () => {
 														Edit
 													</Link>
 													<Link
-														className="uppercase hover:opacity-95 hover:underline text-red-600 text-sm font-semibold"
+														className="uppercase hover:opacity-95 hover:underline text-red-400 text-sm font-semibold"
 														onClick={() => onDelete(list?._id)}
 														href="javascript:void(0)"
 													>
