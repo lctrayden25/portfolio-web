@@ -9,6 +9,7 @@ import Image from "next/image";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import LinkButton from "@/components/LinkButton";
 import InfoModal from "@/components/InfoModal";
+import { ProjectStatus } from "@/utils/constant";
 
 type ListingData = {
 	createdAt: string;
@@ -16,6 +17,7 @@ type ListingData = {
 	imageSrc: string;
 	name: string;
 	tags: string | string[];
+	status?: ProjectStatus;
 	updatedAt: string;
 	_id: string;
 }[];
@@ -118,7 +120,11 @@ const Profile = () => {
 								return (
 									<div
 										key={list?._id}
-										className="group px-5 py-3 w-full border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#709dff]"
+										className={`group px-5 py-3 w-full border ${
+											list?.status === ProjectStatus?.Published
+												? "border-none"
+												: "border-yellow-500"
+										} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#709dff] hover:border-none`}
 									>
 										<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
 											<div className="flex items-center gap-3 w-full">

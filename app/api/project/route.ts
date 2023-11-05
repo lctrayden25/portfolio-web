@@ -11,7 +11,7 @@ export const GET = async (req: NextRequest) => {
 
 		const projectListing = await Projects.find(
 			statusParams ? { status: statusParams } : {}
-		).sort({ createdAt: -1 });
+		).sort({ createdAt: 1 });
 		return new NextResponse(JSON.stringify(projectListing), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 200 });
