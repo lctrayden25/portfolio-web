@@ -6,7 +6,12 @@ export const dynamic = "force-dynamic";
 export const GET = async (req: NextRequest) => {
 	try {
 		await dbConnect();
-		const projectListing = await Projects.find();
+		const { searchParams } = new URL(req?.url);
+		const statusParams = searchParams?.get("status");
+
+		const projectListing = await Projects.find(
+			statusParams ? { status: statusParams } : {}
+		).sort({ createdAt: -1 });
 		return new NextResponse(JSON.stringify(projectListing), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 200 });

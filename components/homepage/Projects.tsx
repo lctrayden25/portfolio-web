@@ -13,6 +13,7 @@ import InfoModal from "../InfoModal";
 import SkillTag from "../SkillTag";
 import { projectData } from "@/utils/dataset";
 import { useApiDomain } from "@/helper/hook";
+import { ProjectStatus } from "@/utils/constant";
 
 type ProjectType = {
 	name: string;
@@ -32,9 +33,12 @@ const Projects = () => {
 
 	const fetchProjectList = useCallback(async () => {
 		try {
-			const res = await fetch(`${domain}/api/project`, {
-				method: "GET",
-			});
+			const res = await fetch(
+				`${domain}/api/project?status=${ProjectStatus.Published}`,
+				{
+					method: "GET",
+				}
+			);
 			const data = await res?.json();
 			if (data) setProjects(data);
 		} catch (error) {
