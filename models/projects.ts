@@ -13,19 +13,24 @@ const projectsSchema = new Schema(
 		tags: {
 			type: String,
 		},
+		status: {
+			type: String,
+			required: true,
+		},
 		descriptions: {
 			type: String,
 		},
 		developedAt: {
-			type: Date
-		}
+			type: Date,
+		},
 	},
 	{
 		timestamps: true,
-		versionKey: false
+		versionKey: false,
 	}
 );
 
-const Projects = mongoose.models.Projects || mongoose.model("Projects", projectsSchema);
+const Projects =
+	mongoose.models.Projects || mongoose.model("Projects", projectsSchema);
 
 export default Projects;

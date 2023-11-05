@@ -5,8 +5,9 @@ import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
+import Select from "react-select";
 import { storage } from "@/firebase/page";
 import {
 	ref,
@@ -14,12 +15,14 @@ import {
 	uploadBytesResumable,
 	deleteObject,
 } from "firebase/storage";
+import { ProjectStatus, projectStatus } from "@/utils/constant";
 
 type ProjectInput = {
 	name?: string;
 	imageSrc?: string;
 	tags?: string | string[];
 	descriptions?: string | string[];
+	status?: ProjectStatus;
 };
 
 type InputWrapperProps = {
@@ -51,6 +54,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		register,
 		handleSubmit,
 		watch,
+		control,
 		formState: { errors },
 		reset,
 	} = useForm({
@@ -133,28 +137,25 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		[imageFile?.name, project?.imageSrc]
 	);
 
-	const onCreateFormSubmit = useCallback(
-		async (data?: ProjectInput) => {
-			try {
-				const res = await fetch(`${domain}/api/project`, {
-					method: "POST",
-					cache: "no-store",
-					credentials: "include",
-					headers: {
-						"Content-type": "application/json",
-					},
-					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
-				});
-				const resData = await res?.json();
-				if (!resData?.errors) {
-					router.push(`/profile`);
-				}
-			} catch (error) {
-				console.log(error);
+	const onCreateFormSubmit = useCallback(async (data?: ProjectInput) => {
+		try {
+			const res = await fetch(`${domain}/api/project`, {
+				method: "POST",
+				cache: "no-store",
+				credentials: "include",
+				headers: {
+					"Content-type": "application/json",
+				},
+				body: JSON.stringify({ ...data, imageSrc: imageUrl }),
+			});
+			const resData = await res?.json();
+			if (!resData?.errors) {
+				router.push(`/profile`);
 			}
-		},
-		[domain, imageUrl, router]
-	);
+		} catch (error) {
+			console.log(error);
+		}
+	}, [domain, imageUrl, router]);
 
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
@@ -180,8 +181,8 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	);
 
 	const formDefaultValues = useMemo(() => {
-		const { name, imageSrc, tags, descriptions } = project ?? {};
-		return { name, imageSrc, tags, descriptions };
+		const { name, imageSrc, tags, descriptions, status } = project ?? {};
+		return { name, imageSrc, tags, descriptions, status };
 	}, [project]);
 
 	useEffect(() => {
@@ -202,7 +203,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	return (
 		<div className="position flex flex-col p-5 max-w-5xl mx-auto min-h-screen items-center justify-center">
 			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto ">
-				<h2>{isUpdate ? "Update Project" : "Add New Project"}</h2>
+				<div className="flex flex-row items-center gap-4">
+					<h2>{isUpdate ? "Update Project" : "Add New Project"}</h2>
+				</div>
 				<form
 					onSubmit={handleSubmit(
 						isUpdate ? onUpdateFormSubmit : onCreateFormSubmit
@@ -210,6 +213,34 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 					className="w-full flex flex-col gap-10"
 				>
 					<div className="flex flex-col gap-5 w-full items-center justify-center">
+						<InputWrapper label="Status">
+							<Controller
+								control={control}
+								name="status"
+								render={({ field: { onChange, value, name, ref } }) => {
+									return (
+										<Select
+											onChange={(val: any) => onChange(val.value)}
+											value={projectStatus?.find(
+												(status) => status.value === value
+											)}
+											placeholder=""
+											styles={{
+												control: (baseStyles, state) => ({
+													...baseStyles,
+													border: "none",
+													height: "50px",
+													padding: 3,
+													borderRadius: "5px",
+												}),
+											}}
+											options={projectStatus}
+										/>
+									);
+								}}
+							/>
+						</InputWrapper>
+
 						<InputWrapper label="Name">
 							<FieldInput type="text" {...register("name")} />
 						</InputWrapper>

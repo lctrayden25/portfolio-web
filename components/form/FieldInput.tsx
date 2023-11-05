@@ -6,15 +6,17 @@ type InputProps = React.DetailedHTMLProps<
 >;
 
 const FieldInput = React.forwardRef<HTMLInputElement, InputProps>(
-	(props, ref) => (
-		<input
-			ref={ref}
-			{...props}
-			className="w-full p-3 rounded-lg border border-slate-200 bg-white"
-		/>
-	)
+	(props, ref) => {
+		return (
+			<input
+				ref={ref}
+				{...props}
+				className="w-full p-3 rounded-lg border border-slate-200 bg-white"
+			/>
+		);
+	}
 );
 
-FieldInput.displayName = "Input";
+FieldInput.displayName = "FieldInput";
 
 export default FieldInput;

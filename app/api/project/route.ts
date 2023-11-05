@@ -16,14 +16,16 @@ export const GET = async (req: NextRequest) => {
 export const POST = async (req: NextRequest) => {
 	try {
 		await dbConnect();
-		const { name, imageSrc, tags, descriptions, developedAt } = await req?.json();
+		const { name, imageSrc, tags, descriptions, developedAt, status } =
+			await req?.json();
 
 		const addProject = await Projects.create({
 			name,
 			imageSrc: imageSrc ?? "",
 			tags,
 			descriptions,
-			developedAt
+			developedAt,
+			status: status ?? "published",
 		});
 
 		return new NextResponse(JSON.stringify(addProject), { status: 200 });
