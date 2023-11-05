@@ -27,7 +27,6 @@ const Profile = () => {
 	const [listing, setListing] = useState<ListingData>([]);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const { domain } = useApiDomain();
-	const router = useRouter();
 
 	const fetchProjectList = useCallback(async () => {
 		try {
@@ -95,7 +94,7 @@ const Profile = () => {
 							{currentUser?.email}
 						</p>
 					</div>
-					<div className="flex items-center gap-5 flex-col md:flex-row">
+					<div className="flex items-center gap-5 flex-col">
 						<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
 							<LinkButton label="Add New Project" href="/create-project" />
 							{listing && listing?.length > 0 && (
@@ -107,12 +106,20 @@ const Profile = () => {
 								/>
 							)}
 						</div>
-						<Link
-							href="/"
-							className="uppercase hover:underline w-full text-center"
-						>
-							Back To Home
-						</Link>
+						<div className="flex flex-row gap-5 items-center">
+							<Link
+								href="/"
+								className="uppercase hover:underline w-full text-center"
+							>
+								Back To Home
+							</Link>
+							<Link
+								href="/firebase"
+								className="uppercase hover:underline w-full text-center whitespace-nowrap"
+							>
+								Firebase Storage
+							</Link>
+						</div>
 					</div>
 					<div className="flex flex-col gap-5 w-full mb-10 items-center">
 						{listing && listing?.length > 0 ? (

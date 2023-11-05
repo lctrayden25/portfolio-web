@@ -126,7 +126,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 			deleteObject(deserfRef)
 				.then(() => {
-					console.log("deleted from firebase");
+					alert("Deleted from firebase");
 					setImageFile(undefined);
 					setImageUrl(null);
 				})
@@ -137,25 +137,28 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		[imageFile?.name, project?.imageSrc]
 	);
 
-	const onCreateFormSubmit = useCallback(async (data?: ProjectInput) => {
-		try {
-			const res = await fetch(`${domain}/api/project`, {
-				method: "POST",
-				cache: "no-store",
-				credentials: "include",
-				headers: {
-					"Content-type": "application/json",
-				},
-				body: JSON.stringify({ ...data, imageSrc: imageUrl }),
-			});
-			const resData = await res?.json();
-			if (!resData?.errors) {
-				router.push(`/profile`);
+	const onCreateFormSubmit = useCallback(
+		async (data?: ProjectInput) => {
+			try {
+				const res = await fetch(`${domain}/api/project`, {
+					method: "POST",
+					cache: "no-store",
+					credentials: "include",
+					headers: {
+						"Content-type": "application/json",
+					},
+					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
+				});
+				const resData = await res?.json();
+				if (!resData?.errors) {
+					router.push(`/profile`);
+				}
+			} catch (error) {
+				console.log(error);
 			}
-		} catch (error) {
-			console.log(error);
-		}
-	}, [domain, imageUrl, router]);
+		},
+		[domain, imageUrl, router]
+	);
 
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
