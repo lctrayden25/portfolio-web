@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import Admins from "@/models/admins";
-import dbConnect from "@/lib/dbConnect";
+import dbConnect from "@/lib/backend/dbConnect";
 
 export const POST = async (req: NextRequest, res: NextResponse) => {
 	try {

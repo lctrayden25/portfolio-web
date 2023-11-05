@@ -1,4 +1,4 @@
-import dbConnect from "@/lib/dbConnect";
+import dbConnect from "@/lib/backend/dbConnect";
 import Admins from "@/models/admins";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";

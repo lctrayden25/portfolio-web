@@ -1,4 +1,4 @@
-import dbConnect from "@/lib/dbConnect";
+import dbConnect from "@/lib/backend/dbConnect";
 import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
 
