@@ -118,9 +118,9 @@ const Profile = () => {
 								return (
 									<div
 										key={list?._id}
-										className="group p-5 w-full border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#709dff]"
+										className="group p-3 w-full border border-slate-200 rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#709dff]"
 									>
-										<div className="relative flex flex-col sm:flex-row items-center justify-between gap-5">
+										<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
 											<div className="flex items-center gap-3 w-full">
 												<div className="w-20 h-20 object-cover rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none group-hover:scale-110 ease transition-all">
 													<Image
@@ -130,10 +130,12 @@ const Profile = () => {
 														alt={list?.name}
 													/>
 												</div>
-												<p className="font-semibold text-xl group-hover:text-white">{list?.name}</p>
+												<p className="font-semibold text-xl group-hover:text-white">
+													{list?.name}
+												</p>
 											</div>
-											<div className="hidden group-hover:block w-full h-full absolute translate-x-[-50%] translate-y-[-50%] top-[50%] left-[50%]">
-												<div className="flex flex-row items-start sm:items-center gap-4 sm:gap-5 justify-end w-full">
+											<div className="hidden group-hover:block w-full ">
+												<div className="flex flex-row-reverse sm:flex-row items-start sm:items-center gap-4 sm:gap-5 justify-between sm:justify-end w-full">
 													<Link
 														href={`/create-project/${list?._id}`}
 														className="uppercase hover:opacity-95 hover:underline text-sm font-semibold text-white"
