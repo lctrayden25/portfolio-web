@@ -113,6 +113,7 @@ const Profile = () => {
 									variant="error"
 								/>
 							)}
+							
 						</div>
 						<div className="flex flex-row gap-5 items-center">
 							<Link
