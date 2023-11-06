@@ -134,8 +134,8 @@ const Navbar = () => {
 							<li>
 								<LinkButton
 									label="Logout"
-									href={"javascript:void(0)"}
-									onClick={() =>alert("hi")}
+									href="javascript:void(0)"
+									onClick={() => alert("hi")}
 									variant="error"
 								/>
 							</li>
@@ -206,8 +206,8 @@ const Navbar = () => {
 							{currentUser?._id && (
 								<LinkButton
 									label="Logout"
-									href={"javascript:void(0)"}
-									onClick={onLogout}
+									href="javascript:void(0)"
+									onClick={() => alert("hihi")}
 									variant="error"
 								/>
 							)}
