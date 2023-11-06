@@ -152,7 +152,7 @@ const Navbar = () => {
 
 			<div
 				className={
-					navOpen ? "fixed left-0 top-0 w-full h-screen md:hidden" : ""
+					navOpen ? "fixed left-0 top-0 w-full h-min-screen md:hidden" : ""
 				}
 			>
 				<div
