@@ -85,7 +85,7 @@ const Navbar = () => {
 				method: "GET",
 			});
 			const data = await res?.json();
-			alert(data)
+			alert(JSON.stringify(data))
 			if (data?.logout) {
 				alert("logout");
 				dispatch(logoutSuccess());
