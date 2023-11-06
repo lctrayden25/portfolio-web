@@ -10,6 +10,7 @@ import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import LinkButton from "@/components/LinkButton";
 import InfoModal from "@/components/InfoModal";
 import { ProjectStatus } from "@/utils/constant";
+import Spinner from "@/components/animation/Spinner";
 
 type ListingData = {
 	createdAt: string;
@@ -35,7 +36,7 @@ const Profile = () => {
 			const res = await fetch(`${domain}/api/project`, {
 				method: "GET",
 				cache: "no-store",
-				credentials: "include"
+				credentials: "include",
 			});
 			const data = await res?.json();
 			if (data) {
@@ -54,7 +55,7 @@ const Profile = () => {
 				const res = await fetch(`${domain}/api/project/${id}`, {
 					method: "DELETE",
 					cache: "no-store",
-					credentials: "include"
+					credentials: "include",
 				});
 				const data = await res?.json();
 				if (data?.message) {
@@ -73,7 +74,7 @@ const Profile = () => {
 			const res = await fetch(`${domain}/api/project`, {
 				method: "DELETE",
 				cache: "no-store",
-				credentials: "include"
+				credentials: "include",
 			});
 			const data = await res?.json();
 			if (data?.acknowledged) {
@@ -129,7 +130,7 @@ const Profile = () => {
 					</div>
 					<div className="flex flex-col gap-5 w-full mb-10 items-center">
 						{loading ? (
-							"loading"
+							<Spinner />
 						) : listing && listing?.length > 0 ? (
 							listing?.map((list) => {
 								return (

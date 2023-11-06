@@ -14,6 +14,7 @@ import SkillTag from "../SkillTag";
 import { projectData } from "@/utils/dataset";
 import { useApiDomain } from "@/helper/hook";
 import { ProjectStatus } from "@/utils/constant";
+import Spinner from "../animation/Spinner";
 
 type ProjectType = {
 	name: string;
@@ -28,10 +29,12 @@ const Projects = () => {
 	const [projectKey, setProjectKey] = useState<string | undefined>("");
 	const [info, setInfo] = useState<ProjectType>();
 	const [projects, setProjects] = useState<ProjectType>([]);
+	const [loading, setLoading] = useState<boolean>(false);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const { domain } = useApiDomain();
 
 	const fetchProjectList = useCallback(async () => {
+		setLoading(true);
 		try {
 			const res = await fetch(
 				`${domain}/api/project?status=${ProjectStatus.Published}`,
@@ -41,9 +44,13 @@ const Projects = () => {
 				}
 			);
 			const data = await res?.json();
-			if (data) setProjects(data);
+			if (data) {
+				setProjects(data);
+				setLoading(false);
+			}
 		} catch (error) {
 			console.log(error);
+			setLoading(false);
 		}
 	}, [domain]);
 
@@ -74,17 +81,21 @@ const Projects = () => {
 				</p>
 				<h2 className="py-4">{"What I've Bulit"}</h2>
 				<div className="grid md:grid-cols-2 gap-8">
-					{projects?.map((project) => {
-						return (
-							<ProjectBox
-								key={project?._id}
-								name={project?.name}
-								imageSrc={project?.imageSrc}
-								// url={project?.url}
-								onOpen={() => onOpen(project?._id)}
-							/>
-						);
-					})}
+					{projects && projects?.length > 0 ? (
+						projects?.map((project) => {
+							return (
+								<ProjectBox
+									key={project?._id}
+									name={project?.name}
+									imageSrc={project?.imageSrc}
+									// url={project?.url}
+									onOpen={() => onOpen(project?._id)}
+								/>
+							);
+						})
+					) : (
+						<Spinner />
+					)}
 				</div>
 			</div>
 			<InfoModal title={info?.[0]?.name} onClose={onClose} isOpen={isOpen}>
