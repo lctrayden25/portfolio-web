@@ -37,6 +37,7 @@ const Projects = () => {
 				`${domain}/api/project?status=${ProjectStatus.Published}`,
 				{
 					method: "GET",
+					credentials: "include",
 				}
 			);
 			const data = await res?.json();

@@ -3,6 +3,7 @@ import Admins from "@/models/admins";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { cookies } from "next/headers";
 
 export const POST = async (req: NextRequest) => {
 	try {
@@ -19,7 +20,7 @@ export const POST = async (req: NextRequest) => {
 
 		if (!verifyPassword)
 			return new NextResponse(
-				JSON.stringify({ error: "Incorrect credentials." }),
+				JSON.stringify({ error: "Invalid credentials." }),
 				{ status: 401 }
 			);
 
@@ -30,11 +31,19 @@ export const POST = async (req: NextRequest) => {
 			process.env.JWT_SECRET as string
 		);
 
+		const oneDay = 24 * 60 * 60 * 1000;
+		cookies().set("token", token, {
+			expires: Date.now() - oneDay,
+			sameSite: "strict",
+			httpOnly: true,
+			secure: true,
+		});
+
 		return new NextResponse(JSON.stringify(rest), {
 			status: 200,
-			headers: {
-				"Set-Cookie": `token=${token}; httpOnly=true; sameSite=Lax; max-age: 2`,
-			},
+			// headers: {
+			// 	"Set-Cookie": `token=${token};`,
+			// },
 		});
 	} catch (error) {
 		console.log(error);

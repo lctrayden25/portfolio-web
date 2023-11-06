@@ -1,9 +1,11 @@
-import React from 'react'
+import React from "react";
+import { useSelector } from "react-redux";
 
 const AuthWrapper = () => {
-  return (
-    <div>AuthWrapper</div>
-  )
-}
+	const { currentUser } = useSelector((state: any) => state.admin);
+	return <div>AuthWrapper</div>;
+};
 
-export default AuthWrapper
+export const withAuth = () => {
+	return <></>;
+};

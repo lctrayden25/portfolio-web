@@ -35,7 +35,7 @@ const Profile = () => {
 			const res = await fetch(`${domain}/api/project`, {
 				method: "GET",
 				cache: "no-store",
-				next: { revalidate: 0 },
+				credentials: "include"
 			});
 			const data = await res?.json();
 			if (data) {
@@ -54,6 +54,7 @@ const Profile = () => {
 				const res = await fetch(`${domain}/api/project/${id}`, {
 					method: "DELETE",
 					cache: "no-store",
+					credentials: "include"
 				});
 				const data = await res?.json();
 				if (data?.message) {
@@ -72,6 +73,7 @@ const Profile = () => {
 			const res = await fetch(`${domain}/api/project`, {
 				method: "DELETE",
 				cache: "no-store",
+				credentials: "include"
 			});
 			const data = await res?.json();
 			if (data?.acknowledged) {
