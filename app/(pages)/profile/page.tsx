@@ -140,7 +140,7 @@ const Profile = () => {
 											list?.status === ProjectStatus?.Published
 												? "border-none"
 												: "border-yellow-500"
-										} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#709dff] hover:border-none`}
+										} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#5651e5] hover:border-none`}
 									>
 										<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
 											<div className="flex items-center gap-3 w-full">
