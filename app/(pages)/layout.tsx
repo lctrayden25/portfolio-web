@@ -24,7 +24,6 @@ export default function RootLayout({
 				<ReduxProvider>
 					{/* <Navbar /> */}
 					{children}
-					<Footer />
 					{/* </AnimateWrapper> */}
 					{/* </FramerMotionProvider> */}
 				</ReduxProvider>
