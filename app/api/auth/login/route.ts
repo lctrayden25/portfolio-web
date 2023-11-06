@@ -34,10 +34,10 @@ export const POST = async (req: NextRequest) => {
 		const oneDay = 24 * 60 * 60 * 1000;
 		cookies().set("token", token, {
 			expires: Date.now() - oneDay,
-			sameSite: "strict",
+			sameSite: "lax",
 			httpOnly: true,
 			secure: true,
-			path: "/",
+			// path: "/",
 		});
 
 		return new NextResponse(JSON.stringify(rest), {
