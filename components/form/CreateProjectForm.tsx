@@ -23,6 +23,7 @@ type ProjectInput = {
 	tags?: string | string[];
 	descriptions?: string | string[];
 	status?: ProjectStatus;
+	developedIn?: string;
 };
 
 type InputWrapperProps = {
@@ -44,9 +45,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const { domain } = useApiDomain();
 	const params = useParams();
 	const projectId = params?.id as string;
-	const [project, setProject] = useState<any>();
+	const [project, setProject] = useState<ProjectInput>();
 
-	const [imageUrl, setImageUrl] = useState<string | null>(null);
+	const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
 	const [imageFile, setImageFile] = useState<File>();
 	const [progressPercent, setProgressPercent] = useState<number>(0);
 
@@ -128,7 +129,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				.then(() => {
 					alert("Deleted from firebase");
 					setImageFile(undefined);
-					setImageUrl(null);
+					setImageUrl(undefined);
 				})
 				.catch((error: any) => {
 					console.log("delete failure: ", error);
@@ -184,8 +185,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	);
 
 	const formDefaultValues = useMemo(() => {
-		const { name, imageSrc, tags, descriptions, status } = project ?? {};
-		return { name, imageSrc, tags, descriptions, status };
+		const { name, imageSrc, tags, descriptions, status, developedIn } =
+			project ?? {};
+		return { name, imageSrc, tags, descriptions, status, developedIn };
 	}, [project]);
 
 	useEffect(() => {
@@ -286,6 +288,10 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 								}...${progressPercent}%`}</p>
 							)}
 						</div>
+
+						<InputWrapper label="Developed in (company name)">
+							<FieldInput type="text" {...register("developedIn")} />
+						</InputWrapper>
 
 						<InputWrapper label="Tags">
 							<textarea

@@ -23,6 +23,9 @@ const projectsSchema = new Schema(
 		developedAt: {
 			type: Date,
 		},
+		developedIn: {
+			type: String,
+		},
 	},
 	{
 		timestamps: true,
