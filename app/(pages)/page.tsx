@@ -15,7 +15,7 @@ export default function Home() {
 			<About />
 			<Skills />
 			<Projects />
-			<Footer/>
+			{/* <Footer/> */}
 			{/* <Contact /> */}
 		</AnimateWrapper>
 	);
