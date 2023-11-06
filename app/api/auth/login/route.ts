@@ -31,21 +31,20 @@ export const POST = async (req: NextRequest) => {
 			process.env.JWT_SECRET as string
 		);
 
-		// const oneDay = 24 * 60 * 60 * 1000;
-		// cookies().set("token", token, {
-		// 	expires: Date.now() - oneDay,
-		// 	sameSite: "lax",
-		// 	httpOnly: true,
-		// 	secure: true,
-		// 	path: "/",
-		// });
-		
+		const oneDay = 24 * 60 * 60 * 1000;
+		cookies().set("token", token, {
+			expires: Date.now() - oneDay,
+			sameSite: "lax",
+			httpOnly: true,
+			secure: true,
+			path: "/",
+		});
 
 		return new NextResponse(JSON.stringify(rest), {
 			status: 200,
-			headers: {
-				"Set-Cookie": `token=${token};`,
-			},
+			// headers: {
+			// 	"Set-Cookie": `token=${token};`,
+			// },
 		});
 	} catch (error) {
 		console.log(error);

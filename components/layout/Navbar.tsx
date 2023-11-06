@@ -85,9 +85,7 @@ const Navbar = () => {
 				credentials: "include"
 			});
 			const data = await res?.json();
-			alert(JSON.stringify(data))
 			if (data?.logout) {
-				alert("logout");
 				dispatch(logoutSuccess());
 			}
 		} catch (error) {
