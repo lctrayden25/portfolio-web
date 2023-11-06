@@ -1,3 +1,4 @@
+"use client";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import { withAuth } from "@/lib/frontend/AuthWrapper";
 import Link from "next/link";
