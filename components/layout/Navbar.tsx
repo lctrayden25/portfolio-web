@@ -133,7 +133,7 @@ const Navbar = () => {
 						{currentUser?._id && (
 							<li>
 								<LinkButton
-									label={"Logout"}
+									label="Logout"
 									href={"javascript:void(0)"}
 									onClick={onLogout}
 									variant="error"
