@@ -78,12 +78,14 @@ const Navbar = () => {
 	const dispatch = useDispatch();
 
 	const onLogout = useCallback(async () => {
+		alert("logoutttt")
 		try {
 			dispatch(logoutStart());
 			const res = await fetch(`${domain}/api/auth/logout`, {
 				method: "GET",
 			});
 			const data = await res?.json();
+			alert(data)
 			if (data?.logout) {
 				alert("logout");
 				dispatch(logoutSuccess());
