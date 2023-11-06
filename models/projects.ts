@@ -25,7 +25,7 @@ const projectsSchema = new Schema(
 		},
 		developedIn: {
 			type: String,
-		},
+		}
 	},
 	{
 		timestamps: true,

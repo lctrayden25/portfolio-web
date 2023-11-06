@@ -58,7 +58,7 @@ export const POST = async (
 					tags,
 					descriptions,
 					developedAt,
-					status: status ?? "published",
+					status: status ?? "draft",
 					developedIn
 				},
 			},

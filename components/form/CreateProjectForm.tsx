@@ -4,13 +4,7 @@ import FieldInput from "@/components/form/FieldInput";
 import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import React, {
-	useCallback,
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useState,
-} from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
 import Select from "react-select";
@@ -23,6 +17,7 @@ import {
 } from "firebase/storage";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
+import dayjs from "dayjs";
 
 type ProjectInput = {
 	name?: string;
@@ -31,6 +26,7 @@ type ProjectInput = {
 	descriptions?: string | string[];
 	status?: ProjectStatus;
 	developedIn?: string;
+	developedAt?: string;
 };
 
 type InputWrapperProps = {
@@ -174,6 +170,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
 			try {
+				console.log(data);
 				const res = await fetch(`${domain}/api/project/${projectId}`, {
 					method: "POST",
 					credentials: "include",
@@ -195,10 +192,28 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	);
 
 	const formDefaultValues = useMemo(() => {
-		const { name, imageSrc, tags, descriptions, status, developedIn } =
-			project ?? {};
-		return { name, imageSrc, tags, descriptions, status, developedIn };
+		const {
+			name,
+			imageSrc,
+			tags,
+			descriptions,
+			status,
+			developedIn,
+			developedAt,
+		} = project ?? {};
+
+		return {
+			name,
+			imageSrc,
+			tags,
+			descriptions,
+			status,
+			developedIn,
+			developedAt: dayjs(developedAt).format("YYYY-MM-DD"),
+		};
 	}, [project]);
+
+	console.log(formDefaultValues);
 
 	useEffect(() => {
 		if (!project) {
@@ -306,6 +321,10 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 							<InputWrapper label="Developed in (company name)">
 								<FieldInput type="text" {...register("developedIn")} />
+							</InputWrapper>
+
+							<InputWrapper label="Developed At">
+								<FieldInput type="date" {...register("developedAt")} />
 							</InputWrapper>
 
 							<InputWrapper label="Tags">
