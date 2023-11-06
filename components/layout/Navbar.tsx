@@ -82,7 +82,7 @@ const Navbar = () => {
 			dispatch(logoutStart());
 			const res = await fetch(`${domain}/api/auth/logout`, {
 				method: "GET",
-				credentials: "include"
+				credentials: "include",
 			});
 			const data = await res?.json();
 			if (data?.delete) {
@@ -132,12 +132,12 @@ const Navbar = () => {
 						</li>
 						{currentUser?._id && (
 							<li>
-								<button
-									className="bg-gradient-to-r from-[red] to-[#dd7575] px-5 py-3"
+								<LinkButton
+									label={"Logout"}
+									href={"javascript:void(0)"}
 									onClick={onLogout}
-								>
-									Logout
-								</button>
+									variant="error"
+								/>
 							</li>
 						)}
 					</ul>
@@ -174,9 +174,7 @@ const Navbar = () => {
 					<div className="flex flex-col">
 						<ul className="uppercase flex flex-col">
 							{navLink?.map((link, index) => (
-								<motion.div
-									key={link?.key}
-								>
+								<motion.div key={link?.key}>
 									<li className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500">
 										<Link href={link?.url} onClick={onLinkClick}>
 											{link?.label}

@@ -59,23 +59,23 @@ export const projectData = [
 		],
 		key: "swansoncooking",
 	},
-	// {
-	// 	title: "Hectoron",
-	// 	imgSrc: hectoron.src,
-	// 	url: "",
-	// 	tags: ["PHP", "jQuery", "JavaScript"],
-	// 	descriptions: ["Responsive front-end web development of Hectoron."],
-	// 	key: "hectoron",
-	// },
-	// {
-	// 	title: "Oriental Patron",
-	// 	imgSrc: orientalPatron.src,
-	// 	url: "",
-	// 	tags: ["PHP", "Laravel", "Bootstrap", "jQuery", "MySQL"],
-	// 	descriptions: [
-	// 		"Responsive fullstack web development of Oriental Patron.",
-	// 		"Php Laraval as backend and Twill as CMS for client managing content",
-	// 	],
-	// 	key: "orientalPatron",
-	// },
+	{
+		title: "Hectoron",
+		imgSrc: hectoron.src,
+		url: "",
+		tags: ["PHP", "jQuery", "JavaScript"],
+		descriptions: ["Responsive front-end web development of Hectoron."],
+		key: "hectoron",
+	},
+	{
+		title: "Oriental Patron",
+		imgSrc: orientalPatron.src,
+		url: "",
+		tags: ["PHP", "Laravel", "Bootstrap", "jQuery", "MySQL"],
+		descriptions: [
+			"Responsive fullstack web development of Oriental Patron.",
+			"Php Laraval as backend and Twill as CMS for client managing content",
+		],
+		key: "orientalPatron",
+	},
 ];

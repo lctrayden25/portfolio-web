@@ -2,6 +2,7 @@
 import CreateProjectForm from "@/components/form/CreateProjectForm";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import React from "react";
+import { withAuth } from "@/lib/frontend/AuthWrapper";
 
 const UpdateProject = () => {
 	return (
@@ -11,4 +12,4 @@ const UpdateProject = () => {
 	);
 };
 
-export default UpdateProject;
+export default withAuth(UpdateProject);

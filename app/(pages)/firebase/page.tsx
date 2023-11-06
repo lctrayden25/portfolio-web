@@ -1,4 +1,5 @@
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
+import { withAuth } from "@/lib/frontend/AuthWrapper";
 import Link from "next/link";
 import React from "react";
 
@@ -19,4 +20,4 @@ const Firebase = () => {
 	);
 };
 
-export default Firebase;
+export default withAuth(Firebase);

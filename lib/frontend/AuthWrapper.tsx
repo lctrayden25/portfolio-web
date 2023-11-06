@@ -1,11 +1,28 @@
-import React from "react";
+import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
 
-const AuthWrapper = () => {
+const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
 	const { currentUser } = useSelector((state: any) => state.admin);
-	return <div>AuthWrapper</div>;
+	const router = useRouter();
+
+	useEffect(() => {
+		if (!currentUser?._id) {
+			router.push("/");
+		}
+	}, [currentUser?._id, router]);
+
+	return <>{children}</>;
 };
 
-export const withAuth = () => {
-	return <></>;
+export const withAuth = (WrappedComponent: React.FC) => {
+	const authWrapper = (props: any) => {
+		return (
+			<AuthWrapper>
+				<WrappedComponent {...props} />
+			</AuthWrapper>
+		);
+	};
+
+	return authWrapper;
 };

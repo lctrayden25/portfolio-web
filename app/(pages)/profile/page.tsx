@@ -11,6 +11,7 @@ import LinkButton from "@/components/LinkButton";
 import InfoModal from "@/components/InfoModal";
 import { ProjectStatus } from "@/utils/constant";
 import Spinner from "@/components/animation/Spinner";
+import { withAuth } from "@/lib/frontend/AuthWrapper";
 
 type ListingData = {
 	createdAt: string;
@@ -212,4 +213,4 @@ const Profile = () => {
 	);
 };
 
-export default Profile;
+export default withAuth(Profile);
