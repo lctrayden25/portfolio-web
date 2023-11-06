@@ -5,7 +5,7 @@ import Image from "next/image";
 import contact from "@/public/images/contact.jpeg";
 import { HiOutlineChevronDoubleUp } from "react-icons/hi";
 import Link from "next/link";
-import { socialLink } from "../Navbar";
+import { socialLink } from "../layout/Navbar";
 import emailjs from "@emailjs/browser";
 
 type ContactForm = {

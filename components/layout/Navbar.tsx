@@ -9,7 +9,7 @@ import React, { Key, useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
-import LinkButton from "./LinkButton";
+import LinkButton from "../LinkButton";
 import { motion } from "framer-motion";
 
 type NavLink = {

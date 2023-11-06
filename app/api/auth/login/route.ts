@@ -37,6 +37,7 @@ export const POST = async (req: NextRequest) => {
 			sameSite: "strict",
 			httpOnly: true,
 			secure: true,
+			path: "/",
 		});
 
 		return new NextResponse(JSON.stringify(rest), {
