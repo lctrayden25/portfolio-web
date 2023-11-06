@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 export const GET = (req: NextRequest, res: NextResponse) => {
 	try {
 		const token = req.cookies.delete("token");
-		return new NextResponse(JSON.stringify({ delete: token }), { status: 200 });
+		return new NextResponse(JSON.stringify({ logout: token }), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}
