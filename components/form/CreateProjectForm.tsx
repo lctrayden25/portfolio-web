@@ -4,7 +4,13 @@ import FieldInput from "@/components/form/FieldInput";
 import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useState,
+} from "react";
 import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
 import Select from "react-select";
@@ -16,6 +22,7 @@ import {
 	deleteObject,
 } from "firebase/storage";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
+import Spinner from "../animation/Spinner";
 
 type ProjectInput = {
 	name?: string;
@@ -46,6 +53,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const params = useParams();
 	const projectId = params?.id as string;
 	const [project, setProject] = useState<ProjectInput>();
+	const [loading, setLoading] = useState<boolean>(false);
 
 	const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
 	const [imageFile, setImageFile] = useState<File>();
@@ -64,7 +72,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 	const getProject = useCallback(async () => {
 		if (!projectId) return;
-
+		setLoading(true);
 		try {
 			const res = await fetch(`${domain}/api/project/${projectId}`, {
 				method: "GET",
@@ -73,9 +81,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			const data = await res?.json();
 			if (data) {
 				setProject(data);
+				setLoading(false);
 			}
 		} catch (error) {
 			console.log(error);
+			setLoading(false);
 		}
 	}, [domain, projectId]);
 
@@ -203,128 +213,134 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				keepDirtyValues: true,
 			});
 		}
-	}, [formDefaultValues, isUpdate, reset]);
+	}, [formDefaultValues, isUpdate, loading, reset]);
 
 	return (
 		<div className="position flex flex-col p-5 max-w-5xl mx-auto min-h-screen items-center justify-center">
-			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto ">
+			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto min-h-screen">
 				<div className="flex flex-row items-center gap-4">
 					<h2>{isUpdate ? "Update Project" : "Add New Project"}</h2>
 				</div>
-				<form
-					onSubmit={handleSubmit(
-						isUpdate ? onUpdateFormSubmit : onCreateFormSubmit
-					)}
-					className="w-full flex flex-col gap-10"
-				>
-					<div className="flex flex-col gap-5 w-full items-center justify-center">
-						<InputWrapper label="Status">
-							<Controller
-								control={control}
-								name="status"
-								render={({ field: { onChange, value, name, ref } }) => {
-									return (
-										<Select
-											onChange={(val: any) => onChange(val.value)}
-											value={projectStatus?.find(
-												(status) => status.value === value
-											)}
-											placeholder=""
-											styles={{
-												control: (baseStyles, state) => ({
-													...baseStyles,
-													border: "none",
-													height: "50px",
-													padding: 3,
-													borderRadius: "5px",
-												}),
-											}}
-											options={projectStatus}
-										/>
-									);
-								}}
-							/>
-						</InputWrapper>
-
-						<InputWrapper label="Name">
-							<FieldInput type="text" {...register("name")} />
-						</InputWrapper>
-
-						<div className="flex flex-col w-full gap-3">
-							<InputWrapper label="Images">
-								<div className="flex flex-col gap-3">
-									{imageUrl && (
-										<Image
-											src={imageUrl}
-											alt="Project Cover"
-											height={500}
-											width={500}
-										/>
-									)}
-									<div className="flex flex-row items-center gap-2">
-										<FieldInput
-											type="file"
-											{...register("imageSrc")}
-											onChange={handleImageUpload}
-										/>
-										<button
-											type="button"
-											className="bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed"
-											onClick={handleImageRemove}
-											disabled={!imageFile && !imageUrl}
-										>
-											remove
-										</button>
-									</div>
-								</div>
+				{isUpdate && loading ? (
+					<Spinner />
+				) : (
+					<form
+						onSubmit={handleSubmit(
+							isUpdate ? onUpdateFormSubmit : onCreateFormSubmit
+						)}
+						className="w-full flex flex-col gap-10"
+					>
+						<div className="flex flex-col gap-5 w-full items-center justify-center">
+							<InputWrapper label="Status">
+								<Controller
+									control={control}
+									name="status"
+									render={({ field: { onChange, value, name, ref } }) => {
+										return (
+											<Select
+												onChange={(val: any) => onChange(val.value)}
+												value={projectStatus?.find(
+													(status) => status.value === value
+												)}
+												placeholder=""
+												styles={{
+													control: (baseStyles, state) => ({
+														...baseStyles,
+														border: "none",
+														height: "50px",
+														padding: 3,
+														borderRadius: "5px",
+													}),
+												}}
+												options={projectStatus}
+											/>
+										);
+									}}
+								/>
 							</InputWrapper>
-							{progressPercent > 0 && progressPercent <= 100 && (
-								<p
-									className={`${
-										progressPercent < 100 ? `text-slate-600` : `text-green-600`
-									} font-semibold`}
-								>{`${
-									progressPercent < 100 ? `Uploading` : `Completed`
-								}...${progressPercent}%`}</p>
-							)}
+
+							<InputWrapper label="Name">
+								<FieldInput type="text" {...register("name")} />
+							</InputWrapper>
+
+							<div className="flex flex-col w-full gap-3">
+								<InputWrapper label="Images">
+									<div className="flex flex-col gap-3">
+										{imageUrl && (
+											<Image
+												src={imageUrl}
+												alt="Project Cover"
+												height={500}
+												width={500}
+											/>
+										)}
+										<div className="flex flex-row items-center gap-2">
+											<FieldInput
+												type="file"
+												{...register("imageSrc")}
+												onChange={handleImageUpload}
+											/>
+											<button
+												type="button"
+												className="bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed"
+												onClick={handleImageRemove}
+												disabled={!imageFile && !imageUrl}
+											>
+												remove
+											</button>
+										</div>
+									</div>
+								</InputWrapper>
+								{progressPercent > 0 && progressPercent <= 100 && (
+									<p
+										className={`${
+											progressPercent < 100
+												? `text-slate-600`
+												: `text-green-600`
+										} font-semibold`}
+									>{`${
+										progressPercent < 100 ? `Uploading` : `Completed`
+									}...${progressPercent}%`}</p>
+								)}
+							</div>
+
+							<InputWrapper label="Developed in (company name)">
+								<FieldInput type="text" {...register("developedIn")} />
+							</InputWrapper>
+
+							<InputWrapper label="Tags">
+								<textarea
+									{...register("tags")}
+									className="rounded-lg p-3"
+									rows={5}
+								/>
+							</InputWrapper>
+
+							<InputWrapper label="Descriptions">
+								<textarea
+									{...register("descriptions")}
+									className="rounded-lg p-3"
+									rows={5}
+								/>
+							</InputWrapper>
 						</div>
-
-						<InputWrapper label="Developed in (company name)">
-							<FieldInput type="text" {...register("developedIn")} />
-						</InputWrapper>
-
-						<InputWrapper label="Tags">
-							<textarea
-								{...register("tags")}
-								className="rounded-lg p-3"
-								rows={5}
-							/>
-						</InputWrapper>
-
-						<InputWrapper label="Descriptions">
-							<textarea
-								{...register("descriptions")}
-								className="rounded-lg p-3"
-								rows={5}
-							/>
-						</InputWrapper>
-					</div>
-					<div className="flex items-end gap-5 justify-between">
-						<button
-							type="submit"
-							className="px-5 py-3 bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white  disabled:from-[#94A3B8] disabled:to-[#94A3B8] disabled:cursor-not-allowed"
-							disabled={progressPercent > 0 && progressPercent < 100}
-						>
-							{isUpdate ? "Update" : "Create"}
-						</button>
-						<Link
-							href="/profile"
-							className="text-red-700 hover:opacity-96 hover:underline"
-						>
-							Back
-						</Link>
-					</div>
-				</form>
+						<div className="flex items-end gap-5 justify-between">
+							<button
+								type="submit"
+								className="px-5 py-3 bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white  disabled:from-[#94A3B8] disabled:to-[#94A3B8] disabled:cursor-not-allowed"
+								disabled={progressPercent > 0 && progressPercent < 100}
+							>
+								{isUpdate ? "Update" : "Create"}
+							</button>
+							<Link
+								href="/profile"
+								className="text-red-700 hover:opacity-96 hover:underline"
+							>
+								Back
+							</Link>
+						</div>
+					</form>
+				)}
 			</div>
 		</div>
 	);
