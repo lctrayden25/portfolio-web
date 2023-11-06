@@ -213,8 +213,6 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		};
 	}, [project]);
 
-	console.log(formDefaultValues);
-
 	useEffect(() => {
 		if (!project) {
 			getProject();
