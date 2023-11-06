@@ -85,6 +85,7 @@ const Navbar = () => {
 			});
 			const data = await res?.json();
 			if (data?.logout) {
+				console.log("logout")
 				dispatch(logoutSuccess());
 			}
 		} catch (error) {
