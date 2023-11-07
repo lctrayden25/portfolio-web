@@ -37,12 +37,3 @@ body {
 		@apply p-3 shadow-xl shadow-gray-400 rounded-lg uppercase bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white hover:opacity-95;
 	}
 }
-
-input[type="date"] {
-	width: 100%;
-	padding: 0.75rem;
-
-	display: block;
-	-webkit-appearance: textfield;
-	-moz-appearance: textfield;
-}
