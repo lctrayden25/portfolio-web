@@ -2,8 +2,8 @@ import dbConnect from "@/lib/backend/dbConnect";
 import Admins from "@/models/admins";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
+import { expiry, jwtSecret, tokenSign } from "@/lib/backend/jwtAuth";
 
 export const POST = async (req: NextRequest) => {
 	try {
@@ -26,14 +26,10 @@ export const POST = async (req: NextRequest) => {
 
 		const { password: pass, ...rest } = await verifyAdmin?._doc;
 
-		const token = jwt.sign(
-			{ id: verifyAdmin?._id },
-			process.env.JWT_SECRET as string
-		);
+		const token = await tokenSign(jwtSecret);
 
-		const oneDay = 24 * 60 * 60;
 		const setToken = cookies().set("token", token, {
-			maxAge: Date.now() - oneDay,
+			maxAge: expiry,
 			sameSite: "lax",
 			httpOnly: true,
 			secure: true,
@@ -43,9 +39,6 @@ export const POST = async (req: NextRequest) => {
 		if (setToken?.get("token")?.value) {
 			return new NextResponse(JSON.stringify(rest), {
 				status: 200,
-				// headers: {
-				// 	"Set-Cookie": `token=${token}; sameSite=lax; secure=true; expires=${oneDay}`,
-				// },
 			});
 		} else {
 			return new NextResponse(JSON.stringify({ error: "Login failure" }), {
