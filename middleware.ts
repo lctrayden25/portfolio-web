@@ -13,3 +13,8 @@ export const middleware = async (req: NextRequest) => {
 	}
 	return NextResponse.next();
 };
+
+
+export const config = {
+    matcher: ["/api/project"]
+}
