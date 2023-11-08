@@ -6,6 +6,8 @@ export const dynamic = "force-dynamic";
 export const GET = async (req: NextRequest) => {
 	try {
 		await dbConnect();
+		// const token = req?.cookies.get("token");
+		// console.log(token)
 		const { searchParams } = new URL(req?.url);
 		const statusParams = searchParams?.get("status");
 
