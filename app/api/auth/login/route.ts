@@ -31,7 +31,7 @@ export const POST = async (req: NextRequest) => {
 			process.env.JWT_SECRET as string
 		);
 
-		const oneDay = 24 * 60 * 60 * 1000;
+		const oneDay = 24 * 60 * 60;
 		const setToken = cookies().set("token", token, {
 			maxAge: Date.now() - oneDay,
 			sameSite: "lax",
