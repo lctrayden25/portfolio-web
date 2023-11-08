@@ -32,20 +32,26 @@ export const POST = async (req: NextRequest) => {
 		);
 
 		const oneDay = 24 * 60 * 60 * 1000;
-		cookies().set("token", token, {
-			expires: Date.now() - oneDay,
+		const setToken = cookies().set("token", token, {
+			maxAge: Date.now() - oneDay,
 			sameSite: "lax",
 			httpOnly: true,
 			secure: true,
 			path: "/",
 		});
 
-		return new NextResponse(JSON.stringify(rest), {
-			status: 200,
-			// headers: {
-			// 	"Set-Cookie": `token=${token};`,
-			// },
-		});
+		if (setToken?.get("token")?.value) {
+			return new NextResponse(JSON.stringify(rest), {
+				status: 200,
+				// headers: {
+				// 	"Set-Cookie": `token=${token}; sameSite=lax; secure=true; expires=${oneDay}`,
+				// },
+			});
+		} else {
+			return new NextResponse(JSON.stringify({ error: "Login failure" }), {
+				status: 502,
+			});
+		}
 	} catch (error) {
 		console.log(error);
 		return new NextResponse(JSON.stringify(error), { status: 500 });
