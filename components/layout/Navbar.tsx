@@ -82,7 +82,7 @@ const Navbar = () => {
 			dispatch(logoutStart());
 			const res = await fetch(`${domain}/api/auth/logout`, {
 				method: "GET",
-				credentials: "include"
+				// credentials: "include"
 			});
 			const data = await res?.json();
 			console.log(JSON.stringify(data?.logout))
