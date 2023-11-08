@@ -86,10 +86,12 @@ const Navbar = () => {
 				cache: "no-store",
 			});
 			const data = await res?.json();
-			if (data?.message) {
-				dispatch(logoutSuccess());
-				alert(JSON.stringify(data?.message))
+			if (data?.error) {
+				alert(JSON.stringify(data?.message));
+				return;
 			}
+			dispatch(logoutSuccess());
+			alert(JSON.stringify(data?.message));
 		} catch (error) {
 			console.log(error);
 		}
