@@ -16,5 +16,5 @@ export const middleware = async (req: NextRequest) => {
 
 
 export const config = {
-    matcher: ["/api/project"]
+    matcher: ["/api/auth/:path"]
 }
