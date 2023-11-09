@@ -154,7 +154,7 @@ const Profile = () => {
 														alt={list?.name}
 													/>
 												</div>
-												<p className="font-semibold text-xl group-hover:text-white">
+												<p className="font-semibold text-md md:text-lg group-hover:text-white">
 													{list?.name}
 												</p>
 											</div>
