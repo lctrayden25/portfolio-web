@@ -4,9 +4,8 @@ import { jwtSecret, tokenVerify } from "./lib/backend/jwtAuth";
 
 export const middleware = async (req: NextRequest) => {
 	const token = cookies().get("token")?.value as string;
-	if (req.nextUrl.pathname.startsWith("/api/project")) {
-		const verifyToken = await tokenVerify(token, jwtSecret);
-	}
+	// const verifyToken = await tokenVerify(token, jwtSecret);
+
 
 	return NextResponse.next();
 };

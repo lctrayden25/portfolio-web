@@ -26,7 +26,7 @@ export const POST = async (req: NextRequest) => {
 
 		const { password: pass, ...rest } = await verifyAdmin?._doc;
 
-		const token = await tokenSign(jwtSecret);
+		const token = await tokenSign(jwtSecret, rest?._id);
 
 		const setToken = cookies().set("token", token, {
 			maxAge: expiry,
