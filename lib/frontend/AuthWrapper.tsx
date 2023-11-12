@@ -10,6 +10,7 @@ const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
 	useEffect(() => {
 		if (!currentUser?._id) {
 			router.push("/");
+			return;
 		}
 	}, [currentUser?._id, router]);
 
