@@ -146,12 +146,13 @@ const Profile = () => {
 									>
 										<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
 											<div className="flex items-center gap-3 w-full">
-												<div className="w-20 h-20 object-cover rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none ease transition-all">
+												<div className="w-[80px] h-[80px] rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none ease transition-all">
 													<Image
 														src={list?.imageSrc}
 														height={100}
 														width={100}
 														alt={list?.name}
+														className="w-[80px] min-h-[80px] object-contain"
 													/>
 												</div>
 												<p className="font-semibold text-md md:text-lg group-hover:text-white">
