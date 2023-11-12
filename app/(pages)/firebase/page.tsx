@@ -2,25 +2,32 @@
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import { withAuth } from "@/lib/frontend/AuthWrapper";
 import Link from "next/link";
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { storage } from "@/firebase/page";
-import { listAll, ref } from "firebase/storage";
+import { listAll, ref, getDownloadURL} from "firebase/storage";
 
 const Firebase = () => {
+	const [imageFiles, setImageFiles] = useState<
+		Array<{ name: string; url: string }>
+	>([]);
 
-	const fetchFirebase = useCallback(async () => {
-		const listRef = ref(storage, "images/")
-		listAll(listRef).then((res) => {
-			res.prefixes.forEach((folderRef) => {
-				console.log(folderRef)
+	const fetchFirebaseImageList = useCallback(async () => {
+		const listRef = ref(storage, "images/");
+		listAll(listRef)
+			.then((res) => {
+				res.items.forEach((itemRef) => {
+					setImageFiles((prevFile) => [
+						...prevFile,
+						{ name: itemRef?.name, url: "" },
+					]);
+				});
+			})
+			.catch((error: any) => {
+				console.log(error);
 			});
-			res.items.forEach((itemRef) => {
-				console.log(itemRef)
-			});
-		}).catch((error: any) => {
-			console.log(error)
-		})
-	},[])
+	}, []);
+
+	console.log(imageFiles);
 
 	return (
 		<AnimateWrapper>
@@ -32,7 +39,17 @@ const Firebase = () => {
 						</Link>
 						<p className="text-xl font-semibold">Firebase Storage</p>
 					</div>
-						<button onClick={fetchFirebase}>Fetch List</button>
+					<button onClick={fetchFirebaseImageList} className="my-5">
+						Fetch List
+					</button>
+					<div className="flex flex-col">
+						{imageFiles?.length > 0 &&
+							imageFiles?.map((file, index) => (
+								<div key={index} className="flex items-center">
+									{file?.name}
+								</div>
+							))}
+					</div>
 				</div>
 			</div>
 		</AnimateWrapper>
