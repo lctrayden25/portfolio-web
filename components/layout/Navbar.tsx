@@ -90,7 +90,9 @@ const Navbar = () => {
 				alert(JSON.stringify(data?.message));
 				return;
 			}
-			dispatch(logoutSuccess());
+			if (!data?.message) {
+				dispatch(logoutSuccess());
+			}
 			alert(JSON.stringify(data?.message));
 		} catch (error) {
 			console.log(error);
