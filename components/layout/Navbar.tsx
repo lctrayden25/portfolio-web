@@ -87,13 +87,11 @@ const Navbar = () => {
 			});
 			const data = await res?.json();
 			if (data?.error) {
-				alert(JSON.stringify(data?.message));
+				if (!data?.message) {
+					dispatch(logoutSuccess());
+				}
 				return;
 			}
-			if (data?.message === "undefined") {
-				dispatch(logoutSuccess());
-			}
-			alert(JSON.stringify(data?.message));
 		} catch (error) {
 			console.log(error);
 		}
