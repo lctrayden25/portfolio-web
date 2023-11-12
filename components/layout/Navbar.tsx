@@ -90,7 +90,7 @@ const Navbar = () => {
 				alert(JSON.stringify(data?.message));
 				return;
 			}
-			if (!data?.message) {
+			if (data?.message === "undefined") {
 				dispatch(logoutSuccess());
 			}
 			alert(JSON.stringify(data?.message));
