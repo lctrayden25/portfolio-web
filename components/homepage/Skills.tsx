@@ -14,7 +14,9 @@ import {
 	SiApollographql,
 	SiWoo,
 	SiJquery,
+	SiSpringboot,
 } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
 import { TbBrandNextjs } from "react-icons/tb";
 import { BsWordpress, BsGit } from "react-icons/bs";
 import SkillBox, { SkillBoxProps } from "../SkillBox";
@@ -49,6 +51,14 @@ const data: SkillBoxProps[] = [
 		icon: <SiApollographql size={40} />,
 	},
 	{
+		label: "Java",
+		icon: <FaJava size={40} />,
+	},
+	{
+		label: "Spring Boot",
+		icon: <SiSpringboot size={40} />,
+	},
+	{
 		label: "PHP",
 		icon: <SiPhp size={40} />,
 	},
@@ -75,10 +85,6 @@ const data: SkillBoxProps[] = [
 	{
 		label: "jQuery",
 		icon: <SiJquery size={40} />,
-	},
-	{
-		label: "Tailwind CSS",
-		icon: <SiTailwindcss size={40} />,
 	},
 	{
 		label: "Git",
