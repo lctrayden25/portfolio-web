@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useApiDomain } from "@/helper/hook";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,6 +15,7 @@ import LinkButton from "@/components/LinkButton";
 const Login = () => {
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
 	const dispatch = useDispatch();
+	const [error, setError] = useState<boolean>(false);
 
 	const router = useRouter();
 	const { domain } = useApiDomain();
@@ -38,9 +39,11 @@ const Login = () => {
 				const resData = await res?.json();
 				if (resData?.error || !resData) {
 					dispatch(loginFailure());
+					setError(true);
 					return;
 				}
 				dispatch(loginSuccess(resData));
+				setError(false);
 				router.push(`/profile`);
 			} catch (error) {
 				console.log(error);
@@ -67,19 +70,23 @@ const Login = () => {
 					>
 						<input
 							type="text"
-							className="w-full p-3 rounded-lg"
+							className={`w-full p-3 rounded-lg ${
+								error ? "border border-red-400" : ""
+							}`}
 							placeholder="Email"
 							{...register("email", { required: true })}
 						/>
 						<input
 							type="password"
-							className="w-full p-3 rounded-lg"
+							className={`w-full p-3 rounded-lg ${
+								error ? "border border-red-400" : ""
+							}`}
 							placeholder="Password"
 							{...register("password", { required: true })}
 						/>
 						<div className="flex items-center gap-5 w-full">
 							<button className="p-3 w-full" disabled={loading}>
-								Login
+								{loading ? "Loading..." : "Login"}
 							</button>
 							<LinkButton href="/" label={"Cancel"} variant="error" />
 						</div>

@@ -86,7 +86,6 @@ const Navbar = () => {
 				cache: "no-store",
 			});
 
-			
 			dispatch(logoutSuccess());
 			return;
 		} catch (error) {
