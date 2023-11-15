@@ -155,7 +155,7 @@ const Profile = () => {
 														className="w-[80px] min-h-[80px] object-contain"
 													/>
 												</div>
-												<p className="font-semibold text-md md:text-lg group-hover:text-white">
+												<p className="font-semibold text-md md:text-lg group-hover:text-white max-w-[160px] sm:max-w-max">
 													{list?.name}
 												</p>
 											</div>
