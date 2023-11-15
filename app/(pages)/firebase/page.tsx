@@ -4,7 +4,7 @@ import { withAuth } from "@/lib/frontend/AuthWrapper";
 import Link from "next/link";
 import React, { useCallback, useState } from "react";
 import { storage } from "@/firebase/page";
-import { listAll, ref, getDownloadURL} from "firebase/storage";
+import { listAll, ref, getDownloadURL } from "firebase/storage";
 
 const Firebase = () => {
 	const [imageFiles, setImageFiles] = useState<
@@ -24,10 +24,9 @@ const Firebase = () => {
 			})
 			.catch((error: any) => {
 				console.log(error);
+				setImageFiles([]);
 			});
 	}, []);
-
-	console.log(imageFiles);
 
 	return (
 		<AnimateWrapper>
@@ -39,7 +38,10 @@ const Firebase = () => {
 						</Link>
 						<p className="text-xl font-semibold">Firebase Storage</p>
 					</div>
-					<button onClick={fetchFirebaseImageList} className="my-5">
+					<button
+						onClick={fetchFirebaseImageList}
+						className="my-5 w-full sm:max-w-sm"
+					>
 						Fetch List
 					</button>
 					<div className="flex flex-col">

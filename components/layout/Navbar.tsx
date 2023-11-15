@@ -85,13 +85,10 @@ const Navbar = () => {
 				credentials: "include",
 				cache: "no-store",
 			});
-			const data = await res?.json();
-			if (data?.error) {
-				if (!data?.message) {
-					dispatch(logoutSuccess());
-				}
-				return;
-			}
+
+			
+			dispatch(logoutSuccess());
+			return;
 		} catch (error) {
 			console.log(error);
 		}
