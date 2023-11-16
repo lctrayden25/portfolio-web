@@ -9,8 +9,9 @@ import Footer from "@/components/layout/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-	title: "Rayden Li - Portfolio",
-	description: "Portfolio",
+	title: "Rayden Li - Web Developer",
+	description:
+		"A web developer who specializing in building exceptional digital experience.",
 };
 
 export default function RootLayout({
