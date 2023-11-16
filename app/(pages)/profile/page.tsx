@@ -12,6 +12,7 @@ import InfoModal from "@/components/InfoModal";
 import { ProjectStatus } from "@/utils/constant";
 import Spinner from "@/components/animation/Spinner";
 import { withAuth } from "@/lib/frontend/AuthWrapper";
+import PageWrapper from "@/components/layout/PageWrapper";
 
 type ListingData = {
 	createdAt: string;
@@ -61,7 +62,6 @@ const Profile = () => {
 				const data = await res?.json();
 				if (data?.message) {
 					setListing(listing?.filter((list) => list?._id !== id));
-					alert("deleted");
 				}
 			} catch (error) {
 				console.log(error);
@@ -91,100 +91,95 @@ const Profile = () => {
 	}, [fetchProjectList]);
 
 	return (
-		<AnimateWrapper>
-			<div className="w-full min-h-screen p-5">
-				<div className="flex flex-col gap-10 items-center justify-center max-w-3xl mx-auto">
-					<div className="flex flex-col gap-4 items-center mt-10">
-						<p className="text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">
-							Welcome back,
-						</p>
-						<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap text-[#5651e5]">
-							{currentUser?.email}
-						</p>
-					</div>
-					<div className="flex items-center gap-5 flex-col">
-						<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
-							<LinkButton label="Add New Project" href="/create-project" />
-							{listing && listing?.length > 0 && (
-								<LinkButton
-									label="Delete All"
-									onClick={() => setIsOpen(true)}
-									href="javascript:void(0)"
-									variant="error"
-								/>
-							)}
-							
-						</div>
-						<div className="flex flex-row gap-5 items-center">
-							<Link
-								href="/"
-								className="uppercase hover:underline w-full text-center"
+		<PageWrapper>
+			<div className="flex flex-col gap-4 items-center mt-10">
+				<p className="text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">
+					Welcome back,
+				</p>
+				<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap text-[#5651e5]">
+					{currentUser?.email}
+				</p>
+			</div>
+			<div className="flex items-center gap-5 flex-col">
+				<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
+					<LinkButton label="Add New Project" href="/create-project" />
+					{listing && listing?.length > 0 && (
+						<LinkButton
+							label="Delete All"
+							onClick={() => setIsOpen(true)}
+							href="javascript:void(0)"
+							variant="error"
+						/>
+					)}
+				</div>
+				<div className="flex flex-row gap-5 items-center">
+					<Link
+						href="/"
+						className="uppercase hover:underline w-full text-center"
+					>
+						Back To Home
+					</Link>
+					<Link
+						href="/firebase"
+						className="uppercase hover:underline w-full text-center whitespace-nowrap"
+					>
+						Firebase Storage
+					</Link>
+				</div>
+			</div>
+			<div className="flex flex-col gap-5 w-full mb-10 items-center">
+				{loading ? (
+					<Spinner />
+				) : listing && listing?.length > 0 ? (
+					listing?.map((list) => {
+						return (
+							<div
+								key={list?._id}
+								className={`group px-5 py-3 w-full border ${
+									list?.status === ProjectStatus?.Published
+										? "border-none"
+										: "border-yellow-500"
+								} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#5651e5] hover:border-none`}
 							>
-								Back To Home
-							</Link>
-							<Link
-								href="/firebase"
-								className="uppercase hover:underline w-full text-center whitespace-nowrap"
-							>
-								Firebase Storage
-							</Link>
-						</div>
-					</div>
-					<div className="flex flex-col gap-5 w-full mb-10 items-center">
-						{loading ? (
-							<Spinner />
-						) : listing && listing?.length > 0 ? (
-							listing?.map((list) => {
-								return (
-									<div
-										key={list?._id}
-										className={`group px-5 py-3 w-full border ${
-											list?.status === ProjectStatus?.Published
-												? "border-none"
-												: "border-yellow-500"
-										} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#5651e5] hover:border-none`}
-									>
-										<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
-											<div className="flex items-center gap-3 w-full">
-												<div className="w-[80px] h-[80px] rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none ease transition-all">
-													<Image
-														src={list?.imageSrc}
-														height={100}
-														width={100}
-														alt={list?.name}
-														className="w-[80px] min-h-[80px] object-contain"
-													/>
-												</div>
-												<p className="font-semibold text-md md:text-lg group-hover:text-white max-w-[160px] sm:max-w-max">
-													{list?.name}
-												</p>
-											</div>
-											<div className="hidden group-hover:block w-full h-full absolute translate-x-[-50%] translate-y-[-50%] top-[50%] left-[50%]">
-												<div className="flex flex-row-reverse sm:flex-row items-start sm:items-center gap-4 sm:gap-5 justify-between sm:justify-end w-full">
-													<Link
-														href={`/create-project/${list?._id}`}
-														className="uppercase hover:opacity-95 hover:underline text-sm font-semibold text-white"
-													>
-														Edit
-													</Link>
-													<Link
-														className="uppercase hover:opacity-95 hover:underline text-red-400 text-sm font-semibold"
-														onClick={() => onDelete(list?._id)}
-														href="javascript:void(0)"
-													>
-														Delete
-													</Link>
-												</div>
-											</div>
+								<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
+									<div className="flex items-center gap-3 w-full">
+										<div className="w-[80px] h-[80px] rounded-lg border border-slate-300 flex justify-center items-center group-hover:border-none ease transition-all">
+											<Image
+												src={list?.imageSrc}
+												height={100}
+												width={100}
+												alt={list?.name}
+												className="w-[80px] min-h-[80px] object-contain"
+											/>
+										</div>
+										<p className="font-semibold text-md md:text-lg group-hover:text-white max-w-[160px] sm:max-w-max">
+											{list?.name}
+										</p>
+									</div>
+									<div className="hidden group-hover:block w-full h-full absolute translate-x-[-50%] translate-y-[-50%] top-[50%] left-[50%]">
+										<div className="flex flex-row-reverse sm:flex-row items-start sm:items-center gap-4 sm:gap-5 justify-between sm:justify-end w-full">
+											<Link
+												href={`/create-project/${list?._id}`}
+												className="uppercase hover:opacity-95 hover:underline text-sm font-semibold text-white"
+											>
+												Edit
+											</Link>
+											<Link
+												className="uppercase hover:opacity-95 hover:underline text-red-400 text-sm font-semibold"
+												onClick={() => onDelete(list?._id)}
+												href="javascript:void(0)"
+											>
+												Delete
+											</Link>
 										</div>
 									</div>
-								);
-							})
-						) : (
-							<p className="text-red-700 text-xl">No Projects</p>
-						)}
-					</div>
-				</div>
+								</div>
+							</div>
+						);
+					})
+				) : (
+					<p className="text-red-700 text-xl">No Projects</p>
+				)}
 			</div>
 			<InfoModal
 				title={"Delete All Project"}
@@ -211,7 +206,7 @@ const Profile = () => {
 					</div>
 				</div>
 			</InfoModal>
-		</AnimateWrapper>
+		</PageWrapper>
 	);
 };
 
