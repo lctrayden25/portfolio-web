@@ -2,15 +2,17 @@ import Link, { LinkProps } from "next/link";
 import React, { useMemo } from "react";
 
 interface LinkButtonProps extends LinkProps {
-	label: string;
+	label: string | React.ReactNode;
 	variant?: "warn" | "error" | "success";
 	children?: React.ReactNode;
+	icon?: React.ReactNode;
 }
 
 const LinkButton = ({
 	label,
 	variant = "success",
 	children,
+	icon,
 	...rest
 }: LinkButtonProps) => {
 	const buttonStyle = useMemo(() => {
@@ -26,9 +28,10 @@ const LinkButton = ({
 
 	return (
 		<Link
-			className={`w-full whitespace-nowrap py-3 px-5 rounded-lg uppercase hover:opacity-95  text-white text-center ${buttonStyle.bg}`}
+			className={`flex items-center gap-2 justify-center w-full whitespace-nowrap py-3 px-5 rounded-lg uppercase hover:opacity-95  text-white text-center ${buttonStyle.bg}`}
 			{...rest}
 		>
+			{icon && icon}
 			{label}
 		</Link>
 	);

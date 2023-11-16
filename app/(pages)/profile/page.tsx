@@ -2,17 +2,19 @@
 
 import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Image from "next/image";
-import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import LinkButton from "@/components/LinkButton";
 import InfoModal from "@/components/InfoModal";
 import { ProjectStatus } from "@/utils/constant";
 import Spinner from "@/components/animation/Spinner";
 import { withAuth } from "@/lib/frontend/AuthWrapper";
 import PageWrapper from "@/components/layout/PageWrapper";
+import { MdDeleteForever } from "react-icons/md";
+import { FaPlusCircle, FaHome } from "react-icons/fa";
+import { SiFirebase } from "react-icons/si";
+import { CiEdit } from "react-icons/ci";
 
 type ListingData = {
 	createdAt: string;
@@ -102,28 +104,34 @@ const Profile = () => {
 			</div>
 			<div className="flex items-center gap-5 flex-col">
 				<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
-					<LinkButton label="Add New Project" href="/create-project" />
+					<LinkButton
+						label="Add New Project"
+						href="/create-project"
+						icon={<FaPlusCircle size={"15px"} />}
+					/>
 					{listing && listing?.length > 0 && (
 						<LinkButton
 							label="Delete All"
 							onClick={() => setIsOpen(true)}
 							href="javascript:void(0)"
 							variant="error"
+							icon={<MdDeleteForever size={"20px"} />}
 						/>
 					)}
 				</div>
 				<div className="flex flex-row gap-5 items-center">
 					<Link
 						href="/"
-						className="uppercase hover:underline w-full text-center"
+						className="flex items-center gap-1 uppercase hover:underline w-full text-center"
 					>
+						<FaHome />
 						Back To Home
 					</Link>
 					<Link
 						href="/firebase"
-						className="uppercase hover:underline w-full text-center whitespace-nowrap"
+						className="flex items-center gap-1 uppercase hover:underline w-full text-center whitespace-nowrap"
 					>
-						Firebase Storage
+						<SiFirebase /> Firebase Storage
 					</Link>
 				</div>
 			</div>
@@ -160,15 +168,17 @@ const Profile = () => {
 										<div className="flex flex-row-reverse sm:flex-row items-start sm:items-center gap-4 sm:gap-5 justify-between sm:justify-end w-full">
 											<Link
 												href={`/create-project/${list?._id}`}
-												className="uppercase hover:opacity-95 hover:underline text-sm font-semibold text-white"
+												className="flex items-center gap-1 uppercase hover:opacity-95 hover:underline text-sm font-semibold text-white"
 											>
+												<CiEdit />
 												Edit
 											</Link>
 											<Link
-												className="uppercase hover:opacity-95 hover:underline text-red-400 text-sm font-semibold"
+												className="flex items-center gap-1 uppercase hover:opacity-95 hover:underline text-red-400 text-sm font-semibold"
 												onClick={() => onDelete(list?._id)}
 												href="javascript:void(0)"
 											>
+												<MdDeleteForever />
 												Delete
 											</Link>
 										</div>

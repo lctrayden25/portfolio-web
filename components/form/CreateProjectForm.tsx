@@ -18,6 +18,8 @@ import {
 import { ProjectStatus, projectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
 import dayjs from "dayjs";
+import { MdDeleteForever } from "react-icons/md";
+import { CiEdit } from "react-icons/ci";
 
 type ProjectInput = {
 	name?: string;
@@ -298,10 +300,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 											/>
 											<button
 												type="button"
-												className="bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed"
+												className="flex items-center text-sm bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed"
 												onClick={handleImageRemove}
 												disabled={!imageFile && !imageUrl}
 											>
+												<MdDeleteForever />
 												remove
 											</button>
 										</div>

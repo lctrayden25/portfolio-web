@@ -11,8 +11,14 @@ import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import LinkButton from "../LinkButton";
 import { motion } from "framer-motion";
+import { GrInfo } from "react-icons/gr";
+import { FaCode, FaAddressBook } from "react-icons/fa";
+import { FiLogIn, FiLogOut } from "react-icons/fi";
+import { CgProfile } from "react-icons/cg";
+import { RiContactsLine } from "react-icons/ri";
 
 type NavLink = {
+	icon?: React.ReactNode;
 	label: String;
 	url: Url;
 	key: Key;
@@ -25,25 +31,23 @@ export type SocialLink = {
 }[];
 
 const navLink: NavLink = [
-	// {
-	// 	label: "Home",
-	// 	url: "/",
-	// 	key: "home",
-	// },
 	{
 		label: "About",
 		url: "/#about",
 		key: "about",
+		icon: <FaAddressBook size={"20px"}/>
 	},
 	{
 		label: "Skills",
 		url: "/#skills",
 		key: "skills",
+		icon: <FaCode size={"20px"}/>
 	},
 	{
 		label: "Projects",
 		url: "/#projects",
 		key: "project",
+		icon: <GrInfo size={"20px"}/>
 	},
 	// {
 	// 	label: "Contact",
@@ -128,6 +132,7 @@ const Navbar = () => {
 							<LinkButton
 								label={currentUser?._id ? "Profile" : "Login"}
 								href={currentUser?._id ? "/profile" : "/login"}
+								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
 						</li>
 						{currentUser?._id && (
@@ -137,6 +142,7 @@ const Navbar = () => {
 									href="javascript:void(0)"
 									onClick={onLogout}
 									variant="error"
+									icon={<FiLogOut />}
 								/>
 							</li>
 						)}
@@ -176,7 +182,7 @@ const Navbar = () => {
 							{navLink?.map((link, index) => (
 								<motion.div key={link?.key}>
 									<li className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500">
-										<Link href={link?.url} onClick={onLinkClick}>
+										<Link href={link?.url} onClick={onLinkClick} className="flex items-center gap-3">
 											{link?.label}
 										</Link>
 									</li>
@@ -202,6 +208,7 @@ const Navbar = () => {
 							<LinkButton
 								label={currentUser?._id ? "Profile" : "Login"}
 								href={currentUser?._id ? "/profile" : "/login"}
+								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
 							{currentUser?._id && (
 								<LinkButton
@@ -209,6 +216,7 @@ const Navbar = () => {
 									href="javascript:void(0)"
 									onClick={onLogout}
 									variant="error"
+									icon={<FiLogOut />}
 								/>
 							)}
 						</div>
