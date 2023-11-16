@@ -23,8 +23,16 @@ export const GET = async (req: NextRequest) => {
 export const POST = async (req: NextRequest) => {
 	try {
 		await dbConnect();
-		const { name, imageSrc, tags, descriptions, developedAt, status, developedIn } =
-			await req?.json();
+		const {
+			name,
+			imageSrc,
+			tags,
+			descriptions,
+			developedAt,
+			status,
+			developedIn,
+			projectUrl,
+		} = await req?.json();
 
 		const addProject = await Projects.create({
 			name,
@@ -33,7 +41,8 @@ export const POST = async (req: NextRequest) => {
 			descriptions,
 			developedAt,
 			status: status ?? "draft",
-			developedIn
+			developedIn,
+			projectUrl,
 		});
 
 		return new NextResponse(JSON.stringify(addProject), { status: 200 });

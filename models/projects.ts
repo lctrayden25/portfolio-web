@@ -25,6 +25,9 @@ const projectsSchema = new Schema(
 		},
 		developedIn: {
 			type: String,
+		},
+		projectUrl: {
+			type: String
 		}
 	},
 	{

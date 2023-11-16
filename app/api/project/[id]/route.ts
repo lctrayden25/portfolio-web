@@ -47,7 +47,7 @@ export const POST = async (
 				status: 404,
 			});
 
-		const { name, imageSrc, tags, descriptions, developedAt, status, developedIn } =
+		const { name, imageSrc, tags, descriptions, developedAt, status, developedIn, projectUrl } =
 			(await req.json()) ?? {};
 		const updated = await Projects.findByIdAndUpdate(
 			id,
@@ -59,7 +59,8 @@ export const POST = async (
 					descriptions,
 					developedAt,
 					status: status ?? "draft",
-					developedIn
+					developedIn,
+					projectUrl
 				},
 			},
 			{

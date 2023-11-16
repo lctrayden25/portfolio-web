@@ -27,6 +27,7 @@ type ProjectInput = {
 	status?: ProjectStatus;
 	developedIn?: string;
 	developedAt?: string;
+	projectUrl?: string
 };
 
 type InputWrapperProps = {
@@ -200,6 +201,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			status,
 			developedIn,
 			developedAt,
+			projectUrl
 		} = project ?? {};
 
 		return {
@@ -210,6 +212,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			status,
 			developedIn,
 			developedAt: dayjs(developedAt).format("YYYY-MM-DD"),
+			projectUrl
 		};
 	}, [project]);
 
@@ -323,6 +326,10 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 							<InputWrapper label="Developed At">
 								<FieldInput type="date" {...register("developedAt")} />
+							</InputWrapper>
+
+							<InputWrapper label="Project Url">
+								<FieldInput type="text" {...register("projectUrl")} />
 							</InputWrapper>
 
 							<InputWrapper label="Tags">
