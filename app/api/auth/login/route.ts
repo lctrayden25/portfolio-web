@@ -37,9 +37,12 @@ export const POST = async (req: NextRequest) => {
 		});
 
 		if (setToken?.get("token")?.value) {
-			return new NextResponse(JSON.stringify(rest), {
-				status: 200,
-			});
+			return new NextResponse(
+				JSON.stringify({ ...rest, loginAt: new Date().valueOf() }),
+				{
+					status: 200,
+				}
+			);
 		} else {
 			return new NextResponse(JSON.stringify({ error: "Login failure" }), {
 				status: 502,
