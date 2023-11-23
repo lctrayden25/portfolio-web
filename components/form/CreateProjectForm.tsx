@@ -29,7 +29,7 @@ type ProjectInput = {
 	status?: ProjectStatus;
 	developedIn?: string;
 	developedAt?: string;
-	projectUrl?: string
+	projectUrl?: string;
 };
 
 type InputWrapperProps = {
@@ -63,6 +63,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		handleSubmit,
 		watch,
 		control,
+		getValues,
 		formState: { errors },
 		reset,
 	} = useForm({
@@ -203,7 +204,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			status,
 			developedIn,
 			developedAt,
-			projectUrl
+			projectUrl,
 		} = project ?? {};
 
 		return {
@@ -214,7 +215,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			status,
 			developedIn,
 			developedAt: dayjs(developedAt).format("YYYY-MM-DD"),
-			projectUrl
+			projectUrl,
 		};
 	}, [project]);
 
@@ -237,7 +238,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		<div className="position flex flex-col p-5 max-w-5xl mx-auto min-h-screen items-center justify-center">
 			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto min-h-screen">
 				<div className="flex flex-row items-center gap-4">
-					<h2>{isUpdate ? "Update Project" : "Add New Project"}</h2>
+					<h2>{isUpdate ? "Update Project" : "New Project"}</h2>
 				</div>
 				{isUpdate && loading ? (
 					<Spinner />
@@ -285,7 +286,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 								<InputWrapper label="Images">
 									<div className="flex flex-col gap-3">
 										{imageUrl && (
-											<Image
+											<Image	
 												src={imageUrl}
 												alt="Project Cover"
 												height={500}
@@ -333,6 +334,16 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 							<InputWrapper label="Project Url">
 								<FieldInput type="text" {...register("projectUrl")} />
+								{getValues("projectUrl") && (
+									<Link
+										href={getValues("projectUrl")}
+										className="text-blue-400 p-1 underline hover:text-blue-800"
+										target="_blank"
+										referrerPolicy="no-referrer"
+									>
+										{getValues("projectUrl")}
+									</Link>
+								)}
 							</InputWrapper>
 
 							<InputWrapper label="Tags">
