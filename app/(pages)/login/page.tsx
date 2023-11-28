@@ -11,11 +11,14 @@ import {
 } from "@/redux/admin/adminSlice";
 import AnimateWrapper from "@/components/animation/AnimateWrapper";
 import LinkButton from "@/components/LinkButton";
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
 
 const Login = () => {
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
 	const dispatch = useDispatch();
 	const [error, setError] = useState<boolean>(false);
+	const [showPassword, setShowPassowrd] = useState<boolean>(false);
 
 	const router = useRouter();
 	const { domain } = useApiDomain();
@@ -53,6 +56,10 @@ const Login = () => {
 		[dispatch, domain, router]
 	);
 
+	const handlePasswordShow = useCallback(() => {
+		setShowPassowrd(!showPassword);
+	}, [showPassword]);
+
 	useEffect(() => {
 		if (currentUser?._id) {
 			router.push("/profile");
@@ -68,22 +75,43 @@ const Login = () => {
 						onSubmit={handleSubmit(onFormSubmit)}
 						className="flex flex-col gap-5 w-full items-center justify-center"
 					>
-						<input
-							type="text"
-							className={`w-full p-3 rounded-lg ${
-								error ? "border border-red-400" : ""
-							}`}
-							placeholder="Email"
-							{...register("email", { required: true })}
-						/>
-						<input
-							type="password"
-							className={`w-full p-3 rounded-lg ${
-								error ? "border border-red-400" : ""
-							}`}
-							placeholder="Password"
-							{...register("password", { required: true })}
-						/>
+						<div className="w-full relative">
+							<input
+								type="text"
+								className={`w-full p-3 rounded-lg ${
+									error ? "border border-red-400" : ""
+								}`}
+								placeholder="Email"
+								{...register("email", { required: true })}
+							/>
+						</div>
+						<div className="w-full relative">
+							<input
+								type={showPassword ? "text" : "password"}
+								className={`w-full p-3 rounded-lg ${
+									error ? "border border-red-400" : ""
+								}`}
+								placeholder="Password"
+								{...register("password", { required: true })}
+							/>
+							<div className="absolute top-4 right-5">
+								<div className="flex items-center">
+									{showPassword ? (
+										<FaRegEye
+											onClick={handlePasswordShow}
+											size={20}
+											className="hover:cursor-pointer"
+										/>
+									) : (
+										<FaRegEyeSlash
+											onClick={handlePasswordShow}
+											size={20}
+											className="hover:cursor-pointer"
+										/>
+									)}
+								</div>
+							</div>
+						</div>
 						<div className="flex items-center gap-5 w-full">
 							<button className="p-3 w-full" disabled={loading}>
 								{loading ? "Loading..." : "Login"}
