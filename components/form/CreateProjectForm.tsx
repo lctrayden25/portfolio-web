@@ -324,7 +324,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 								)}
 							</div>
 
-							<InputWrapper label="Developed in (company name)">
+							<InputWrapper label="Developed In (company name)">
 								<FieldInput type="text" {...register("developedIn")} />
 							</InputWrapper>
 
