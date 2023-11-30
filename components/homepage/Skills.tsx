@@ -82,10 +82,10 @@ const data: SkillBoxProps[] = [
 		label: "AWS",
 		icon: <SiAmazonaws size={40} />,
 	},
-	{
-		label: "jQuery",
-		icon: <SiJquery size={40} />,
-	},
+	// {
+	// 	label: "jQuery",
+	// 	icon: <SiJquery size={40} />,
+	// },
 	{
 		label: "Git",
 		icon: <BsGit size={40} />,
