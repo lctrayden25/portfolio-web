@@ -80,7 +80,7 @@ const Projects = () => {
 					{"Projects"}
 				</p>
 				<h2 className="py-4">{"What I've Bulit"}</h2>
-				<div className="grid md:grid-cols-2 gap-8">
+				<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 					{projects && projects?.length > 0 ? (
 						projects?.map((project) => {
 							return (

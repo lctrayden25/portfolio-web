@@ -39,8 +39,8 @@ const ProjectBox = ({
 					src={imageSrc}
 					alt={name}
 					width="560"
-					height="300"
-					className="rounded-xl group-hover:opacity-10 w-full max-h-[300px] object-contain"
+					height="280"
+					className="rounded-xl group-hover:opacity-10 w-full max-h-[180px] sm:max-h-[280px] md:max-h-[180px] object-contain"
 				/>
 				<div className="hidden group-hover:block absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-full">
 					<h3 className="text-2xl text-white tracking-wider text-center">
