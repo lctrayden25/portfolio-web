@@ -43,12 +43,12 @@ const ProjectBox = ({
 					className="rounded-xl group-hover:opacity-10 w-full max-h-[180px] sm:max-h-[280px] md:max-h-[180px] object-contain"
 				/>
 				<div className="hidden group-hover:block absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-full">
-					<h3 className="text-2xl text-white tracking-wider text-center">
+					<h3 className="text-xl text-white tracking-wider text-center">
 						{name}
 					</h3>
 					<div className="pb-10 pt-2 text-white text-center">{tags}</div>
 					<div
-						className="text-center py-2 rounded-lg bg-white text-gray-700 font-bold text-md md:text-lg cursor-pointer max-w-[160px] max-h-[100px] mx-auto"
+						className="text-center py-2 rounded-lg bg-white text-gray-700 font-bold text-sm cursor-pointer max-w-[160px] max-h-[100px] mx-auto"
 						onClick={onOpen}
 					>
 						{"More Info"}
