@@ -39,7 +39,7 @@ const About = () => {
 						initial={fadeInit.initial}
 						animate={fadeInit.animate}
 						transition={{ delay: 0.7, type: "spring" }}
-						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono"
+						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono leading-8"
 					>
 						{
 							"I'm a web developer specializing in building exceptional digital experience, love to develop something with different tools. Let's chat with me for the cooperation."
