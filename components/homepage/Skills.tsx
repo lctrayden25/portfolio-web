@@ -22,82 +22,11 @@ import { BsWordpress, BsGit } from "react-icons/bs";
 import SkillBox, { SkillBoxProps } from "../SkillBox";
 import { useMediaQuery } from "@/helper/hook";
 
-const data: SkillBoxProps[] = [
-	{
-		label: "JavaScript",
-		icon: <SiJavascript size={40} />,
-	},
-	{
-		label: "TypeScript",
-		icon: <SiTypescript size={40} />,
-	},
-	{
-		label: "React.js",
-		icon: <FaReact size={40} />,
-	},
-	{
-		label: "Node.js",
-		icon: <FaNodeJs size={40} />,
-	},
-	{
-		label: "Next.js",
-		icon: <TbBrandNextjs size={40} />,
-	},
-	{
-		label: "MongoDB",
-		icon: <SiMongodb size={40} />,
-	},
-	{
-		label: "Apollo GraphQL",
-		icon: <SiApollographql size={40} />,
-	},
-	{
-		label: "Java",
-		icon: <FaJava size={40} />,
-	},
-	{
-		label: "Spring Boot",
-		icon: <SiSpringboot size={40} />,
-	},
-	{
-		label: "PHP",
-		icon: <SiPhp size={40} />,
-	},
-	{
-		label: "MySQL",
-		icon: <SiMysql size={40} />,
-	},
-	{
-		label: "Laravel",
-		icon: <SiLaravel size={40} />,
-	},
-	{
-		label: "WordPress",
-		icon: <BsWordpress size={40} />,
-	},
-	{
-		label: "WooCommerce",
-		icon: <SiWoo size={40} />,
-	},
-	{
-		label: "AWS",
-		icon: <SiAmazonaws size={40} />,
-	},
-	// {
-	// 	label: "jQuery",
-	// 	icon: <SiJquery size={40} />,
-	// },
-	{
-		label: "Git",
-		icon: <BsGit size={40} />,
-	},
-];
-
 const Skills = () => {
 	const isMdQuery = useMediaQuery("(min-width: 768px)");
 
-	const skillData = useMemo(() => {
-		const SIZE = isMdQuery ? 40 : 30;
+	const skillData = useMemo((): SkillBoxProps[] => {
+		const SIZE = isMdQuery ? 40 : 35;
 
 		const data: SkillBoxProps[] = [
 			{
