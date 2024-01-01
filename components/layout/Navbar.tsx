@@ -19,9 +19,9 @@ import { RiContactsLine } from "react-icons/ri";
 
 type NavLink = {
 	icon?: React.ReactNode;
-	label: String;
+	label: string;
 	url: Url;
-	key: Key;
+	key: string;
 }[];
 
 export type SocialLink = {
@@ -46,7 +46,7 @@ const navLink: NavLink = [
 	{
 		label: "Projects",
 		url: "/#projects",
-		key: "project",
+		key: "projects",
 		icon: <GrInfo size={"20px"}/>
 	},
 	// {
@@ -97,13 +97,22 @@ const Navbar = () => {
 		}
 	}, [dispatch, domain]);
 
+
+	const onNavClickToScroll = useCallback((sectionId: string) => {
+		const section = document.getElementById(sectionId);
+		section && section.scrollIntoView({ behavior: 'smooth' });
+		if(navOpen){
+			setNavOpen(!navOpen)
+		}
+	},[navOpen])
+
 	const onNavClick = () => {
 		setNavOpen(!navOpen);
 	};
 
-	const onLinkClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-		setNavOpen(!navOpen);
-	};
+	// const onLinkClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+	// 	setNavOpen(!navOpen);
+	// };
 
 	useEffect(() => {
 		const handlShadow = () => {
@@ -121,8 +130,9 @@ const Navbar = () => {
 						{navLink?.map((link) => (
 							<li key={link?.key}>
 								<Link
-									href={link?.url}
+									href="javascript:void(0)"
 									className="text-md uppercase font-semibold hover:underline"
+									onClick={() => onNavClickToScroll(link?.key)}
 								>
 									{link?.label}
 								</Link>
@@ -182,7 +192,7 @@ const Navbar = () => {
 							{navLink?.map((link, index) => (
 								<motion.div key={link?.key}>
 									<li className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500">
-										<Link href={link?.url} onClick={onLinkClick} className="flex items-center gap-3">
+										<Link href={"javascript:void(0)"} onClick={() => onNavClickToScroll(link?.key)} className="flex items-center gap-3">
 											{link?.label}
 										</Link>
 									</li>

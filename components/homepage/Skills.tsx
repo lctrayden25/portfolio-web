@@ -94,13 +94,13 @@ const data: SkillBoxProps[] = [
 
 const Skills = () => {
 	return (
-		<div id="skills" className="w-full lg:h-screen p-5">
-			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full">
+		<div id="skills" className="w-full lg:h-screen p-5 py-16">
+			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full px-5">
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					Skills
 				</p>
 				<h2 className="py-4">{"What I Use"}</h2>
-				<div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-8">
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
 					{data?.map((skill) => (
 						<SkillBox
 							key={skill?.label}

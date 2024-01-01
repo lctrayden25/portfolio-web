@@ -6,6 +6,7 @@ interface LinkButtonProps extends LinkProps {
 	variant?: "warn" | "error" | "success";
 	children?: React.ReactNode;
 	icon?: React.ReactNode;
+	onClick?: () => void;
 }
 
 const LinkButton = ({
@@ -13,6 +14,7 @@ const LinkButton = ({
 	variant = "success",
 	children,
 	icon,
+	onClick,
 	...rest
 }: LinkButtonProps) => {
 	const buttonStyle = useMemo(() => {
