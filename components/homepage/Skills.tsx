@@ -95,7 +95,7 @@ const data: SkillBoxProps[] = [
 const Skills = () => {
 	return (
 		<div id="skills" className="w-full lg:h-screen p-5 py-16">
-			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full px-5">
+			<div className="max-w-[1240px] mx-auto flex flex-col justify-center h-full 2xl:px-5">
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					Skills
 				</p>
