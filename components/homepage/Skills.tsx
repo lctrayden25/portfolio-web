@@ -13,6 +13,7 @@ import {
 	SiMysql,
 	SiApollographql,
 	SiWoo,
+	SiFirebase,
 	SiJquery,
 	SiSpringboot,
 } from "react-icons/si";
@@ -82,8 +83,8 @@ const Skills = () => {
 				icon: <BsWordpress size={SIZE} />,
 			},
 			{
-				label: "WooCommerce",
-				icon: <SiWoo size={SIZE} />,
+				label: "Firebase",
+				icon: <SiFirebase size={SIZE} />,
 			},
 			{
 				label: "AWS",

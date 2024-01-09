@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { circOut, motion, useScroll, useTransform } from "framer-motion";
 import React, { useRef } from "react";
 
 export interface SkillBoxProps {
@@ -13,6 +13,7 @@ const SkillBox = ({ label, icon, size }: SkillBoxProps) => {
 		target: ref,
 		offset: ["0 1", "1.33 1"],
 	});
+
 	const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
 	return (
 		<motion.div
