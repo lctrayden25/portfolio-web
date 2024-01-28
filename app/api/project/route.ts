@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { ProjectStatus } from "@/lib/backend/type/enum";
 import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -16,7 +17,7 @@ export const GET = async (req: NextRequest) => {
 		).sort({ createdAt: 1 });
 		return new NextResponse(JSON.stringify(projectListing), { status: 200 });
 	} catch (error) {
-		return new NextResponse(JSON.stringify(error), { status: 200 });
+		return new NextResponse(JSON.stringify(error), { status: 500 });
 	}
 };
 
@@ -40,7 +41,7 @@ export const POST = async (req: NextRequest) => {
 			tags,
 			descriptions,
 			developedAt,
-			status: status ?? "draft",
+			status: status ?? ProjectStatus.Draft,
 			developedIn,
 			projectUrl,
 		});

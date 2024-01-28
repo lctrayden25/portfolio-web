@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { ProjectStatus } from "@/lib/backend/type/enum";
 import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -47,8 +48,16 @@ export const POST = async (
 				status: 404,
 			});
 
-		const { name, imageSrc, tags, descriptions, developedAt, status, developedIn, projectUrl } =
-			(await req.json()) ?? {};
+		const {
+			name,
+			imageSrc,
+			tags,
+			descriptions,
+			developedAt,
+			status,
+			developedIn,
+			projectUrl,
+		} = (await req.json()) ?? {};
 		const updated = await Projects.findByIdAndUpdate(
 			id,
 			{
@@ -58,9 +67,9 @@ export const POST = async (
 					tags,
 					descriptions,
 					developedAt,
-					status: status ?? "draft",
+					status: status ?? ProjectStatus.Draft,
 					developedIn,
-					projectUrl
+					projectUrl,
 				},
 			},
 			{

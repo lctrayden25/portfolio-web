@@ -32,7 +32,7 @@ const About = () => {
 						animate={fadeInit.animate}
 						transition={{ delay: 0.6, type: "spring" }}
 						className="py-2 text-gray-700"
-					>
+  					>
 						{"A Web Developer"}
 					</motion.h1>
 					<motion.p
