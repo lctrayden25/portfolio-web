@@ -70,15 +70,20 @@ const Firebase = () => {
 		<PageWrapper>
 			<div className="flex flex-col w-full items-center my-10">
 				<div className="flex gap-5 items-center">
-					<Link href={"/profile"} className="uppercase underline">
+					<Link
+						href={"/profile"}
+						className="uppercase underline dark:text-white"
+					>
 						Back
 					</Link>
-					<p className="text-xl font-semibold">Firebase Storage</p>
+					<p className="text-xl font-semibold  dark:text-white">
+						Firebase Storage
+					</p>
 				</div>
 				<button
 					disabled={isLoading}
 					onClick={fetchFirebaseImageList}
-					className="my-5 w-full sm:max-w-sm disabled:cursor-not-allowed"
+					className="my-5 w-full sm:max-w-sm disabled:cursor-not-allowed dark:shadow-sm"
 				>
 					{isLoading ? "Loading..." : "Fetch Images"}
 				</button>
@@ -90,7 +95,7 @@ const Firebase = () => {
 								key={index}
 								className="flex items-center shadow-md p-3 rounded-lg justify-between"
 							>
-								<div className="flex items-center gap-3">
+								<div className="flex items-center gap-3 dark:text-white">
 									<Image
 										loading="lazy"
 										src={file?.url}
@@ -105,7 +110,7 @@ const Firebase = () => {
 									onClick={() => handleImageDelete(file?.name)}
 									className={`${
 										isLoading ? "cursor-not-allowed" : "cursor-pointer"
-									} hover:scale-110 transition-all ease`}
+									} hover:scale-110 transition-all ease text-red-600`}
 								/>
 							</div>
 						))
