@@ -237,7 +237,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	return (
 		<div className="position flex flex-col p-5 max-w-5xl mx-auto min-h-screen items-center justify-center">
 			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto min-h-screen">
-				<div className="flex flex-row items-center gap-4">
+				<div className="flex flex-row items-center gap-4 dark:text-white">
 					<h2>{isUpdate ? "Update Project" : "New Project"}</h2>
 				</div>
 				{isUpdate && loading ? (
@@ -249,7 +249,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						)}
 						className="w-full flex flex-col gap-10"
 					>
-						<div className="flex flex-col gap-5 w-full items-center justify-center">
+						<div className="flex flex-col gap-5 w-full items-center justify-center dark:text-white">
 							<InputWrapper label="Status">
 								<Controller
 									control={control}
@@ -301,7 +301,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 											/>
 											<button
 												type="button"
-												className="flex items-center text-sm bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed"
+												className="flex items-center text-sm bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed dark:shadow-sm"
 												onClick={handleImageRemove}
 												disabled={!imageFile && !imageUrl}
 											>
@@ -365,7 +365,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						<div className="flex items-end gap-5 justify-between">
 							<button
 								type="submit"
-								className="px-5 py-3 bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white  disabled:from-[#94A3B8] disabled:to-[#94A3B8] disabled:cursor-not-allowed"
+								className="px-5 py-3 bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white  disabled:from-[#94A3B8] disabled:to-[#94A3B8] disabled:cursor-not-allowed dark:shadow-sm"
 								disabled={progressPercent > 0 && progressPercent < 100}
 							>
 								{isUpdate ? "Update" : "Create"}

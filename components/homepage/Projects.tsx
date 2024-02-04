@@ -79,7 +79,7 @@ const Projects = () => {
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					{"Projects"}
 				</p>
-				<h2 className="py-4">{"What I've Bulit"}</h2>
+				<h2 className="py-4 dark:text-white">{"What I've Bulit"}</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
 					{projects && projects?.length > 0 ? (
 						projects?.map((project) => {

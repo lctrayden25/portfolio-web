@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 // import { AnimatePresence } from "framer-motion";
 // import FramerMotionProvider from "@/provider/FramerMotionProvider";
 import ReduxProvider from "@/provider/ReduxProvider";
+import { cn } from "@/lib/frontend";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,10 +20,8 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body className={inter.className}>
-				<ReduxProvider>
-					{children}
-				</ReduxProvider>
+			<body className={cn(inter.className, "bg-[#ecf0f3] dark:bg-gray-950")}>
+				<ReduxProvider>{children}</ReduxProvider>
 			</body>
 		</html>
 	);

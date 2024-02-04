@@ -109,7 +109,7 @@ const Skills = () => {
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					Skills
 				</p>
-				<h2 className="py-4">{"What I Use"}</h2>
+				<h2 className="py-4 dark:text-white">{"What I Use"}</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
 					{skillData?.map((skill) => (
 						<SkillBox

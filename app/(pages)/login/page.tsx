@@ -70,7 +70,9 @@ const Login = () => {
 		<AnimateWrapper>
 			<div className="w-full h-screen p-5 relative flex items-center justify-center">
 				<div className="flex flex-col items-center gap-5 max-w-xl shadow-lg rounded-lg p-5 w-full">
-					<p className="text-slate-800 text-3xl font-semibold">Login to CMS</p>
+					<p className="text-slate-800 text-3xl font-semibold dark:text-white">
+						Login to CMS
+					</p>
 					<form
 						onSubmit={handleSubmit(onFormSubmit)}
 						className="flex flex-col gap-5 w-full items-center justify-center"
@@ -113,7 +115,7 @@ const Login = () => {
 							</div>
 						</div>
 						<div className="flex items-center gap-5 w-full">
-							<button className="p-3 w-full" disabled={loading}>
+							<button className="p-3 w-full dark:shadow-sm" disabled={loading}>
 								{loading ? "Loading..." : "Login"}
 							</button>
 							<LinkButton href="/" label={"Cancel"} variant="error" />

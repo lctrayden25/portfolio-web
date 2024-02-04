@@ -30,7 +30,7 @@ const LinkButton = ({
 
 	return (
 		<Link
-			className={`flex items-center gap-2 justify-center w-full whitespace-nowrap py-3 px-5 rounded-lg uppercase hover:opacity-95  text-white text-center ${buttonStyle.bg}`}
+			className={`flex items-center gap-2 justify-center w-full whitespace-nowrap py-3 px-5 rounded-lg uppercase hover:opacity-95 text-white text-center ${buttonStyle.bg}`}
 			{...rest}
 		>
 			{icon && icon}

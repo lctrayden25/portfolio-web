@@ -95,7 +95,7 @@ const Profile = () => {
 	return (
 		<PageWrapper>
 			<div className="flex flex-col gap-4 items-center mt-10">
-				<p className="text-2xl md:text-3xl lg:text-4xl whitespace-nowrap">
+				<p className="text-2xl md:text-3xl lg:text-4xl whitespace-nowrap dark:text-white">
 					Welcome back,
 				</p>
 				<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap text-[#5651e5]">
@@ -122,14 +122,14 @@ const Profile = () => {
 				<div className="flex flex-row gap-5 items-center">
 					<Link
 						href="/"
-						className="flex items-center gap-1 uppercase hover:underline w-full text-center"
+						className="flex items-center gap-1 uppercase hover:underline w-full text-center dark:text-white"
 					>
 						<FaHome />
 						Back To Home
 					</Link>
 					<Link
 						href="/firebase"
-						className="flex items-center gap-1 uppercase hover:underline w-full text-center whitespace-nowrap"
+						className="flex items-center gap-1 uppercase hover:underline w-full text-center whitespace-nowrap dark:text-white"
 					>
 						<SiFirebase /> Firebase Storage
 					</Link>
@@ -147,7 +147,7 @@ const Profile = () => {
 									list?.status === ProjectStatus?.Published
 										? "border-none"
 										: "border-yellow-500"
-								} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#5651e5] hover:border-none`}
+								} rounded-lg shadow-lg cursor-pointer hover:shadow-slate-300 dark:hover:shadow-none ease duration-200 hover:bg-gradient-to-r from-[#5651e5] to-[#5651e5] hover:border-none`}
 							>
 								<div className="relative flex flex-col-reverse sm:flex-row items-center justify-between gap-1 sm:gap-5">
 									<div className="flex items-center gap-3 w-full">
@@ -160,7 +160,7 @@ const Profile = () => {
 												className="w-[80px] min-h-[80px] object-contain"
 											/>
 										</div>
-										<p className="font-semibold text-md md:text-lg group-hover:text-white max-w-[160px] sm:max-w-max">
+										<p className="font-semibold text-md md:text-lg group-hover:text-white max-w-[160px] sm:max-w-max dark:text-white">
 											{list?.name}
 										</p>
 									</div>

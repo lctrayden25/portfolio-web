@@ -16,6 +16,7 @@ import { FaCode, FaAddressBook } from "react-icons/fa";
 import { FiLogIn, FiLogOut } from "react-icons/fi";
 import { CgProfile } from "react-icons/cg";
 import { RiContactsLine } from "react-icons/ri";
+import DarkModeButton from "../DarkModeButton";
 
 type NavLink = {
 	icon?: React.ReactNode;
@@ -35,19 +36,19 @@ const navLink: NavLink = [
 		label: "About",
 		url: "/#about",
 		key: "about",
-		icon: <FaAddressBook size={"20px"}/>
+		icon: <FaAddressBook size={"20px"} />,
 	},
 	{
 		label: "Skills",
 		url: "/#skills",
 		key: "skills",
-		icon: <FaCode size={"20px"}/>
+		icon: <FaCode size={"20px"} />,
 	},
 	{
 		label: "Projects",
 		url: "/#projects",
 		key: "projects",
-		icon: <GrInfo size={"20px"}/>
+		icon: <GrInfo size={"20px"} />,
 	},
 	// {
 	// 	label: "Contact",
@@ -97,14 +98,16 @@ const Navbar = () => {
 		}
 	}, [dispatch, domain]);
 
-
-	const onNavClickToScroll = useCallback((sectionId: string) => {
-		const section = document.getElementById(sectionId);
-		section && section.scrollIntoView({ behavior: 'smooth' });
-		if(navOpen){
-			setNavOpen(!navOpen)
-		}
-	},[navOpen])
+	const onNavClickToScroll = useCallback(
+		(sectionId: string) => {
+			const section = document.getElementById(sectionId);
+			section && section.scrollIntoView({ behavior: "smooth" });
+			if (navOpen) {
+				setNavOpen(!navOpen);
+			}
+		},
+		[navOpen]
+	);
 
 	const onNavClick = () => {
 		setNavOpen(!navOpen);
@@ -124,9 +127,10 @@ const Navbar = () => {
 
 	return (
 		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[100]`}>
-			<div className="flex max-w-[1240px] mx-auto justify-end items-center w-full h-full px-5">
+			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
+				<DarkModeButton />
 				<div>
-					<ul className="hidden md:flex md:items-center gap-5">
+					<ul className="hidden md:flex md:items-center gap-5 dark:text-white">
 						{navLink?.map((link) => (
 							<li key={link?.key}>
 								<Link
@@ -158,7 +162,7 @@ const Navbar = () => {
 						)}
 					</ul>
 					<div
-						className="md:hidden hover:scale-105 cursor-pointer rounded-full shadow-lg shadow-gray-400 p-3 ease-in duration-500 bg-white"
+						className="md:hidden hover:scale-105 cursor-pointer rounded-full shadow-lg shadow-gray-400 dark:shadow-gray-700 p-3 ease-in duration-500 bg-white"
 						onClick={onNavClick}
 					>
 						<AiOutlineMenu size={25} color="#5651e5" />
@@ -174,25 +178,29 @@ const Navbar = () => {
 				<div
 					className={
 						navOpen
-							? `fixed left-0 top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-300 opacity-100 overflow-y-auto`
-							: "fixed left-[-100%] top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] p-10 ease-in duration-300 opacity-0"
+							? `fixed left-0 top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] dark:bg-black p-10 ease-in duration-300 opacity-100 overflow-y-auto`
+							: "fixed left-[-100%] top-0 w-full sm:w-[60%] md:w-[45%] h-screen bg-[#ecf0f3] dark:bg-black p-10 ease-in duration-300 opacity-0"
 					}
 				>
 					<div className="flex w-full items-center justify-between border-b border-gray-300 py-5">
-						<h3 className="text-lg font-mono">{"Rayden Li"}</h3>
+						<h3 className="text-lg font-mono dark:text-white">{"Rayden Li"}</h3>
 						<div
-							className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-500 bg-white"
+							className="rounded-full shadow-lg shadow-gray-400 dark:shadow-gray-700 p-3 cursor-pointer hover:scale-105 ease-in duration-500 bg-white"
 							onClick={onNavClick}
 						>
 							<AiOutlineClose size={25} color={"#5651e5"} />
 						</div>
 					</div>
 					<div className="flex flex-col">
-						<ul className="uppercase flex flex-col">
+						<ul className="uppercase flex flex-col dark:text-white">
 							{navLink?.map((link, index) => (
 								<motion.div key={link?.key}>
 									<li className="py-4 text-sm hover:font-bold hover:scale-105 ease in duration-500">
-										<Link href={"javascript:void(0)"} onClick={() => onNavClickToScroll(link?.key)} className="flex items-center gap-3">
+										<Link
+											href={"javascript:void(0)"}
+											onClick={() => onNavClickToScroll(link?.key)}
+											className="flex items-center gap-3"
+										>
 											{link?.label}
 										</Link>
 									</li>
@@ -207,7 +215,7 @@ const Navbar = () => {
 										href={link?.href}
 										target={link?.href ? "_blank" : "_self"}
 									>
-										<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
+										<div className="rounded-full shadow-lg shadow-gray-400 dark:shadow-gray-700 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
 											{link?.icon}
 										</div>
 									</Link>

@@ -22,7 +22,7 @@ const About = () => {
 						initial={fadeInit.initial}
 						animate={fadeInit.animate}
 						transition={{ delay: 0.5, type: "spring" }}
-						className="py-2 md:py-4 text-gray-700"
+						className="py-2 md:py-4 text-gray-700 dark:text-white"
 					>
 						{"Hi, I'm "}
 						<span className="text-[#5651e5]">{"Rayden"}</span>
@@ -31,7 +31,7 @@ const About = () => {
 						initial={fadeInit.initial}
 						animate={fadeInit.animate}
 						transition={{ delay: 0.6, type: "spring" }}
-						className="py-2 text-gray-700"
+						className="py-2 text-gray-700 dark:text-white"
   					>
 						{"A Web Developer"}
 					</motion.h1>
@@ -39,7 +39,7 @@ const About = () => {
 						initial={fadeInit.initial}
 						animate={fadeInit.animate}
 						transition={{ delay: 0.7, type: "spring" }}
-						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono leading-8"
+						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono leading-8 dark:text-white"
 					>
 						{
 							"I'm a web developer specializing in building exceptional digital experience, love to develop something with different tools. Let's chat with me for the cooperation."
@@ -57,7 +57,7 @@ const About = () => {
 									href={link?.href ?? "#"}
 									target={link?.href ? "_blank" : "_self"}
 								>
-									<div className="rounded-full shadow-lg shadow-gray-400 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
+									<div className="rounded-full shadow-lg shadow-gray-400 dark:shadow-gray-700 cursor-pointer p-3 hover:scale-105 ease-in duration-500 bg-white">
 										{link?.icon}
 									</div>
 								</Link>
