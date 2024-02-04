@@ -40,7 +40,7 @@ type InputWrapperProps = {
 const InputWrapper = ({ label, children }: InputWrapperProps) => {
 	return (
 		<div className="flex flex-col gap-2 w-full">
-			<label>{label}</label>
+			<label className="dark:text-white">{label}</label>
 			{children}
 		</div>
 	);
@@ -249,7 +249,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						)}
 						className="w-full flex flex-col gap-10"
 					>
-						<div className="flex flex-col gap-5 w-full items-center justify-center dark:text-white">
+						<div className="flex flex-col gap-5 w-full items-center justify-cente">
 							<InputWrapper label="Status">
 								<Controller
 									control={control}
