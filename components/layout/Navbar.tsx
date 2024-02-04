@@ -126,7 +126,7 @@ const Navbar = () => {
 	}, [shadow]);
 
 	return (
-		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[100]`}>
+		<div className={`fixed w-full h-20 ${shadow ? "shadow-xl" : ""} z-[10]`}>
 			<div className="flex max-w-[1240px] mx-auto justify-between items-center w-full h-full px-5">
 				<DarkModeButton />
 				<div>
