@@ -16,9 +16,12 @@ import { FaRegEyeSlash } from "react-icons/fa";
 
 const Login = () => {
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
+	const { theme } = useSelector((state: any) => state.theme);
 	const dispatch = useDispatch();
 	const [error, setError] = useState<boolean>(false);
 	const [showPassword, setShowPassowrd] = useState<boolean>(false);
+
+	console.log(theme);
 
 	const router = useRouter();
 	const { domain } = useApiDomain();
