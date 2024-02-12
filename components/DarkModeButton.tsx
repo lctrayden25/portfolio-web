@@ -40,7 +40,7 @@ const DarkModeButton = () => {
 		if (
 			(!localStorage.getItem("theme") &&
 				!document.documentElement.classList.contains("dark")) ||
-			isDarkMode
+			!isDarkMode
 		) {
 			localStorage.setItem("theme", "dark");
 			document.documentElement.classList.add("dark");
