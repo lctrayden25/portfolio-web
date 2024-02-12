@@ -35,7 +35,7 @@ ModalProps) => {
 					<div className="flex items-center justify-between">
 						<p
 							className={`text-2xl text-[#5651e5] w-full ${
-								titleCenter && `text-center`
+								titleCenter && `text-center dark::text-white`
 							}`}
 						>
 							{title}

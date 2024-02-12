@@ -4,8 +4,7 @@ import { useApiDomain } from "@/helper/hook";
 import { logoutStart, logoutSuccess } from "@/redux/admin/adminSlice";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { Key, useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,7 +13,6 @@ import { motion } from "framer-motion";
 import { GrInfo } from "react-icons/gr";
 import { FaCode, FaAddressBook } from "react-icons/fa";
 import { FiLogIn, FiLogOut } from "react-icons/fi";
-import { CgProfile } from "react-icons/cg";
 import { RiContactsLine } from "react-icons/ri";
 import DarkModeButton from "../DarkModeButton";
 
@@ -90,7 +88,6 @@ const Navbar = () => {
 				credentials: "include",
 				cache: "no-store",
 			});
-
 			dispatch(logoutSuccess());
 			return;
 		} catch (error) {

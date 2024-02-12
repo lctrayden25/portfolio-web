@@ -36,10 +36,10 @@ const DarkModeButton = () => {
 		setIsDarkMode(!isDarkMode);
 	};
 
-	const handleDarkMode = useCallback(() => {
+	const initalDarkMode = useCallback(() => {
 		if (
-			!localStorage.getItem("theme") ||
-			!document.documentElement.classList.contains("dark") ||
+			(!localStorage.getItem("theme") &&
+				!document.documentElement.classList.contains("dark")) ||
 			isDarkMode
 		) {
 			localStorage.setItem("theme", "dark");
@@ -51,8 +51,8 @@ const DarkModeButton = () => {
 	}, [isDarkMode]);
 
 	useEffect(() => {
-		handleDarkMode();
-	}, [handleDarkMode]);
+		initalDarkMode();
+	}, [initalDarkMode]);
 
 	return (
 		<div>
