@@ -1,4 +1,5 @@
 import { cn } from "@/lib/frontend";
+import { useDarkMode } from "@/lib/frontend/hook";
 import { darkMode, lightMode } from "@/redux/theme/themeSlice";
 import React, {
 	ButtonHTMLAttributes,
@@ -30,31 +31,7 @@ const SwichButton = ({
 };
 
 const DarkModeButton = () => {
-	const dispatch = useDispatch();
-	const { theme } = useSelector((state: any) => state.theme);
-	const isDarkMode = theme === "dark";
-
-	const onSwitch = () => {
-		theme === "dark"
-			? dispatch(lightMode("light"))
-			: dispatch(darkMode("dark"));
-	};
-
-	const initalDarkMode = useCallback(() => {
-		if (
-			// !document.documentElement.classList.contains("dark") &&
-			theme === "dark"
-			// isDarkMode
-		) {
-			// localStorage.setItem("theme", "dark");
-			dispatch(darkMode("dark"));
-			document.documentElement.classList.add("dark");
-		} else {
-			// localStorage.setItem("theme", "light");
-			dispatch(lightMode("light"));
-			document.documentElement.classList.remove("dark");
-		}
-	}, [dispatch, theme]);
+	const { isDarkMode, initalDarkMode, handleModeSwitch } = useDarkMode();
 
 	useEffect(() => {
 		initalDarkMode();
@@ -62,7 +39,7 @@ const DarkModeButton = () => {
 
 	return (
 		<div>
-			<SwichButton onClick={onSwitch}>
+			<SwichButton onClick={handleModeSwitch}>
 				<MdDarkMode
 					size={25}
 					className={isDarkMode ? `text-yellow-500` : `text-black`}
