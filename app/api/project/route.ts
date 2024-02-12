@@ -7,14 +7,12 @@ export const dynamic = "force-dynamic";
 export const GET = async (req: NextRequest) => {
 	try {
 		await dbConnect();
-		// const token = req?.cookies.get("token");
-		// console.log(token)
 		const { searchParams } = new URL(req?.url);
 		const statusParams = searchParams?.get("status");
 
 		const projectListing = await Projects.find(
 			statusParams ? { status: statusParams } : {}
-		).sort({ createdAt: 1 });
+		).sort({ developedAt: -1 });
 		return new NextResponse(JSON.stringify(projectListing), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
