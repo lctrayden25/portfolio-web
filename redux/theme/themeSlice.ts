@@ -3,9 +3,9 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
 	theme:
 		typeof window !== "undefined" &&
-		window.matchMedia("(prefers-color-scheme: dark)").matches
+		(window.matchMedia("(prefers-color-scheme: dark)").matches
 			? "dark"
-			: "light",
+			: "light"),
 };
 
 const themeSlice = createSlice({
