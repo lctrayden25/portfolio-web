@@ -42,8 +42,7 @@ const DarkModeButton = () => {
 
 	const initalDarkMode = useCallback(() => {
 		if (
-			(!localStorage.getItem("theme") &&
-				!document.documentElement.classList.contains("dark")) ||
+			!document.documentElement.classList.contains("dark") ||
 			theme === "dark"
 			// isDarkMode
 		) {
