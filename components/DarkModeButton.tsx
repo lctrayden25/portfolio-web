@@ -63,7 +63,7 @@ const DarkModeButton = () => {
 				/>
 				<MdLightMode
 					size={25}
-					className={isDarkMode ? `text-white` : `text-orange-500`}
+					className={isDarkMode ? `text-white` : `text-yellow-500`}
 				/>
 			</SwichButton>
 		</div>
