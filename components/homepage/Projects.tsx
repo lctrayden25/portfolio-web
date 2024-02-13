@@ -15,6 +15,7 @@ import { projectData } from "@/utils/dataset";
 import { useApiDomain } from "@/helper/hook";
 import { ProjectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
+import { motion } from "framer-motion";
 
 type ProjectType = {
 	name: string;
@@ -74,7 +75,10 @@ const Projects = () => {
 	}, [fetchProjectList]);
 
 	return (
-		<div id="projects" className="w-full">
+		<motion.div
+			id="projects"
+			className="w-full"
+		>
 			<div className="max-w-[1240px] mx-auto px-5 py-16">
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					{"Projects"}
@@ -113,7 +117,7 @@ const Projects = () => {
 					</ul>
 				</div>
 			</InfoModal>
-		</div>
+		</motion.div>
 	);
 };
 

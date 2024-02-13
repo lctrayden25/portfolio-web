@@ -12,12 +12,18 @@ const fadeInit = {
 
 const About = () => {
 	return (
-		<div id="about" className="w-full h-screen text-center">
+		<motion.div
+			id="about"
+			className="w-full h-screen text-center"
+			animate={{ rotate: 180 }}
+			transition={{
+				repeat: 1,
+				repeatType: "reverse",
+				duration: 1,
+			}}
+		>
 			<div className="max-w-[1024px] w-full h-full mx-auto px-5 py-16 flex justify-center items-center">
 				<div>
-					{/* <p className="uppercase tracking-widest text-sm text-gray-600 font-mono">
-						{"Let's build something together"}
-					</p> */}
 					<motion.h1
 						initial={fadeInit.initial}
 						animate={fadeInit.animate}
@@ -32,7 +38,7 @@ const About = () => {
 						animate={fadeInit.animate}
 						transition={{ delay: 0.6, type: "spring" }}
 						className="py-2 text-gray-700 dark:text-white"
-  					>
+					>
 						{"A Web Developer"}
 					</motion.h1>
 					<motion.p
@@ -66,7 +72,7 @@ const About = () => {
 					</div>
 				</div>
 			</div>
-		</div>
+		</motion.div>
 	);
 };
 
