@@ -19,8 +19,6 @@ import { ProjectStatus, projectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
 import dayjs from "dayjs";
 import { MdDeleteForever } from "react-icons/md";
-import { CiEdit } from "react-icons/ci";
-import ReactEditor from "../ReactEditor";
 
 type ProjectInput = {
 	name?: string;
@@ -362,7 +360,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 									rows={5}
 								/>
 							</InputWrapper>
-							<ReactEditor />
+							{/* <ReactEditor /> */}
 						</div>
 						<div className="flex items-end gap-5 justify-between">
 							<button
