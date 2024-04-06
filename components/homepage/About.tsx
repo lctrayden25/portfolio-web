@@ -15,7 +15,7 @@ const About = () => {
 		<motion.div
 			id="about"
 			className="w-full h-screen text-center"
-			animate={{ rotate: 180 }}
+			// animate={{ rotate: 180 }}
 			transition={{
 				repeat: 1,
 				repeatType: "reverse",
