@@ -5,11 +5,7 @@ import React from "react";
 import { withAuth } from "@/lib/frontend/AuthWrapper";
 
 const CreateProject = () => {
-	return (
-		<AnimateWrapper>
-			<CreateProjectForm />
-		</AnimateWrapper>
-	);
+	return <CreateProjectForm />;
 };
 
 export default withAuth(CreateProject);
