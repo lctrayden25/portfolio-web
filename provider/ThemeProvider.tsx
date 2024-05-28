@@ -3,10 +3,10 @@ import { useDarkMode } from "@/lib/frontend/hook";
 import React, { useEffect } from "react";
 
 const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-	const { initalDarkMode } = useDarkMode();
+	const { initialDarkMode } = useDarkMode();
 	useEffect(() => {
-		initalDarkMode();
-	}, [initalDarkMode]);
+		initialDarkMode();
+	}, [initialDarkMode]);
 	return <>{children}</>;
 };
 

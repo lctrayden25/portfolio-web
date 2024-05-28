@@ -31,11 +31,11 @@ const SwichButton = ({
 };
 
 const DarkModeButton = () => {
-	const { isDarkMode, initalDarkMode, handleModeSwitch } = useDarkMode();
+	const { isDarkMode, initialDarkMode, handleModeSwitch } = useDarkMode();
 
 	useEffect(() => {
-		initalDarkMode();
-	}, [initalDarkMode]);
+		initialDarkMode();
+	}, [initialDarkMode]);
 
 	return (
 		<div>

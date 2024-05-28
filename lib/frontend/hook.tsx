@@ -7,7 +7,7 @@ export const useDarkMode = () => {
 	const dispatch = useDispatch();
 	const isDarkMode = theme === "dark";
 
-	const initalDarkMode = useCallback(() => {
+	const initialDarkMode = useCallback(() => {
 		if (
 			// !document.documentElement.classList.contains("dark") &&
 			theme === "dark"
@@ -27,5 +27,5 @@ export const useDarkMode = () => {
 		isDarkMode ? dispatch(lightMode("light")) : dispatch(darkMode("dark"));
 	}, [dispatch, isDarkMode]);
 
-	return { isDarkMode, initalDarkMode, handleModeSwitch };
+	return { isDarkMode, initialDarkMode, handleModeSwitch };
 };
