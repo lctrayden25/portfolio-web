@@ -27,8 +27,8 @@ const projectsSchema = new Schema(
 			type: String,
 		},
 		projectUrl: {
-			type: String
-		}
+			type: String,
+		},
 	},
 	{
 		timestamps: true,

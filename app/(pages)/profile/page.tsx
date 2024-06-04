@@ -15,6 +15,7 @@ import { MdDeleteForever } from "react-icons/md";
 import { FaPlusCircle, FaHome } from "react-icons/fa";
 import { SiFirebase } from "react-icons/si";
 import { CiEdit } from "react-icons/ci";
+import CustomButton from "@/components/CustomButton";
 
 type ListingData = {
 	createdAt: string;
@@ -110,10 +111,9 @@ const Profile = () => {
 						icon={<FaPlusCircle size={"15px"} />}
 					/>
 					{listing && listing?.length > 0 && (
-						<LinkButton
+						<CustomButton
 							label="Delete All"
 							onClick={() => setIsOpen(true)}
-							href="javascript:void(0)"
 							variant="error"
 							icon={<MdDeleteForever size={"20px"} />}
 						/>
@@ -202,17 +202,8 @@ const Profile = () => {
 						Are you sure delete all projects ?
 					</p>
 					<div className="flex gap-4 justify-end">
-						<LinkButton
-							label="Yes"
-							href={"javascript:void(0)"}
-							variant="error"
-							onClick={onDeleteAll}
-						/>
-						<LinkButton
-							label="No"
-							href={"javascript:void(0)"}
-							onClick={() => setIsOpen(false)}
-						/>
+						<CustomButton label="Yes" onClick={onDeleteAll} variant="error" />
+						<CustomButton label="No" onClick={() => setIsOpen(false)} />
 					</div>
 				</div>
 			</InfoModal>

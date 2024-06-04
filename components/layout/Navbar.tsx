@@ -15,6 +15,7 @@ import { FaCode, FaAddressBook } from "react-icons/fa";
 import { FiLogIn, FiLogOut } from "react-icons/fi";
 import { RiContactsLine } from "react-icons/ri";
 import DarkModeButton from "../DarkModeButton";
+import CustomButton from "../CustomButton";
 
 type NavLink = {
 	icon?: React.ReactNode;
@@ -148,9 +149,8 @@ const Navbar = () => {
 						</li>
 						{currentUser?._id && (
 							<li>
-								<LinkButton
+								<CustomButton
 									label="Logout"
-									href="javascript:void(0)"
 									onClick={onLogout}
 									variant="error"
 									icon={<FiLogOut />}
@@ -226,9 +226,8 @@ const Navbar = () => {
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
 							{currentUser?._id && (
-								<LinkButton
+								<CustomButton
 									label="Logout"
-									href="javascript:void(0)"
 									onClick={onLogout}
 									variant="error"
 									icon={<FiLogOut />}

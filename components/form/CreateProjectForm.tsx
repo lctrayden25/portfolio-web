@@ -215,6 +215,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			developedIn,
 			developedAt: dayjs(developedAt).format("YYYY-MM-DD"),
 			projectUrl,
+			imageUrl: imageSrc,
 		};
 	}, [project]);
 
@@ -285,28 +286,34 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 								<InputWrapper label="Images">
 									<div className="flex flex-col gap-3">
 										{imageUrl && (
-											<Image	
+											<Image
 												src={imageUrl}
 												alt="Project Cover"
 												height={500}
 												width={500}
 											/>
 										)}
-										<div className="flex flex-row items-center gap-2">
-											<FieldInput
-												type="file"
-												{...register("imageSrc")}
-												onChange={handleImageUpload}
-											/>
-											<button
-												type="button"
-												className="flex items-center text-sm bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed dark:shadow-sm"
-												onClick={handleImageRemove}
-												disabled={!imageFile && !imageUrl}
-											>
-												<MdDeleteForever />
-												remove
-											</button>
+										<div className="flex flex-col gap-2">
+											<div className="flex flex-row items-center gap-2">
+												<FieldInput
+													type="file"
+													{...register("imageSrc")}
+													onChange={handleImageUpload}
+												/>
+												<button
+													type="button"
+													className="flex items-center text-sm bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed dark:shadow-sm"
+													onClick={handleImageRemove}
+													disabled={!imageFile && !imageUrl}
+												>
+													<MdDeleteForever />
+													remove
+												</button>
+											</div>
+
+											<InputWrapper label="Image URL">
+												<FieldInput type="text" {...register("imageUrl")} />
+											</InputWrapper>
 										</div>
 									</div>
 								</InputWrapper>
