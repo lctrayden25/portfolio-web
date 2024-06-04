@@ -10,9 +10,8 @@ import { useDarkMode } from "@/lib/frontend/hook";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-	title: "Rayden Li - Web Developer",
-	description:
-		"A web developer who specializing in building exceptional digital experience.",
+	title: "Portfolio of Rayden Li",
+	description: "Software Engineer",
 };
 
 export default function RootLayout({
