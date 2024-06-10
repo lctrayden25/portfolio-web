@@ -1,11 +1,7 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
-// import { AnimatePresence } from "framer-motion";
-// import FramerMotionProvider from "@/provider/FramerMotionProvider";
 import ReduxProvider from "@/provider/ReduxProvider";
 import { cn } from "@/lib/frontend";
-import { useEffect } from "react";
-import { useDarkMode } from "@/lib/frontend/hook";
 
 const inter = Inter({ subsets: ["latin"] });
 

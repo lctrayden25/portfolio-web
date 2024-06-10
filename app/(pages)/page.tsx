@@ -26,7 +26,6 @@ import React from "react";
 // 	);
 // }
 
-export default function Index({ children }: { children: React.ReactNode }) {
+export default function Index() {
 	redirect("/portfolio");
-	// return <>{children}</>;
 }
