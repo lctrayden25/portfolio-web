@@ -7,8 +7,8 @@ const NotFound = () => {
 		<AnimateWrapper>
 			<div className="flex flex-col items-center justify-center h-screen max-w-2xl p-3 mx-auto gap-7">
 				<div className="flex flex-col justify-center items-center">
-					<p className="font-bold text-[5rem] tracking-widest">404</p>
-					<p className="font-bold text-[2rem] uppercase">Page Not Found</p>
+					<p className="font-bold text-[5rem] tracking-widest dark:text-white">404</p>
+					<p className="font-bold text-[2rem] uppercase dark:text-white">Page Not Found</p>
 				</div>
 				<div className="max-w-md">
 					<LinkButton href="/portfolio" label="Back to home" />
