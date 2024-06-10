@@ -19,6 +19,7 @@ import { ProjectStatus, projectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
 import dayjs from "dayjs";
 import { MdDeleteForever } from "react-icons/md";
+import InputWrapper from "./InputWrapper";
 
 type ProjectInput = {
 	name?: string;
@@ -31,19 +32,6 @@ type ProjectInput = {
 	projectUrl?: string;
 };
 
-type InputWrapperProps = {
-	label: string;
-	children?: React.ReactNode;
-};
-
-const InputWrapper = ({ label, children }: InputWrapperProps) => {
-	return (
-		<div className="flex flex-col gap-2 w-full">
-			<label className="dark:text-white">{label}</label>
-			{children}
-		</div>
-	);
-};
 
 const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const router = useRouter();
@@ -249,7 +237,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						)}
 						className="w-full flex flex-col gap-10"
 					>
-						<div className="flex flex-col gap-5 w-full items-center justify-cente">
+						<div className="flex flex-col gap-5 w-full items-center justify-center">
 							<InputWrapper label="Status">
 								<Controller
 									control={control}
