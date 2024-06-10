@@ -47,3 +47,7 @@ body {
 	color: white;
 	background: rgb(86, 81, 229);
 }
+
+:root {
+	overflow-x: hidden;
+}
