@@ -116,11 +116,11 @@ const Navbar = () => {
 	// };
 
 	useEffect(() => {
-		const handlShadow = () => {
+		const handleShadow = () => {
 			window.screenY > 90 ? setShadow(true) : setShadow(false);
 		};
 
-		window.addEventListener("scroll", handlShadow);
+		window.addEventListener("scroll", handleShadow);
 	}, [shadow]);
 
 	return (
@@ -143,7 +143,11 @@ const Navbar = () => {
 						<li>
 							<LinkButton
 								label={currentUser?._id ? "Profile" : "Login"}
-								href={currentUser?._id ? "/profile" : "/login"}
+								href={
+									currentUser?._id
+										? "/portfolio/dashboard"
+										: "/portfolio/dashboard/login"
+								}
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
 						</li>
@@ -222,7 +226,11 @@ const Navbar = () => {
 						<div className="flex flex-col w-full gap-4 mt-10">
 							<LinkButton
 								label={currentUser?._id ? "Profile" : "Login"}
-								href={currentUser?._id ? "/profile" : "/login"}
+								href={
+									currentUser?._id
+										? "/portfolio/dashboard"
+										: "/portfolio/dashboard/login"
+								}
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
 							{currentUser?._id && (

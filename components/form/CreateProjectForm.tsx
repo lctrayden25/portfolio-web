@@ -161,7 +161,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				});
 				const resData = await res?.json();
 				if (!resData?.errors) {
-					router.push(`/profile`);
+					router.push(`/portfolio/dashboard`);
 				}
 			} catch (error) {
 				console.log(error);
@@ -185,7 +185,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				});
 				const resData = await res?.json();
 				if (resData) {
-					router.push(`/profile`);
+					router.push(`/portfolio/dashboard`);
 				}
 			} catch (error) {
 				console.log(error);
@@ -378,7 +378,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 								{isUpdate ? "Update" : "Create"}
 							</button>
 							<Link
-								href="/profile"
+								href="/portfolio/dashboard"
 								className="text-red-700 hover:opacity-96 hover:underline"
 							>
 								Back

@@ -28,7 +28,7 @@ type ListingData = {
 	_id: string;
 }[];
 
-const Profile = () => {
+const Dashboard = () => {
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<ListingData>([]);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -107,7 +107,7 @@ const Profile = () => {
 				<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
 					<LinkButton
 						label="Add New Project"
-						href="/create-project"
+						href="/portfolio/dashboard/create-project"
 						icon={<FaPlusCircle size={"15px"} />}
 					/>
 					{listing && listing?.length > 0 && (
@@ -121,14 +121,14 @@ const Profile = () => {
 				</div>
 				<div className="flex flex-row gap-5 items-center">
 					<Link
-						href="/"
+						href="/portfolio"
 						className="flex items-center gap-1 uppercase hover:underline w-full text-center dark:text-white"
 					>
 						<FaHome />
 						Back To Home
 					</Link>
 					<Link
-						href="/firebase"
+						href="/portfolio/dashboard/firebase"
 						className="flex items-center gap-1 uppercase hover:underline w-full text-center whitespace-nowrap dark:text-white"
 					>
 						<SiFirebase /> Firebase Storage
@@ -167,7 +167,7 @@ const Profile = () => {
 									<div className="hidden group-hover:block w-full h-full absolute translate-x-[-50%] translate-y-[-50%] top-[50%] left-[50%]">
 										<div className="flex flex-row-reverse sm:flex-row items-start sm:items-center gap-4 sm:gap-5 justify-between sm:justify-end w-full">
 											<Link
-												href={`/create-project/${list?._id}`}
+												href={`/portfolio/dashboard/create-project/${list?._id}`}
 												className="flex items-center gap-1 uppercase hover:opacity-95 hover:underline text-sm font-semibold text-white"
 											>
 												<CiEdit />
@@ -211,4 +211,4 @@ const Profile = () => {
 	);
 };
 
-export default withAuth(Profile);
+export default withAuth(Dashboard);

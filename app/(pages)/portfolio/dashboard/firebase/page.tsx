@@ -57,6 +57,7 @@ const Firebase = () => {
 					})
 					.catch((error: any) => {
 						console.log("delete failure: ", error);
+						throw new Error(error)
 					});
 			} catch (error) {
 				console.log(error);
@@ -71,7 +72,7 @@ const Firebase = () => {
 			<div className="flex flex-col w-full items-center my-10">
 				<div className="flex gap-5 items-center">
 					<Link
-						href={"/profile"}
+						href={"/portfolio/dashboard"}
 						className="uppercase underline dark:text-white"
 					>
 						Back

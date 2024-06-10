@@ -11,7 +11,7 @@ const NotFound = () => {
 					<p className="font-bold text-[2rem] uppercase">Page Not Found</p>
 				</div>
 				<div className="max-w-md">
-					<LinkButton href="/" label="Back to home" />
+					<LinkButton href="/portfolio" label="Back to home" />
 				</div>
 			</div>
 		</AnimateWrapper>
