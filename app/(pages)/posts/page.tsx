@@ -2,7 +2,7 @@ import React from 'react'
 
 const PostIndex = () => {
   return (
-    <div>page</div>
+    <div className='flex flex-col items-center justify-center text-white h-full min-h-[100vh]'>No Posts Now</div>
   )
 }
 
