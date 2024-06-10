@@ -142,7 +142,7 @@ const Navbar = () => {
 						))}
 						<li>
 							<LinkButton
-								label={currentUser?._id ? "Profile" : "Login"}
+								label={currentUser?._id ? "Dashboard" : "Login"}
 								href={
 									currentUser?._id
 										? "/portfolio/dashboard"
@@ -225,7 +225,7 @@ const Navbar = () => {
 						</div>
 						<div className="flex flex-col w-full gap-4 mt-10">
 							<LinkButton
-								label={currentUser?._id ? "Profile" : "Login"}
+								label={currentUser?._id ? "Dashboard" : "Login"}
 								href={
 									currentUser?._id
 										? "/portfolio/dashboard"
