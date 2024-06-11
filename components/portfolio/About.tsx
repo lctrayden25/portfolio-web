@@ -48,7 +48,7 @@ const About = () => {
 						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono leading-8 dark:text-white"
 					>
 						{
-							"Several years of experience in web development, cms development with below skills and tools. Let's chat with me for the cooperation."
+							"More than 3 years of experience in web development, cms development with below skills and tools. Let's chat with me for the cooperation."
 						}
 					</motion.p>
 					<div className="flex pt-10 gap-5 justify-between max-w-[300px] mx-auto items-center">
