@@ -1,11 +1,12 @@
-import CustomButton from "@/components/CustomButton";
 import PageWrapper from "@/components/layout/PageWrapper";
 import LinkButton from "@/components/LinkButton";
+import dbConnect from "@/lib/backend/dbConnect";
 import Logs from "@/models/logs";
 import dayjs from "dayjs";
 import React from "react";
 
 const LogsPage = async () => {
+	dbConnect();
 	const refererList = await Logs.find();
 
 	return (
