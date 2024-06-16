@@ -4,6 +4,11 @@ import dbConnect from "@/lib/backend/dbConnect";
 import Logs from "@/models/logs";
 import dayjs from "dayjs";
 import React from "react";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 export const dynamic = "force-dynamic";
 
@@ -18,12 +23,14 @@ const LogsPage = async () => {
 					refererList?.length > 0 &&
 					refererList?.map((referer, index) => (
 						<div
-							className="flex flex-col gap-1 justify-start items-start  w-full dark:text-white"
+							className="flex flex-col gap-2 justify-start items-start  w-full dark:text-white"
 							key={index}
 						>
-							<div>{referer?.referer}</div>
+							<div className="break-all">{referer?.referer}</div>
 							<div>
-								{dayjs(referer.createdAt).format("YYYY-MM-DD HH:mm:ss")}
+								{dayjs(referer.createdAt)
+									.tz("Asia/Hong_kong")
+									.format("YYYY-MM-DD HH:mm:ss")}
 							</div>
 						</div>
 					))}
