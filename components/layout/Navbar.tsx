@@ -117,11 +117,11 @@ const Navbar = () => {
 	// 	setNavOpen(!navOpen);
 	// };
 
-	useEffect(() => {
-		if (currentUser && !loginToken?.token) {
-			onLogout();
-		}
-	}, [currentUser, loginToken?.token, onLogout]);
+	// useEffect(() => {
+	// 	if (currentUser && !loginToken?.token) {
+	// 		onLogout();
+	// 	}
+	// }, [currentUser, loginToken?.token, onLogout]);
 
 	useEffect(() => {
 		const handleShadow = () => {
