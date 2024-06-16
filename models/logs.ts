@@ -18,7 +18,7 @@ const logsSchema = new Schema(
 );
 
 const Logs =
-	mongoose.models.Posts<LogsType> ||
-	mongoose.model<LogsType>("Posts", logsSchema);
+	mongoose.models.Logs<LogsType> ||
+	mongoose.model<LogsType>("Logs", logsSchema);
 
 export default Logs;
