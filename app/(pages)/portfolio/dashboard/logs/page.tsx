@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import React from "react";
 
 const LogsPage = async () => {
-	dbConnect();
+	await dbConnect();
 	const refererList = await Logs.find();
 
 	return (
