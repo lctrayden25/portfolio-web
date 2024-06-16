@@ -5,6 +5,8 @@ import Logs from "@/models/logs";
 import dayjs from "dayjs";
 import React from "react";
 
+export const dynamic = "force-dynamic";
+
 const LogsPage = async () => {
 	await dbConnect();
 	const refererList = await Logs.find();
