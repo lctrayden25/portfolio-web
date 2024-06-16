@@ -3,7 +3,7 @@ import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 export const alg = "HS256";
 export const type = "JWT";
 export const iat = Math.floor(Date.now() / 1000);
-export const expiry = iat + 60 * 60;
+export const expiry = 30 * 60;
 export const jwtSecret = process.env.JWT_SECRET as string;
 
 export const tokenSign = async (secret: string, jwtId: string): Promise<string> => {
