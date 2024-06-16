@@ -2,7 +2,7 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import ReduxProvider from "@/provider/ReduxProvider";
 import { cn } from "@/lib/frontend";
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({ subsets: ["latin"] });
 

@@ -14,6 +14,9 @@ import PageWrapper from "@/components/layout/PageWrapper";
 import { MdDeleteForever } from "react-icons/md";
 import { FaPlusCircle, FaHome } from "react-icons/fa";
 import { SiFirebase } from "react-icons/si";
+import { FaDatabase } from "react-icons/fa";
+import { AiOutlineDatabase } from "react-icons/ai";
+
 import { CiEdit } from "react-icons/ci";
 import CustomButton from "@/components/CustomButton";
 
@@ -102,8 +105,14 @@ const Dashboard = () => {
 				<p className="text-2xl md:text-3xl lg:text-4xl font-semibold whitespace-nowrap text-[#5651e5]">
 					{currentUser?.email}
 				</p>
+				<Link
+					href="/portfolio/dashboard/logs"
+					className="flex items-center justify-center gap-1 uppercase hover:underline w-full text-center whitespace-nowrap dark:text-white"
+				>
+					<AiOutlineDatabase /> Logs
+				</Link>
 			</div>
-			<div className="flex items-center gap-5 flex-col">
+			<div className="flex items-center gap-5 flex-col w-full">
 				<div className="flex flex-col sm:flex-row items-center gap-5 w-full">
 					<LinkButton
 						label="Add New Project"
@@ -131,7 +140,7 @@ const Dashboard = () => {
 						href="/portfolio/dashboard/firebase"
 						className="flex items-center gap-1 uppercase hover:underline w-full text-center whitespace-nowrap dark:text-white"
 					>
-						<SiFirebase /> Firebase Storage
+						<FaDatabase /> Firebase Storage
 					</Link>
 				</div>
 			</div>
