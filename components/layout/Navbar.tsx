@@ -16,6 +16,7 @@ import { FiLogIn, FiLogOut } from "react-icons/fi";
 import { RiContactsLine } from "react-icons/ri";
 import DarkModeButton from "../DarkModeButton";
 import CustomButton from "../CustomButton";
+import { useCookies } from "react-cookie";
 
 type NavLink = {
 	icon?: React.ReactNode;
@@ -80,6 +81,7 @@ const Navbar = () => {
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
 	const { domain } = useApiDomain();
 	const dispatch = useDispatch();
+	const [cookies] = useCookies(["token"]);
 
 	const onLogout = useCallback(async () => {
 		try {
@@ -144,9 +146,7 @@ const Navbar = () => {
 							<LinkButton
 								label={currentUser?._id ? "Dashboard" : "Login"}
 								href={
-									currentUser?._id
-										? "/portfolio/dashboard"
-										: "/portfolio/dashboard/login"
+									currentUser?._id ? "/portfolio/dashboard" : "/portfolio/login"
 								}
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
@@ -227,9 +227,7 @@ const Navbar = () => {
 							<LinkButton
 								label={currentUser?._id ? "Dashboard" : "Login"}
 								href={
-									currentUser?._id
-										? "/portfolio/dashboard"
-										: "/portfolio/dashboard/login"
+									currentUser?._id ? "/portfolio/dashboard" : "/portfolio/login"
 								}
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>

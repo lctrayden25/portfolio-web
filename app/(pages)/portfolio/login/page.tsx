@@ -21,8 +21,6 @@ const Login = () => {
 	const [error, setError] = useState<boolean>(false);
 	const [showPassword, setShowPassword] = useState<boolean>(false);
 
-	console.log(theme);
-
 	const router = useRouter();
 	const { domain } = useApiDomain();
 	const {
