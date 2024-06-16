@@ -8,8 +8,14 @@ export default async function Index() {
 	const headersList = headers();
 	const referer = headersList.get("referer");
 
-	if (referer && process.env.NODE_ENV === "production") {
-		await Logs.create({ referer });
+	if (referer) {
+		const url = new URL(referer);
+		if (
+			process.env.NODE_ENV === "production" &&
+			url.origin !== process.env.NEXT_PUBLIC_PRODUCTION_API_URL
+		) {
+			await Logs.create({ referer });
+		}
 	}
 
 	redirect("/portfolio");

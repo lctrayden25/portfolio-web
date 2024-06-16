@@ -13,12 +13,12 @@ const LogsPage = async () => {
 
 	return (
 		<PageWrapper>
-			<div className="flex flex-col gap-10 justify-start items-start">
+			<div className="flex flex-col gap-10 justify-start items-start w-full">
 				{refererList &&
 					refererList?.length > 0 &&
 					refererList?.map((referer, index) => (
 						<div
-							className="flex flex-col gap-1 justify-start items-start dark:text-white"
+							className="flex flex-col gap-1 justify-start items-start  w-full dark:text-white"
 							key={index}
 						>
 							<div>{referer?.referer}</div>
