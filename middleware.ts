@@ -13,5 +13,5 @@ export const middleware = async (req: NextRequest) => {
 };
 
 export const config = {
-	matcher: ["/portfolio/dashboard"],
+	matcher: ["/portfolio/dashboard/:path*"],
 };
