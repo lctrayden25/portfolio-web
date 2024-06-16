@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const LogsPage = async () => {
 	await dbConnect();
-	const refererList = await Logs.find();
+	const refererList = await Logs.find().sort({"createdAt": -1});
 
 	return (
 		<PageWrapper>
@@ -23,7 +23,7 @@ const LogsPage = async () => {
 					refererList?.length > 0 &&
 					refererList?.map((referer, index) => (
 						<div
-							className="flex flex-col gap-2 justify-start items-start  w-full dark:text-white"
+							className="flex flex-col gap-2 justify-start items-start w-full dark:text-white"
 							key={index}
 						>
 							<div className="break-all">{referer?.referer}</div>
