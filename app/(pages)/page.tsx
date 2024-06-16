@@ -11,8 +11,8 @@ export default async function Index() {
 	if (referer) {
 		const url = new URL(referer);
 		if (
-			process.env.NODE_ENV === "production"
-			// url.origin !== process.env.NEXT_PUBLIC_PRODUCTION_API_URL
+			process.env.NODE_ENV === "production" &&
+			url.origin !== process.env.NEXT_PUBLIC_PRODUCTION_API_URL
 		) {
 			await Logs.create({ referer });
 		}
