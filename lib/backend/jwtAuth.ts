@@ -6,7 +6,10 @@ export const iat = Math.floor(Date.now() / 1000);
 export const expiry = 30 * 60;
 export const jwtSecret = process.env.JWT_SECRET as string;
 
-export const tokenSign = async (secret: string, jwtId: string): Promise<string> => {
+export const tokenSign = async (
+	secret: string,
+	jwtId: string
+): Promise<string> => {
 	const encodeSecret = new TextEncoder().encode(secret);
 	const signToken = await new SignJWT()
 		.setProtectedHeader({ alg, typ: type })
