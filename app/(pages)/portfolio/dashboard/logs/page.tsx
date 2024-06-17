@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const LogsPage = async () => {
 	await dbConnect();
-	const refererList = await Logs.find().sort({"createdAt": -1});
+	const refererList = await Logs.find().sort({ createdAt: -1 });
 
 	return (
 		<PageWrapper>
@@ -35,7 +35,7 @@ const LogsPage = async () => {
 						</div>
 					))}
 			</div>
-			<LinkButton href={"/"} label="Back to Dashboard" />
+			<LinkButton href={"/portfolio/dashboard"} label="Back to Dashboard" />
 		</PageWrapper>
 	);
 };
