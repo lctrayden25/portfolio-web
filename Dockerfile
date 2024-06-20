@@ -5,6 +5,7 @@ COPY package.json  ./
 COPY package-lock.json ./
 EXPOSE 3000
 
+
 FROM base as builder
 WORKDIR /app
 COPY . .
@@ -16,10 +17,6 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 RUN npm ci
-
-RUN addgroup -g 1001 -S portfolio-web
-RUN adduser -S  raydenli -u
-USER raydenli
 
 COPY --from=builder --chown=raydenli:portfolio /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
