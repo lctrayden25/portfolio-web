@@ -1,6 +1,6 @@
 "use client";
 
-import { useApiDomain } from "@/helper/hook";
+import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { logoutStart, logoutSuccess } from "@/redux/admin/adminSlice";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";

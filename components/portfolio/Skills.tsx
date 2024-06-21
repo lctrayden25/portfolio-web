@@ -21,7 +21,8 @@ import { FaJava } from "react-icons/fa";
 import { TbBrandNextjs } from "react-icons/tb";
 import { BsWordpress, BsGit } from "react-icons/bs";
 import SkillBox, { SkillBoxProps } from "../SkillBox";
-import { useMediaQuery } from "@/helper/hook";
+import { useMediaQuery } from "@/lib/frontend/hooks/useMediaQuery";
+
 
 const Skills = () => {
 	const isMdQuery = useMediaQuery("(min-width: 768px)");

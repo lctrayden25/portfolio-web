@@ -1,5 +1,5 @@
 "use client";
-import { useDarkMode } from "@/lib/frontend/hook";
+import { useDarkMode } from "@/lib/frontend/hooks/useDarkMode";
 import React, { useEffect } from "react";
 
 const ThemeProvider = ({ children }: { children: React.ReactNode }) => {

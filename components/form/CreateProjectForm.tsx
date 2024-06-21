@@ -1,7 +1,7 @@
 "use client";
 
 import FieldInput from "@/components/form/FieldInput";
-import { useApiDomain } from "@/helper/hook";
+import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";

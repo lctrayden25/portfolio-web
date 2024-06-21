@@ -1,6 +1,5 @@
 "use client";
 
-import { useApiDomain } from "@/helper/hook";
 import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -19,6 +18,7 @@ import { AiOutlineDatabase } from "react-icons/ai";
 
 import { CiEdit } from "react-icons/ci";
 import CustomButton from "@/components/CustomButton";
+import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 
 type ListingData = {
 	createdAt: string;

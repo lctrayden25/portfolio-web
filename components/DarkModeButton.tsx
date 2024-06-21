@@ -1,6 +1,5 @@
 import { cn } from "@/lib/frontend";
-import { useDarkMode } from "@/lib/frontend/hook";
-import { darkMode, lightMode } from "@/redux/theme/themeSlice";
+import { useDarkMode } from "@/lib/frontend/hooks/useDarkMode";
 import React, {
 	ButtonHTMLAttributes,
 	forwardRef,

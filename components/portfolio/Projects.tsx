@@ -12,7 +12,7 @@ import { Url } from "url";
 import InfoModal from "../InfoModal";
 import SkillTag from "../SkillTag";
 import { projectData } from "@/utils/dataset";
-import { useApiDomain } from "@/helper/hook";
+import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { ProjectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
 import { motion } from "framer-motion";
