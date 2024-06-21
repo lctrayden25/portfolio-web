@@ -1,4 +1,4 @@
-import { cn } from "@/lib/frontend";
+import { cn } from "@/lib/frontend/helper";
 import { useDarkMode } from "@/lib/frontend/hooks/useDarkMode";
 import React, {
 	ButtonHTMLAttributes,

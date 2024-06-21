@@ -1,5 +1,5 @@
 FROM node:21-alpine as base
-RUN apk add — no-cache g++ make py3-pip libc6-compat
+# RUN apk add — no-cache g++ make py3-pip libc6-compat
 WORKDIR /app
 COPY package.json  ./
 COPY package-lock.json ./
@@ -18,7 +18,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 RUN npm ci
 
-COPY --from=builder --chown=raydenli:portfolio /app/.next ./.next
+COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/public ./public
