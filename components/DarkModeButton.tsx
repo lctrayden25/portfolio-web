@@ -2,16 +2,12 @@ import { cn } from "@/lib/frontend/helper";
 import { useDarkMode } from "@/lib/frontend/hooks/useDarkMode";
 import React, {
 	ButtonHTMLAttributes,
-	forwardRef,
-	useCallback,
 	useEffect,
-	useState,
 } from "react";
 import { MdDarkMode } from "react-icons/md";
 import { MdLightMode } from "react-icons/md";
-import { useDispatch, useSelector } from "react-redux";
 
-const SwichButton = ({
+const SwitchButton = ({
 	children,
 	className,
 	...props
@@ -38,7 +34,7 @@ const DarkModeButton = () => {
 
 	return (
 		<div>
-			<SwichButton onClick={handleModeSwitch}>
+			<SwitchButton onClick={handleModeSwitch}>
 				<MdDarkMode
 					size={25}
 					className={isDarkMode ? `text-yellow-500` : `text-black`}
@@ -47,7 +43,7 @@ const DarkModeButton = () => {
 					size={25}
 					className={isDarkMode ? `text-white` : `text-orange-500`}
 				/>
-			</SwichButton>
+			</SwitchButton>
 		</div>
 	);
 };
