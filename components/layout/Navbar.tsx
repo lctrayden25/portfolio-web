@@ -148,7 +148,7 @@ const Navbar = () => {
 								</Link>
 							</li>
 						))}
-						<li>
+						{/* <li>
 							<LinkButton
 								label={currentUser?._id ? "Dashboard" : "Login"}
 								href={
@@ -156,7 +156,7 @@ const Navbar = () => {
 								}
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
-						</li>
+						</li> */}
 						{currentUser?._id && (
 							<li>
 								<CustomButton
@@ -229,7 +229,7 @@ const Navbar = () => {
 								))}
 							</div>
 						</div>
-						<div className="flex flex-col w-full gap-4 mt-10">
+						{/* <div className="flex flex-col w-full gap-4 mt-10">
 							<LinkButton
 								label={currentUser?._id ? "Dashboard" : "Login"}
 								href={
@@ -245,7 +245,7 @@ const Navbar = () => {
 									icon={<FiLogOut />}
 								/>
 							)}
-						</div>
+						</div> */}
 					</div>
 				</div>
 			</div>
