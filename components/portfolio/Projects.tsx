@@ -1,12 +1,6 @@
 "use client";
 
-import React, {
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import ProjectBox from "../ProjectBox";
 import { Url } from "url";
 import InfoModal from "../InfoModal";
@@ -16,6 +10,7 @@ import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { ProjectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
 import { motion } from "framer-motion";
+import Skeleton from "../Skeleton";
 
 type ProjectType = {
 	name: string;
@@ -30,12 +25,12 @@ const Projects = () => {
 	const [projectKey, setProjectKey] = useState<string | undefined>("");
 	const [info, setInfo] = useState<ProjectType>();
 	const [projects, setProjects] = useState<ProjectType>([]);
-	const [loading, setLoading] = useState<boolean>(false);
+	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const { domain } = useApiDomain();
 
 	const fetchProjectList = useCallback(async () => {
-		setLoading(true);
+		setIsLoading(true);
 		try {
 			const res = await fetch(
 				`${domain}/api/project?status=${ProjectStatus.Published}`,
@@ -47,11 +42,11 @@ const Projects = () => {
 			const data = await res?.json();
 			if (data) {
 				setProjects(data);
-				setLoading(false);
+				setIsLoading(false);
 			}
 		} catch (error) {
 			console.log(error);
-			setLoading(false);
+			setIsLoading(false);
 		}
 	}, [domain]);
 
@@ -75,17 +70,15 @@ const Projects = () => {
 	}, [fetchProjectList]);
 
 	return (
-		<motion.div
-			id="projects"
-			className="w-full"
-		>
+		<motion.div id="projects" className="w-full">
 			<div className="max-w-[1240px] mx-auto px-5 py-16">
 				<p className="text-xl tracking-widest uppercase text-[#5651e5]">
 					{"Projects"}
 				</p>
 				<h2 className="py-4 dark:text-white">{"What I've Bulit"}</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8">
-					{projects && projects?.length > 0 ? (
+					{projects &&
+						projects?.length > 0 &&
 						projects?.map((project) => {
 							return (
 								<ProjectBox
@@ -96,10 +89,8 @@ const Projects = () => {
 									onOpen={() => onOpen(project?._id)}
 								/>
 							);
-						})
-					) : (
-						<Spinner />
-					)}
+						})}
+					{/* {isLoading && <Skeleton isLoading={isLoading} />} */}
 				</div>
 			</div>
 			<InfoModal title={info?.[0]?.name} onClose={onClose} isOpen={isOpen}>

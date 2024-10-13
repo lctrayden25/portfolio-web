@@ -10,6 +10,7 @@ type ProjectBoxProps = {
 	url?: Url | string;
 	tags?: string | string[] | React.ReactNode;
 	onOpen?: (data?: any) => void;
+	isLoading?: boolean;
 };
 
 const ProjectBox = ({
@@ -18,6 +19,7 @@ const ProjectBox = ({
 	url,
 	tags,
 	onOpen = (data?: any) => undefined,
+	isLoading,
 }: ProjectBoxProps) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const { scrollYProgress } = useScroll({
@@ -34,7 +36,11 @@ const ProjectBox = ({
 				opacity: scaleProgress,
 			}}
 		>
-			<div className="relative flex items-center justify-center h-max-[300px] h-full w-full shadow-xl shadow-gray-400 dark:shadow-black dark:bg-gray-900 rounded-xl p-4 group hover:bg-gradient-to-r from-[#5651e5] to-[#709dff]">
+			<div
+				className={`relative flex items-center justify-center h-max-[300px] h-full w-full shadow-xl shadow-gray-400 dark:shadow-black dark:bg-gray-900 rounded-2xl p-4 group hover:bg-gradient-to-r from-[#5651e5] to-[#709dff] ${
+					isLoading && "animate-pulse"
+				}`}
+			>
 				<Image
 					src={imageSrc}
 					alt={name}
