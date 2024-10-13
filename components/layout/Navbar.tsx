@@ -157,7 +157,7 @@ const Navbar = () => {
 								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
 							/>
 						</li> */}
-						{currentUser?._id && (
+						{/* {currentUser?._id && (
 							<li>
 								<CustomButton
 									label="Logout"
@@ -166,7 +166,7 @@ const Navbar = () => {
 									icon={<FiLogOut />}
 								/>
 							</li>
-						)}
+						)} */}
 					</ul>
 					<div
 						className="md:hidden hover:scale-105 cursor-pointer rounded-full shadow-lg shadow-gray-400 dark:shadow-gray-700 p-3 ease-in duration-500 bg-white"
