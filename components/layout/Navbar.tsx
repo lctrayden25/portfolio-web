@@ -159,6 +159,15 @@ const Navbar = () => {
 						</li> */}
 						{currentUser?._id && (
 							<li>
+								<LinkButton
+									label={"Dashboard"}
+									href={"/portfolio/dashboard"}
+									icon={<RiContactsLine />}
+								/>
+							</li>
+						)}
+						{currentUser?._id && (
+							<li>
 								<CustomButton
 									label="Logout"
 									onClick={onLogout}
@@ -229,23 +238,22 @@ const Navbar = () => {
 								))}
 							</div>
 						</div>
-						{/* <div className="flex flex-col w-full gap-4 mt-10">
-							<LinkButton
-								label={currentUser?._id ? "Dashboard" : "Login"}
-								href={
-									currentUser?._id ? "/portfolio/dashboard" : "/portfolio/login"
-								}
-								icon={currentUser?._id ? <RiContactsLine /> : <FiLogIn />}
-							/>
-							{currentUser?._id && (
+						{currentUser?._id && (
+							<div className="flex flex-col w-full gap-4 mt-10">
+								<LinkButton
+									label={"Dashboard"}
+									href={"/portfolio/dashboard"}
+									icon={<RiContactsLine />}
+								/>
+
 								<CustomButton
 									label="Logout"
 									onClick={onLogout}
 									variant="error"
 									icon={<FiLogOut />}
 								/>
-							)}
-						</div> */}
+							</div>
+						)}
 					</div>
 				</div>
 			</div>
