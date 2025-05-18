@@ -30,7 +30,7 @@ export const POST = async (req: NextRequest) => {
 
 		const setToken = cookies().set("token", token, {
 			maxAge: expiry,
-			sameSite: "lax",
+			sameSite: "strict",
 			httpOnly: process.env.NODE_ENV === "production",
 			secure: true,
 			path: "/",

@@ -11,6 +11,7 @@ import { ProjectStatus } from "@/utils/constant";
 import Spinner from "../animation/Spinner";
 import { motion } from "framer-motion";
 import Skeleton from "../Skeleton";
+import { getProjects } from "@/actions";
 
 type ProjectType = {
 	name: string;
@@ -32,14 +33,8 @@ const Projects = () => {
 	const fetchProjectList = useCallback(async () => {
 		setIsLoading(true);
 		try {
-			const res = await fetch(
-				`${domain}/api/project?status=${ProjectStatus.Published}`,
-				{
-					method: "GET",
-					credentials: "include",
-				}
-			);
-			const data = await res?.json();
+			const data = await getProjects();
+
 			if (data) {
 				setProjects(data);
 				setIsLoading(false);
@@ -48,7 +43,7 @@ const Projects = () => {
 			console.log(error);
 			setIsLoading(false);
 		}
-	}, [domain]);
+	}, []);
 
 	const onClose = () => {
 		setIsOpen(false);
