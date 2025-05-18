@@ -17,6 +17,7 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode;
 }) {
+	console.log("testing");
 	return (
 		<html lang="en">
 			<head>
@@ -37,7 +38,6 @@ export default function RootLayout({
 				/>
 				<link rel="manifest" href="/site.webmanifest" />
 			</head>
-
 			<body className={cn(inter.className, "bg-[#ecf0f3] dark:bg-gray-950")}>
 				<ReduxProvider>{children}</ReduxProvider>
 				<SpeedInsights />
