@@ -33,7 +33,7 @@ export default function PublicNav() {
 				</nav>
 				<button
 					type="button"
-					className="border border-zinc-700 bg-transparent p-3 text-zinc-100 shadow-none md:hidden"
+					className="border border-zinc-700 bg-transparent bg-none rounded-none p-3 text-zinc-100 shadow-none md:hidden"
 					aria-expanded={open}
 					aria-label={open ? "Close menu" : "Open menu"}
 					onClick={() => setOpen((value) => !value)}
