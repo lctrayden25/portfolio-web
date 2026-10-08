@@ -5,8 +5,10 @@ import { logoutStart, logoutSuccess } from "@/redux/admin/adminSlice";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
-import { AiOutlineMenu, AiOutlineClose, AiOutlineMail } from "react-icons/ai";
-import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { socialLink } from "./social";
+
+export { socialLink } from "./social";
 import { useDispatch, useSelector } from "react-redux";
 import LinkButton from "../LinkButton";
 import { motion } from "framer-motion";
@@ -22,12 +24,6 @@ type NavLink = {
 	icon?: React.ReactNode;
 	label: string;
 	url: Url;
-	key: string;
-}[];
-
-export type SocialLink = {
-	icon: React.ReactNode;
-	href: Url | string;
 	key: string;
 }[];
 
@@ -55,24 +51,6 @@ const navLink: NavLink = [
 	// 	url: "/#contact",
 	// 	key: "contact",
 	// },
-];
-
-export const socialLink: SocialLink = [
-	{
-		icon: <FaLinkedinIn size={25} />,
-		href: "https://www.linkedin.com/in/rayden-li-52374b1b3/?originalSubdomain=hk",
-		key: "linkedin",
-	},
-	{
-		icon: <FaGithub size={25} />,
-		href: "https://github.com/lctrayden25",
-		key: "github",
-	},
-	{
-		icon: <AiOutlineMail size={25} />,
-		href: "mailto:raydentao25@gmail.com",
-		key: "mail",
-	},
 ];
 
 const Navbar = () => {

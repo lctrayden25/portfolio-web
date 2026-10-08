@@ -3,20 +3,23 @@ import Logs from "@/models/logs";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-export default async function Index() {
-	await dbConnect();
-	const headersList = headers();
-	const referer = headersList.get("referer");
+export default function Index() {
+	// const referer = headers().get("referer");
 
-	if (referer) {
-		const url = new URL(referer);
-		if (
-			process.env.NODE_ENV === "production" &&
-			url.origin !== process.env.NEXT_PUBLIC_PRODUCTION_API_URL
-		) {
-			await Logs.create({ referer });
-		}
-	}
+	// if (referer && process.env.NODE_ENV === "production") {
+	// 	try {
+	// 		const url = new URL(referer);
+	// 		if (url.origin !== process.env.NEXT_PUBLIC_PRODUCTION_API_URL) {
+	// 			void dbConnect()
+	// 				.then(() => Logs.create({ referer }))
+	// 				.catch((error) => {
+	// 					console.log(error);
+	// 				});
+	// 		}
+	// 	} catch (error) {
+	// 		console.log(error);
+	// 	}
+	// }
 
 	redirect("/portfolio");
 }

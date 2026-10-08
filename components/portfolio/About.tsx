@@ -39,7 +39,7 @@ const About = () => {
 						transition={{ delay: 0.6, type: "spring" }}
 						className="py-2 text-gray-700 dark:text-white"
 					>
-						{"A Web Developer"}
+						{"Frontend Full-stack Developer"}
 					</motion.h1>
 					<motion.p
 						initial={fadeInit.initial}
@@ -48,7 +48,7 @@ const About = () => {
 						className="p-2 lg:p-4 max-w-[95%] sm:max-w-[70%] md:max-w-[8s0%] m-auto font-mono leading-8 dark:text-white"
 					>
 						{
-							"More than 3 years of experience in application design and development with below skills and tools. Let's chat with me for the cooperation."
+							"With 5+ years of experience building web and business applications. Strong in React, Next.js, and TypeScript, with hands-on experience integrating GraphQL APIs, developing NestJS APIs, and configuring deployments on Google Cloud Platform."
 						}
 					</motion.p>
 					<div className="flex pt-10 gap-5 justify-between max-w-[300px] mx-auto items-center">

@@ -1,21 +1,27 @@
-"use client"
-import About from "@/components/portfolio/About";
-import Skills from "@/components/portfolio/Skills";
-import Projects from "@/components/portfolio/Projects";
-import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import AnimateWrapper from "@/components/animation/AnimateWrapper";
+import Hero from "@/components/portfolio/Hero";
+import PortfolioStage from "@/components/portfolio/PortfolioStage";
+import Projects from "@/components/portfolio/Projects";
+import Skills from "@/components/portfolio/Skills";
+import { getProjects } from "@/actions";
 
-const Portfolio = () => {
+export default async function Portfolio() {
+	let projects: unknown = [];
+	try {
+		projects = (await getProjects()) ?? [];
+	} catch (error) {
+		console.log(error);
+		projects = [];
+	}
+
 	return (
-		<AnimateWrapper>
-			<Navbar />
-			<About />
-			<Skills />
-			<Projects />
-			<Footer />
-		</AnimateWrapper>
+		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
+			<PortfolioStage
+				about={<Hero />}
+				skills={<Skills />}
+				projects={<Projects projects={projects} />}
+				footer={<Footer />}
+			/>
+		</div>
 	);
-};
-
-export default Portfolio;
+}
