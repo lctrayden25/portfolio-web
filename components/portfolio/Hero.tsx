@@ -13,10 +13,10 @@ export default function Hero() {
 						{"Hi, I'm "}
 						<span className="text-[#8b7cff]">Rayden</span>
 					</h1>
-					<p className="text-2xl text-zinc-300 md:text-4xl">A Web Developer</p>
+					<p className="text-2xl text-zinc-300 md:text-4xl">Frontend Full-stack Developer</p>
 					<p className="mt-6 max-w-xl leading-8 text-zinc-400">
 						{
-							"More than 3 years of experience in application design and development with below skills and tools. Let's chat with me for the cooperation."
+							"With 5+ years of experience building web and business applications. Strong in React, Next.js, and TypeScript, with hands-on experience integrating GraphQL APIs, developing NestJS APIs, and configuring deployments on Google Cloud Platform."
 						}
 					</p>
 					<div className="mt-10 flex gap-4">
