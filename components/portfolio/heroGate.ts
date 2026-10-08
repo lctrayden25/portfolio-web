@@ -1,4 +1,3 @@
-export function canLoadHeroCanvas(isWide: boolean, reduceMotion: boolean): boolean {
-	return isWide && !reduceMotion;
-
+export function canLoadHeroCanvas(reduceMotion: boolean): boolean {
+	return !reduceMotion;
 }
