@@ -1,7 +1,7 @@
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/portfolio/Hero";
+import PortfolioStage from "@/components/portfolio/PortfolioStage";
 import Projects from "@/components/portfolio/Projects";
-import PublicNav from "@/components/portfolio/PublicNav";
 import Skills from "@/components/portfolio/Skills";
 import { getProjects } from "@/actions";
 
@@ -16,13 +16,12 @@ export default async function Portfolio() {
 
 	return (
 		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
-			<PublicNav />
-			<main>
-				<Hero />
-				<Skills />
-				<Projects projects={projects} />
-				<Footer />
-			</main>
+			<PortfolioStage
+				about={<Hero />}
+				skills={<Skills />}
+				projects={<Projects projects={projects} />}
+				footer={<Footer />}
+			/>
 		</div>
 	);
 }

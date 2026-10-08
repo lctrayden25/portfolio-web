@@ -41,14 +41,14 @@ export default function Skills() {
 					Skills
 				</p>
 				<h2 className="py-4 text-zinc-100">What I Use</h2>
-				<ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+				<ul className="mt-8 grid grid-cols-1 border-t border-zinc-800 sm:grid-cols-2 lg:grid-cols-4">
 					{skills.map((skill) => (
 						<li
 							key={skill.label}
-							className="flex items-center gap-3 border border-zinc-800 bg-[#0e1016] px-4 py-4 text-zinc-100 hover:border-[#8b7cff] [&_svg]:h-8 [&_svg]:w-8 md:[&_svg]:h-10 md:[&_svg]:w-10"
+							className="flex items-center gap-3 border-b border-zinc-800 py-4 text-zinc-300 [&_svg]:h-4 [&_svg]:w-4 [&_svg]:shrink-0 [&_svg]:text-zinc-500"
 						>
 							{skill.icon}
-							<span className="text-sm">{skill.label}</span>
+							<span className="text-sm tracking-wide">{skill.label}</span>
 						</li>
 					))}
 				</ul>

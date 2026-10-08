@@ -8,10 +8,14 @@ const MAX_TILT = 0.15;
 
 type HeroCanvasProps = {
 	onUnavailable: () => void;
+	active: boolean;
 };
 
-export default function HeroCanvas({ onUnavailable }: HeroCanvasProps) {
+export default function HeroCanvas({ onUnavailable, active }: HeroCanvasProps) {
 	const mountRef = useRef<HTMLDivElement>(null);
+	const activeRef = useRef(active);
+	const controlsRef = useRef<{ sync: () => void } | null>(null);
+	activeRef.current = active;
 
 	useEffect(() => {
 		const mount = mountRef.current;
@@ -37,7 +41,7 @@ export default function HeroCanvas({ onUnavailable }: HeroCanvasProps) {
 		}
 
 		let frame = 0;
-		let running = true;
+		let running = false;
 		const pointer = { x: 0, y: 0 };
 
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -121,31 +125,49 @@ export default function HeroCanvas({ onUnavailable }: HeroCanvasProps) {
 		};
 
 		const clock = new THREE.Clock();
+		let elapsed = 0;
+		let onScreen = false;
 		const tick = () => {
 			if (!running) return;
-			group.rotation.y = clock.getElapsedTime() * 0.08 + pointer.x * MAX_TILT;
+			elapsed += clock.getDelta();
+			group.rotation.y = elapsed * 0.08 + pointer.x * MAX_TILT;
 			group.rotation.x = pointer.y * -MAX_TILT;
 			renderer.render(scene, camera);
 			frame = window.requestAnimationFrame(tick);
 		};
 
+		const sync = () => {
+			const shouldRun = onScreen && activeRef.current;
+			if (shouldRun) resize();
+			if (shouldRun === running) return;
+			running = shouldRun;
+			window.cancelAnimationFrame(frame);
+			if (!running) return;
+			clock.getDelta();
+			frame = window.requestAnimationFrame(tick);
+		};
+		controlsRef.current = { sync };
+
 		const observer = new IntersectionObserver(([entry]) => {
-			running = entry.isIntersecting;
-			if (running) {
-				window.cancelAnimationFrame(frame);
-				frame = window.requestAnimationFrame(tick);
-			}
+			onScreen = entry.isIntersecting;
+			sync();
+		});
+		const resizeObserver = new ResizeObserver(() => {
+			resize();
 		});
 
 		resize();
 		observer.observe(mount);
+		resizeObserver.observe(mount);
 		window.addEventListener("resize", resize);
 		mount.addEventListener("pointermove", onPointer);
 
 		return () => {
+			controlsRef.current = null;
 			running = false;
 			window.cancelAnimationFrame(frame);
 			observer.disconnect();
+			resizeObserver.disconnect();
 			window.removeEventListener("resize", resize);
 			mount.removeEventListener("pointermove", onPointer);
 			pointGeometry.dispose();
@@ -156,6 +178,11 @@ export default function HeroCanvas({ onUnavailable }: HeroCanvasProps) {
 			renderer.domElement.remove();
 		};
 	}, [onUnavailable]);
+
+	useEffect(() => {
+		const frame = window.requestAnimationFrame(() => controlsRef.current?.sync());
+		return () => window.cancelAnimationFrame(frame);
+	}, [active]);
 
 	return <div ref={mountRef} className="absolute inset-0" />;
 }
