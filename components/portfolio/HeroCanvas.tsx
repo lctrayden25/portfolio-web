@@ -110,6 +110,8 @@ export default function HeroCanvas({ onUnavailable }: HeroCanvasProps) {
 			camera.updateProjectionMatrix();
 			renderer.setSize(width, height, false);
 			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+			renderer.domElement.style.width = "100%";
+			renderer.domElement.style.height = "100%";
 		};
 
 		const onPointer = (event: PointerEvent) => {
@@ -129,12 +131,14 @@ export default function HeroCanvas({ onUnavailable }: HeroCanvasProps) {
 
 		const observer = new IntersectionObserver(([entry]) => {
 			running = entry.isIntersecting;
-			if (running) frame = window.requestAnimationFrame(tick);
+			if (running) {
+				window.cancelAnimationFrame(frame);
+				frame = window.requestAnimationFrame(tick);
+			}
 		});
 
 		resize();
 		observer.observe(mount);
-		frame = window.requestAnimationFrame(tick);
 		window.addEventListener("resize", resize);
 		mount.addEventListener("pointermove", onPointer);
 
