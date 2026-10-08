@@ -51,3 +51,8 @@ body {
 :root {
 	overflow-x: hidden;
 }
+
+.project-grid {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 640px;
+}
