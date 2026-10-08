@@ -34,11 +34,10 @@ export default function HeroStage() {
 	const [mode, setMode] = useState<StageMode>("pending");
 
 	useEffect(() => {
-		const isWide = window.matchMedia("(min-width: 768px)").matches;
 		const reduceMotion = window.matchMedia(
 			"(prefers-reduced-motion: reduce)"
 		).matches;
-		setMode(canLoadHeroCanvas(isWide, reduceMotion) ? "canvas" : "fallback");
+		setMode(canLoadHeroCanvas(reduceMotion) ? "canvas" : "fallback");
 	}, []);
 
 	return (
