@@ -42,7 +42,7 @@ export default function HeroStage() {
 	}, []);
 
 	return (
-		<div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-zinc-800 bg-[radial-gradient(circle_at_30%_20%,rgba(139,124,255,0.35),transparent_55%),linear-gradient(160deg,#12141c,#07080d)]">
+		<div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-zinc-800 bg-[radial-gradient(circle_at_30%_20%,rgba(139,124,255,0.35),transparent_55%),linear-gradient(160deg,#12141c,#07080d)] md:aspect-square">
 			{mode === "canvas" ? (
 				<CanvasBoundary onError={() => setMode("fallback")}>
 					<HeroCanvas
