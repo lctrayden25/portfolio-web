@@ -124,9 +124,7 @@ export default function PortfolioStage({
 			<main>
 				<div
 					ref={stageRef}
-					className={`relative transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-						height === undefined ? "" : "overflow-hidden"
-					}`}
+					className="relative overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
 					style={height === undefined ? undefined : { height }}
 				>
 					{panels.map(({ key, node }) => {
