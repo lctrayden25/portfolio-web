@@ -15,9 +15,9 @@ export default function Hero() {
 					</h1>
 					<p className="text-2xl text-zinc-300 md:text-4xl">A Web Developer</p>
 					<p className="mt-6 max-w-xl leading-8 text-zinc-400">
-						More than 3 years of experience in application design and
-						development with below skills and tools. Let's chat with me for the
-						cooperation.
+						{
+							"More than 3 years of experience in application design and development with below skills and tools. Let's chat with me for the cooperation."
+						}
 					</p>
 					<div className="mt-10 flex gap-4">
 						{socialLink.map((link) => (
