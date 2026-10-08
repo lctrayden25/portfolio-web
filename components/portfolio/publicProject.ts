@@ -37,5 +37,7 @@ export function splitLines(value: string): string[] {
 }
 
 export function isRenderableImageSrc(src: string): boolean {
-	return src.startsWith("/") || src.startsWith("https://");
+	return (
+		(src.startsWith("/") && !src.startsWith("//")) || src.startsWith("https://")
+	);
 }

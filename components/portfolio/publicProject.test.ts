@@ -43,5 +43,6 @@ test("accepts only root-relative and https image sources", () => {
 	assert.equal(isRenderableImageSrc("/images/eph.png"), true);
 	assert.equal(isRenderableImageSrc("https://example.com/eph.png"), true);
 	assert.equal(isRenderableImageSrc("http://example.com/eph.png"), false);
+	assert.equal(isRenderableImageSrc("//evil.example/x.png"), false);
 	assert.equal(isRenderableImageSrc(""), false);
 });
