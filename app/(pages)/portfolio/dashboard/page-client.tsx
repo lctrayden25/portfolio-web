@@ -4,10 +4,10 @@ import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Image from "next/image";
-import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import { ProjectStatus } from "@/utils/constant";
+import SiteHeader from "@/components/layout/SiteHeader";
 // import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
-import { isRenderableImageSrc } from "@/components/portfolio/publicProject";
+import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
 
 export type DashboardProject = {
 	createdAt: string;
@@ -20,9 +20,6 @@ export type DashboardProject = {
 	_id: string;
 };
 
-const navLinkClass =
-	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
-
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100";
 
@@ -30,7 +27,6 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<DashboardProject[]>(projects);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
-	const [navOpen, setNavOpen] = useState(false);
 	// const { domain } = useApiDomain();
 
 	useEffect(() => {
@@ -75,59 +71,14 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
-			<header className="border-b border-zinc-800 bg-[#07080d]">
-				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5">
-					<Link
-						href="/portfolio"
-						className="text-sm tracking-[0.2em] text-zinc-100"
-					>
-						Rayden Li
-					</Link>
-					<nav className="hidden items-center gap-8 md:flex">
-						<Link href="/portfolio" className={navLinkClass}>
-							Portfolio
-						</Link>
-						<Link href="/portfolio/dashboard/logs" className={navLinkClass}>
-							Logs
-						</Link>
-						<Link href="/portfolio/dashboard/firebase" className={navLinkClass}>
-							Storage
-						</Link>
-					</nav>
-					<button
-						type="button"
-						className="rounded-none border border-zinc-700 bg-transparent bg-none p-3 text-zinc-100 shadow-none md:hidden"
-						aria-expanded={navOpen}
-						aria-label={navOpen ? "Close menu" : "Open menu"}
-						onClick={() => setNavOpen((value) => !value)}
-					>
-						{navOpen ? (
-							<AiOutlineClose size={22} />
-						) : (
-							<AiOutlineMenu size={22} />
-						)}
-					</button>
-				</div>
-				{navOpen ? (
-					<nav className="border-t border-zinc-800 px-5 py-6 md:hidden">
-						<Link href="/portfolio" className={`${navLinkClass} block py-3`}>
-							Portfolio
-						</Link>
-						<Link
-							href="/portfolio/dashboard/logs"
-							className={`${navLinkClass} block py-3`}
-						>
-							Logs
-						</Link>
-						<Link
-							href="/portfolio/dashboard/firebase"
-							className={`${navLinkClass} block py-3`}
-						>
-							Storage
-						</Link>
-					</nav>
-				) : null}
-			</header>
+			<SiteHeader
+				brandHref="/portfolio"
+				links={[
+					{ href: "/portfolio", label: "Portfolio" },
+					{ href: "/portfolio/dashboard/logs", label: "Logs" },
+					{ href: "/portfolio/dashboard/firebase", label: "Storage" },
+				]}
+			/>
 
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[1120px]">

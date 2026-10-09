@@ -11,6 +11,7 @@ import Select from "react-select";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
 import dayjs from "dayjs";
 import InputWrapper from "./InputWrapper";
+import SiteHeader from "@/components/layout/SiteHeader";
 
 const fieldClass =
 	"rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
@@ -283,22 +284,10 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
-			<header className="border-b border-zinc-800 bg-[#07080d]">
-				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5">
-					<Link
-						href="/portfolio/dashboard"
-						className="text-sm tracking-[0.2em] text-zinc-100"
-					>
-						Rayden Li
-					</Link>
-					<Link
-						href="/portfolio/dashboard"
-						className="text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]"
-					>
-						Dashboard
-					</Link>
-				</div>
-			</header>
+			<SiteHeader
+				brandHref="/portfolio/dashboard"
+				links={[{ href: "/portfolio/dashboard", label: "Dashboard" }]}
+			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[720px]">
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">

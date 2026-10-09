@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useState, type ReactNode } from "react";
-import { canLoadHeroCanvas } from "./heroGate";
-import { usePortfolioSection } from "./sectionContext";
+import { canLoadHeroCanvas } from "../../lib/frontend/helper/heroGate";
+import { usePortfolioSection } from "@/provider/SectionContext";
 
 const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
 
