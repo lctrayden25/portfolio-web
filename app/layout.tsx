@@ -1,10 +1,11 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Inter, Raleway } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { cn } from "@/lib/frontend/helper";
 import Image from "next/image";
+const raleway = Raleway({ subsets: ['latin'], display: 'swap' });
 
-const inter = Inter({ subsets: ["latin"] });
+// const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
 	title: "Portfolio of Rayden Li",
@@ -36,7 +37,7 @@ export default function RootLayout({
 				/>
 				<link rel="manifest" href="/site.webmanifest" />
 			</head>
-			<body className={cn(inter.className, "bg-[#ecf0f3] dark:bg-gray-950")}>
+			<body className={cn(raleway.className, "bg-[#ecf0f3]")}>
 				{children}
 				<SpeedInsights />
 			</body>

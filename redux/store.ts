@@ -5,12 +5,10 @@ import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage"; // defaults to localStorage for web
 
 import adminReducer from "./admin/adminSlice";
-import themeReducer from "./theme/themeSlice";
 
 const rootReducer = combineReducers({
-	theme: themeReducer,
 	admin: adminReducer,
-})
+});
 
 const persistConfig = {
 	key: "root",
