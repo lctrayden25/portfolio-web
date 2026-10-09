@@ -80,9 +80,8 @@ const Login = () => {
 					<div className="w-full relative">
 						<input
 							type="text"
-							className={`w-full p-3 rounded-lg ${
-								error ? "border border-red-400" : ""
-							}`}
+							className={`w-full p-3 rounded-lg ${error ? "border border-red-400" : ""
+								}`}
 							placeholder="Email"
 							{...register("email", { required: true })}
 						/>
@@ -90,9 +89,8 @@ const Login = () => {
 					<div className="w-full relative">
 						<input
 							type={showPassword ? "text" : "password"}
-							className={`w-full p-3 rounded-lg ${
-								error ? "border border-red-400" : ""
-							}`}
+							className={`w-full p-3 rounded-lg ${error ? "border border-red-400" : ""
+								}`}
 							placeholder="Password"
 							{...register("password", { required: true })}
 						/>

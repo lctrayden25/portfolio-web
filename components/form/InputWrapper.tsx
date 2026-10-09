@@ -5,8 +5,10 @@ type InputWrapperProps = {
 
 const InputWrapper = ({ label, children }: InputWrapperProps) => {
 	return (
-		<div className="flex flex-col gap-2 w-full">
-			<label className="dark:text-white">{label}</label>
+		<div className="flex w-full flex-col gap-2">
+			<label className="text-xs uppercase tracking-[0.18em] text-zinc-400">
+				{label}
+			</label>
 			{children}
 		</div>
 	);

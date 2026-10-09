@@ -1,3 +1,4 @@
+import { cn } from "@/lib/frontend/helper";
 import React from "react";
 
 type InputProps = React.DetailedHTMLProps<
@@ -6,12 +7,15 @@ type InputProps = React.DetailedHTMLProps<
 >;
 
 const FieldInput = React.forwardRef<HTMLInputElement, InputProps>(
-	(props, ref) => {
+	({ className, ...props }, ref) => {
 		return (
 			<input
 				ref={ref}
 				{...props}
-				className="w-full p-3 rounded-lg border border-slate-200 bg-white"
+				className={cn(
+					"w-full rounded-lg border border-slate-200 bg-white p-3",
+					className
+				)}
 			/>
 		);
 	}
