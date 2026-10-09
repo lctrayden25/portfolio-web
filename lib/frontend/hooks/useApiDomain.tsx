@@ -1,12 +1,9 @@
 export const useApiDomain = () => {
 	const env = process.env.NODE_ENV;
-	let domain = null;
-	if (env == "development") {
-		// domain = process.env.NEXT_PUBLIC_LOCAL_API_URL;
-		domain = process.env.NEXT_PUBLIC_LOCAL_API_URL;
-	} else if (env == "production") {
-		domain = process.env.NEXT_PUBLIC_PRODUCTION_API_URL;
-	}
+	// Same Next app serves the pages and /api routes. A relative base keeps
+	// the request on the page origin, so localhost vs 127.0.0.1 (or www vs apex)
+	// does not turn into a cross-origin fetch.
+	const domain = "";
 
 	return { env, domain };
 };

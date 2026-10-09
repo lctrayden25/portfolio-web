@@ -16,10 +16,56 @@ import {
 	deleteObject,
 } from "firebase/storage";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
-import Spinner from "../animation/Spinner";
 import dayjs from "dayjs";
-import { MdDeleteForever } from "react-icons/md";
 import InputWrapper from "./InputWrapper";
+
+const fieldClass =
+	"rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
+
+const textButtonClass =
+	"rounded-none bg-transparent bg-none p-0 text-sm tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
+
+const selectStyles = {
+	control: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		backgroundColor: "#0e1016",
+		border: "1px solid #27272a",
+		borderRadius: 0,
+		boxShadow: "none",
+		minHeight: "48px",
+	}),
+	singleValue: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#f4f4f5",
+	}),
+	input: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#f4f4f5",
+	}),
+	menu: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		backgroundColor: "#0e1016",
+		border: "1px solid #27272a",
+		borderRadius: 0,
+	}),
+	option: (
+		baseStyles: Record<string, unknown>,
+		state: { isFocused: boolean }
+	) => ({
+		...baseStyles,
+		backgroundColor: state.isFocused ? "#18181b" : "#0e1016",
+		color: "#f4f4f5",
+	}),
+	placeholder: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#71717a",
+	}),
+	indicatorSeparator: () => ({ display: "none" }),
+	dropdownIndicator: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#a1a1aa",
+	}),
+};
 
 type ProjectInput = {
 	name?: string;
@@ -223,26 +269,45 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	}, [formDefaultValues, isUpdate, loading, reset]);
 
 	return (
-		<div className="position flex flex-col p-5 max-w-5xl mx-auto min-h-screen items-center justify-center">
-			<div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg max-w-3xl mx-auto min-h-screen">
-				<div className="flex flex-row items-center gap-4 dark:text-white">
-					<h2>{isUpdate ? "Update Project" : "New Project"}</h2>
-				</div>
-				{isUpdate && loading ? (
-					<Spinner />
-				) : (
-					<form
-						onSubmit={handleSubmit(
-							isUpdate ? onUpdateFormSubmit : onCreateFormSubmit
-						)}
-						className="w-full flex flex-col gap-10"
+		<div className="min-h-screen bg-[#07080d] text-zinc-100">
+			<header className="border-b border-zinc-800 bg-[#07080d]">
+				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5">
+					<Link
+						href="/portfolio/dashboard"
+						className="text-sm tracking-[0.2em] text-zinc-100"
 					>
-						<div className="flex flex-col gap-5 w-full items-center justify-center">
+						Rayden Li
+					</Link>
+					<Link
+						href="/portfolio/dashboard"
+						className="text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]"
+					>
+						Dashboard
+					</Link>
+				</div>
+			</header>
+			<main className="px-5 py-16 md:py-24">
+				<div className="mx-auto max-w-[720px]">
+					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
+						Dashboard
+					</p>
+					<h2 className="py-4 text-zinc-100">
+						{isUpdate ? "Update project" : "New project"}
+					</h2>
+					{isUpdate && loading ? (
+						<p className="mt-12 text-zinc-400">Loading project…</p>
+					) : (
+						<form
+							onSubmit={handleSubmit(
+								isUpdate ? onUpdateFormSubmit : onCreateFormSubmit
+							)}
+							className="mt-8 flex w-full flex-col gap-8"
+						>
 							<InputWrapper label="Status">
 								<Controller
 									control={control}
 									name="status"
-									render={({ field: { onChange, value, name, ref } }) => {
+									render={({ field: { onChange, value } }) => {
 										return (
 											<Select
 												onChange={(val: any) => onChange(val.value)}
@@ -250,15 +315,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 													(status) => status.value === value
 												)}
 												placeholder=""
-												styles={{
-													control: (baseStyles, state) => ({
-														...baseStyles,
-														border: "none",
-														height: "50px",
-														padding: 3,
-														borderRadius: "5px",
-													}),
-												}}
+												styles={selectStyles}
 												options={projectStatus}
 											/>
 										);
@@ -267,83 +324,99 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							</InputWrapper>
 
 							<InputWrapper label="Name">
-								<FieldInput type="text" {...register("name")} />
+								<FieldInput
+									type="text"
+									className={fieldClass}
+									{...register("name")}
+								/>
 							</InputWrapper>
 
-							<div className="flex flex-col w-full gap-3">
-								<InputWrapper label="Images">
-									<div className="flex flex-col gap-3">
-										{imageUrl && (
+							<InputWrapper label="Images">
+								<div className="flex flex-col gap-4">
+									{imageUrl ? (
+										<div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
 											<Image
 												src={imageUrl}
-												alt="Project Cover"
-												height={500}
-												width={500}
+												alt=""
+												fill
+												sizes="(min-width: 768px) 720px, 100vw"
+												className="object-cover"
 											/>
-										)}
-										<div className="flex flex-col gap-2">
-											<div className="flex flex-row items-center gap-2">
-												<FieldInput
-													type="file"
-													{...register("imageSrc")}
-													onChange={handleImageUpload}
-												/>
-												<button
-													type="button"
-													className="flex items-center text-sm bg-red-500 rounded-md text-white disabled:bg-slate-400 disabled:cursor-not-allowed dark:shadow-sm"
-													onClick={handleImageRemove}
-													disabled={!imageFile && !imageUrl}
-												>
-													<MdDeleteForever />
-													remove
-												</button>
-											</div>
-
-											<InputWrapper label="Image URL">
-												<FieldInput type="text" {...register("imageUrl")} />
-											</InputWrapper>
 										</div>
+									) : null}
+									<div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+										<FieldInput
+											type="file"
+											className={`${fieldClass} file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300`}
+											{...register("imageSrc")}
+											onChange={handleImageUpload}
+										/>
+										<button
+											type="button"
+											className={`${textButtonClass} uppercase text-zinc-400 hover:text-zinc-100`}
+											onClick={handleImageRemove}
+											disabled={!imageFile && !imageUrl}
+										>
+											Remove
+										</button>
 									</div>
-								</InputWrapper>
-								{progressPercent > 0 && progressPercent <= 100 && (
-									<p
-										className={`${
-											progressPercent < 100
-												? `text-slate-600`
-												: `text-green-600`
-										} font-semibold`}
-									>{`${
-										progressPercent < 100 ? `Uploading` : `Completed`
-									}...${progressPercent}%`}</p>
-								)}
-							</div>
+									<InputWrapper label="Image URL">
+										<FieldInput
+											type="text"
+											className={fieldClass}
+											{...register("imageUrl")}
+										/>
+									</InputWrapper>
+								</div>
+							</InputWrapper>
+							{progressPercent > 0 && progressPercent <= 100 ? (
+								<p
+									className={`text-sm tracking-wide ${progressPercent < 100 ? "text-zinc-400" : "text-[#8b7cff]"
+										}`}
+								>
+									{progressPercent < 100 ? "Uploading" : "Completed"}
+									{` ${progressPercent}%`}
+								</p>
+							) : null}
 
-							<InputWrapper label="Developed In (company name)">
-								<FieldInput type="text" {...register("developedIn")} />
+							<InputWrapper label="Developed in">
+								<FieldInput
+									type="text"
+									className={fieldClass}
+									{...register("developedIn")}
+								/>
 							</InputWrapper>
 
-							<InputWrapper label="Developed At">
-								<FieldInput type="date" {...register("developedAt")} />
+							<InputWrapper label="Developed at">
+								<FieldInput
+									type="date"
+									className={fieldClass}
+									{...register("developedAt")}
+								/>
 							</InputWrapper>
 
-							<InputWrapper label="Project Url">
-								<FieldInput type="text" {...register("projectUrl")} />
-								{getValues("projectUrl") && (
+							<InputWrapper label="Project URL">
+								<FieldInput
+									type="text"
+									className={fieldClass}
+									{...register("projectUrl")}
+								/>
+								{getValues("projectUrl") ? (
 									<Link
 										href={getValues("projectUrl")}
-										className="text-blue-400 p-1 underline hover:text-blue-800"
+										className="text-sm text-[#8b7cff]"
 										target="_blank"
 										referrerPolicy="no-referrer"
 									>
 										{getValues("projectUrl")}
 									</Link>
-								)}
+								) : null}
 							</InputWrapper>
 
 							<InputWrapper label="Tags">
 								<textarea
 									{...register("tags")}
-									className="rounded-lg p-3"
+									className="w-full rounded-none border border-zinc-800 bg-[#0e1016] p-3 text-zinc-100 outline-none focus:border-[#8b7cff]"
 									rows={5}
 								/>
 							</InputWrapper>
@@ -351,30 +424,30 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							<InputWrapper label="Descriptions">
 								<textarea
 									{...register("descriptions")}
-									className="rounded-lg p-3"
+									className="w-full rounded-none border border-zinc-800 bg-[#0e1016] p-3 text-zinc-100 outline-none focus:border-[#8b7cff]"
 									rows={5}
 								/>
 							</InputWrapper>
-							{/* <ReactEditor /> */}
-						</div>
-						<div className="flex items-end gap-5 justify-between">
-							<button
-								type="submit"
-								className="px-5 py-3 bg-gradient-to-r from-[#5651e5] to-[#709dff] text-white  disabled:from-[#94A3B8] disabled:to-[#94A3B8] disabled:cursor-not-allowed dark:shadow-sm"
-								disabled={progressPercent > 0 && progressPercent < 100}
-							>
-								{isUpdate ? "Update" : "Create"}
-							</button>
-							<Link
-								href="/portfolio/dashboard"
-								className="text-red-700 hover:opacity-96 hover:underline"
-							>
-								BACK
-							</Link>
-						</div>
-					</form>
-				)}
-			</div>
+
+							<div className="flex items-center justify-between">
+								<button
+									type="submit"
+									className={`${textButtonClass} uppercase text-[#8b7cff]`}
+									disabled={progressPercent > 0 && progressPercent < 100}
+								>
+									<span className="uppercase">{isUpdate ? "Update" : "Create"}</span>
+								</button>
+								<Link
+									href="/portfolio/dashboard"
+									className="text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
+								>
+									Back
+								</Link>
+							</div>
+						</form>
+					)}
+				</div>
+			</main>
 		</div>
 	);
 };

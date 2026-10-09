@@ -17,8 +17,10 @@ const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
 	return <>{children}</>;
 };
 
-export const withAuth = (WrappedComponent: React.FC) => {
-	const authWrapper = (props: any) => {
+export function withAuth<P extends object>(
+	WrappedComponent: React.ComponentType<P>
+) {
+	const AuthGuarded = (props: P) => {
 		return (
 			<AuthWrapper>
 				<WrappedComponent {...props} />
@@ -26,5 +28,5 @@ export const withAuth = (WrappedComponent: React.FC) => {
 		);
 	};
 
-	return authWrapper;
-};
+	return AuthGuarded;
+}
