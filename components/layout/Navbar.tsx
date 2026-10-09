@@ -1,6 +1,6 @@
 "use client";
 
-import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
+// import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { logoutStart, logoutSuccess } from "@/redux/admin/adminSlice";
 import { Url } from "next/dist/shared/lib/router/router";
 import Link from "next/link";
@@ -57,14 +57,14 @@ const Navbar = () => {
 	const [navOpen, setNavOpen] = useState<boolean>(false);
 	const [shadow, setShadow] = useState(false);
 	const { currentUser, loading } = useSelector((state: any) => state.admin);
-	const { domain } = useApiDomain();
+	// const { domain } = useApiDomain();
 	const dispatch = useDispatch();
 	const [loginToken] = useCookies(["token"]);
 
 	const onLogout = useCallback(async () => {
 		try {
 			dispatch(logoutStart());
-			const res = await fetch(`${domain}/api/auth/logout`, {
+			const res = await fetch(`/api/auth/logout`, {
 				method: "GET",
 				credentials: "include",
 				cache: "no-store",
@@ -74,7 +74,7 @@ const Navbar = () => {
 		} catch (error) {
 			console.log(error);
 		}
-	}, [dispatch, domain]);
+	}, [dispatch]);
 
 	const onNavClickToScroll = useCallback(
 		(sectionId: string) => {

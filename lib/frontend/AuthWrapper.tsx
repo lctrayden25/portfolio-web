@@ -1,32 +1,26 @@
 "use client";
-import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
-import { useSelector } from "react-redux";
 
-const AuthWrapper = ({ children }: { children: React.ReactNode }) => {
-	const { currentUser } = useSelector((state: any) => state.admin);
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+const AuthWrapper = ({
+	children,
+	hasToken,
+}: {
+	children: React.ReactNode;
+	hasToken: boolean;
+}) => {
 	const router = useRouter();
 
 	useEffect(() => {
-		if (!currentUser?._id) {
-			router.push("/");
-			return;
+		if (!hasToken) {
+			router.replace("/portfolio/login");
 		}
-	}, [currentUser?._id, router]);
+	}, [hasToken, router]);
+
+	if (!hasToken) return null;
 
 	return <>{children}</>;
 };
 
-export function withAuth<P extends object>(
-	WrappedComponent: React.ComponentType<P>
-) {
-	const AuthGuarded = (props: P) => {
-		return (
-			<AuthWrapper>
-				<WrappedComponent {...props} />
-			</AuthWrapper>
-		);
-	};
-
-	return AuthGuarded;
-}
+export default AuthWrapper;

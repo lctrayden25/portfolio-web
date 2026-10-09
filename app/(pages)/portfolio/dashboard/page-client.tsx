@@ -6,8 +6,7 @@ import { useSelector } from "react-redux";
 import Image from "next/image";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import { ProjectStatus } from "@/utils/constant";
-import { withAuth } from "@/lib/frontend/AuthWrapper";
-import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
+// import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { isRenderableImageSrc } from "@/components/portfolio/publicProject";
 
 export type DashboardProject = {
@@ -32,7 +31,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 	const [listing, setListing] = useState<DashboardProject[]>(projects);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const [navOpen, setNavOpen] = useState(false);
-	const { domain } = useApiDomain();
+	// const { domain } = useApiDomain();
 
 	useEffect(() => {
 		setListing(projects);
@@ -41,7 +40,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 	const onDelete = useCallback(
 		async (id: string) => {
 			try {
-				const res = await fetch(`${domain}/api/project/${id}`, {
+				const res = await fetch(`/api/project/${id}`, {
 					method: "DELETE",
 					cache: "no-store",
 					credentials: "include",
@@ -54,12 +53,12 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 				console.log(error);
 			}
 		},
-		[domain]
+		[]
 	);
 
 	const onDeleteAll = useCallback(async () => {
 		try {
-			const res = await fetch(`${domain}/api/project`, {
+			const res = await fetch(`/api/project`, {
 				method: "DELETE",
 				cache: "no-store",
 				credentials: "include",
@@ -72,7 +71,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 		} catch (error) {
 			console.log(error);
 		}
-	}, [domain]);
+	}, []);
 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
@@ -259,4 +258,4 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 	);
 };
 
-export default withAuth(DashboardPageClient);
+export default DashboardPageClient;

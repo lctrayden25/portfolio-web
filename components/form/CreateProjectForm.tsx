@@ -1,7 +1,7 @@
 "use client";
 
 import FieldInput from "@/components/form/FieldInput";
-import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
+// import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -74,7 +74,7 @@ type ProjectInput = {
 
 const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const router = useRouter();
-	const { domain } = useApiDomain();
+	// const { domain } = useApiDomain();
 	const params = useParams();
 	const projectId = params?.id as string;
 	const [project, setProject] = useState<ProjectInput>();
@@ -100,7 +100,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		if (!projectId) return;
 		setLoading(true);
 		try {
-			const res = await fetch(`${domain}/api/project/${projectId}`, {
+			const res = await fetch(`/api/project/${projectId}`, {
 				method: "GET",
 				credentials: "include",
 			});
@@ -113,7 +113,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			console.log(error);
 			setLoading(false);
 		}
-	}, [domain, projectId]);
+	}, [projectId]);
 
 	const handleImageUpload = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -197,7 +197,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	const onCreateFormSubmit = useCallback(
 		async (data?: ProjectInput) => {
 			try {
-				const res = await fetch(`${domain}/api/project`, {
+				const res = await fetch(`/api/project`, {
 					method: "POST",
 					cache: "no-store",
 					credentials: "include",
@@ -214,14 +214,14 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				console.log(error);
 			}
 		},
-		[domain, imageUrl, router]
+		[imageUrl, router]
 	);
 
 	const onUpdateFormSubmit = useCallback(
 		async (data: ProjectInput) => {
 			try {
 				console.log(data);
-				const res = await fetch(`${domain}/api/project/${projectId}`, {
+				const res = await fetch(`/api/project/${projectId}`, {
 					method: "POST",
 					credentials: "include",
 					headers: {
@@ -238,7 +238,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 				console.log(error);
 			}
 		},
-		[domain, imageUrl, projectId, router]
+		[imageUrl, projectId, router]
 	);
 
 	const formDefaultValues = useMemo(() => {
