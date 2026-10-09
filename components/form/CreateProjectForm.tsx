@@ -355,7 +355,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 										/>
 										<button
 											type="button"
-											className={`${textButtonClass} uppercase text-zinc-400 hover:text-zinc-100`}
+											className={`${textButtonClass} uppercase text-red-400 hover:text-red-100`}
 											onClick={handleImageRemove}
 											disabled={!imageFile && !imageUrl}
 										>

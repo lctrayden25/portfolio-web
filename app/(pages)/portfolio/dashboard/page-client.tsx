@@ -26,7 +26,8 @@ const textButtonClass =
 const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => {
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<DashboardProject[]>(projects);
-	const [isOpen, setIsOpen] = useState<boolean>(false);
+	const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
+	const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 	// const { domain } = useApiDomain();
 
 	useEffect(() => {
@@ -44,6 +45,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 				const data = await res?.json();
 				if (data?.message) {
 					setListing((current) => current.filter((list) => list?._id !== id));
+					setConfirmDeleteId(null);
 				}
 			} catch (error) {
 				console.log(error);
@@ -62,7 +64,8 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 			const data = await res?.json();
 			if (data?.acknowledged) {
 				setListing([]);
-				setIsOpen(false);
+				setConfirmDeleteAll(false);
+				setConfirmDeleteId(null);
 			}
 		} catch (error) {
 			console.log(error);
@@ -94,23 +97,48 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 									: "Manage published and draft work."}
 							</p>
 						</div>
-						<div className="flex items-center gap-6">
-							<Link
-								href="/portfolio/dashboard/create-project"
-								className="text-sm uppercase tracking-[0.18em] text-[#8b7cff]"
-							>
-								Add project
-							</Link>
-							{listing.length > 0 ? (
-								<button
-									type="button"
-									onClick={() => setIsOpen(true)}
-									className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
+						{confirmDeleteAll ? (
+							<div className="flex flex-col items-start gap-3 md:items-end">
+								<p className="text-sm text-zinc-400">Delete every project?</p>
+								<div className="flex items-center gap-6">
+									<button
+										type="button"
+										onClick={() => setConfirmDeleteAll(false)}
+										className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
+									>
+										Cancel
+									</button>
+									<button
+										type="button"
+										onClick={onDeleteAll}
+										className={`${textButtonClass} text-red-400 hover:text-red-100`}
+									>
+										Confirm delete
+									</button>
+								</div>
+							</div>
+						) : (
+							<div className="flex items-center gap-6">
+								<Link
+									href="/portfolio/dashboard/create-project"
+									className="text-sm uppercase tracking-[0.18em] text-[#8b7cff]"
 								>
-									Delete all
-								</button>
-							) : null}
-						</div>
+									Add project
+								</Link>
+								{listing.length > 0 ? (
+									<button
+										type="button"
+										onClick={() => {
+											setConfirmDeleteId(null);
+											setConfirmDeleteAll(true);
+										}}
+										className={`${textButtonClass} text-red-400 hover:text-red-100`}
+									>
+										Delete all
+									</button>
+								) : null}
+							</div>
+						)}
 					</div>
 
 					{listing.length > 0 ? (
@@ -143,21 +171,48 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 												{published ? "Published" : "Draft"}
 											</span>
 										</div>
-										<div className="mt-3 flex gap-5">
-											<Link
-												href={`/portfolio/dashboard/create-project/${list?._id}`}
-												className="text-xs uppercase tracking-[0.18em] text-zinc-400 hover:text-[#8b7cff]"
-											>
-												Edit
-											</Link>
-											<button
-												type="button"
-												onClick={() => onDelete(list?._id)}
-												className={`${textButtonClass} text-xs text-zinc-500 hover:text-zinc-100`}
-											>
-												Delete
-											</button>
-										</div>
+										{confirmDeleteId === list?._id ? (
+											<div className="mt-3">
+												<p className="text-xs text-zinc-400">
+													Delete this project?
+												</p>
+												<div className="mt-2 flex items-center gap-5">
+													<button
+														type="button"
+														onClick={() => setConfirmDeleteId(null)}
+														className={`${textButtonClass} text-xs text-zinc-400 hover:text-zinc-100`}
+													>
+														Cancel
+													</button>
+													<button
+														type="button"
+														onClick={() => onDelete(list._id)}
+														className={`${textButtonClass} text-xs text-red-400 hover:text-red-100`}
+													>
+														Confirm delete
+													</button>
+												</div>
+											</div>
+										) : (
+											<div className="mt-3 flex items-center gap-5">
+												<Link
+													href={`/portfolio/dashboard/create-project/${list?._id}`}
+													className="text-xs uppercase tracking-[0.18em] text-zinc-400 hover:text-[#8b7cff]"
+												>
+													Edit
+												</Link>
+												<button
+													type="button"
+													onClick={() => {
+														setConfirmDeleteAll(false);
+														setConfirmDeleteId(list._id);
+													}}
+													className={`${textButtonClass} text-xs text-red-400 hover:text-red-100`}
+												>
+													Delete
+												</button>
+											</div>
+										)}
 									</li>
 								);
 							})}
@@ -168,43 +223,6 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 				</div>
 			</main>
 
-			{isOpen ? (
-				<div
-					onClick={() => setIsOpen(false)}
-					className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4"
-				>
-					<div
-						role="dialog"
-						aria-modal="true"
-						aria-labelledby="delete-all-title"
-						onClick={(event) => event.stopPropagation()}
-						className="w-full max-w-lg border border-zinc-800 bg-[#0e1016] p-8"
-					>
-						<h3 id="delete-all-title" className="text-2xl text-zinc-100">
-							Delete all projects
-						</h3>
-						<p className="mt-4 leading-7 text-zinc-400">
-							This removes every project. This cannot be undone.
-						</p>
-						<div className="mt-8 flex justify-end gap-6">
-							<button
-								type="button"
-								onClick={() => setIsOpen(false)}
-								className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
-							>
-								Cancel
-							</button>
-							<button
-								type="button"
-								onClick={onDeleteAll}
-								className={`${textButtonClass} text-[#8b7cff]`}
-							>
-								Delete all
-							</button>
-						</div>
-					</div>
-				</div>
-			) : null}
 		</div>
 	);
 };
