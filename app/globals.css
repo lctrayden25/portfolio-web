@@ -56,3 +56,12 @@ body {
 	content-visibility: auto;
 	contain-intrinsic-size: auto 640px;
 }
+
+@keyframes loading-shimmer {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(100%);
+	}
+}

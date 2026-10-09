@@ -1,12 +1,12 @@
 "use server";
-// import { getDomain } from "@/lib/frontend/helper";
+import { getDomain } from "@/lib/frontend/helper";
 import { ProjectStatus } from "@/utils/constant";
 
 export const getProjects = async (): Promise<any[] | undefined> => {
-	// const { domain } = getDomain();
+	const { domain } = getDomain();
 	try {
 		const res = await fetch(
-			`/api/project?status=${ProjectStatus.Published}`,
+			`${domain}/api/project?status=${ProjectStatus.Published}`,
 			{
 				method: "GET",
 				credentials: "include",
