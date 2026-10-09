@@ -80,6 +80,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 					{ href: "/portfolio", label: "Portfolio" },
 					{ href: "/portfolio/blogs", label: "Blogs" },
 					{ href: "/portfolio/dashboard/storage", label: "Storage" },
+					{ href: "/portfolio/dashboard/settings", label: "Settings" },
 				]}
 			/>
 
