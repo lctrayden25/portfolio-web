@@ -3,7 +3,7 @@ import {
 	deleteObject,
 	getDownloadURL,
 	getStorage,
-	listAll,
+	list,
 	ref,
 	uploadBytes,
 } from "firebase/storage";
@@ -51,17 +51,28 @@ export function imageNameFromUrl(url: string): string | null {
 	}
 }
 
-export async function listImages(): Promise<{ name: string; url: string }[]> {
+export const STORAGE_PAGE_SIZE = 12;
+
+export async function listImages(pageToken?: string): Promise<{
+	files: { name: string; url: string }[];
+	nextPageToken: string | null;
+}> {
 	const folder = ref(getStorage(getFirebaseApp()), `${BUCKET_PREFIX}/`);
-	const listed = await listAll(folder);
+	const listed = await list(folder, {
+		maxResults: STORAGE_PAGE_SIZE,
+		pageToken,
+	});
 	const urls = await Promise.all(
 		listed.items.map((item) => getDownloadURL(item))
 	);
 
-	return listed.items.map((item, index) => ({
-		name: item.name,
-		url: urls[index],
-	}));
+	return {
+		files: listed.items.map((item, index) => ({
+			name: item.name,
+			url: urls[index],
+		})),
+		nextPageToken: listed.nextPageToken ?? null,
+	};
 }
 
 export async function uploadImage(

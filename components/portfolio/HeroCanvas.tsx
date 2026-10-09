@@ -1,7 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
+import {
+	BufferAttribute,
+	BufferGeometry,
+	Clock,
+	Float32BufferAttribute,
+	Group,
+	LineBasicMaterial,
+	LineSegments,
+	PerspectiveCamera,
+	Points,
+	PointsMaterial,
+	Scene,
+	WebGLRenderer,
+} from "three";
 
 const POINT_COUNT = 600;
 const MAX_TILT = 0.15;
@@ -21,9 +34,9 @@ export default function HeroCanvas({ onUnavailable, active }: HeroCanvasProps) {
 		const mount = mountRef.current;
 		if (!mount) return;
 
-		let renderer: THREE.WebGLRenderer;
+		let renderer: WebGLRenderer;
 		try {
-			renderer = new THREE.WebGLRenderer({
+			renderer = new WebGLRenderer({
 				alpha: true,
 				antialias: false,
 				powerPreference: "low-power",
@@ -48,10 +61,10 @@ export default function HeroCanvas({ onUnavailable, active }: HeroCanvasProps) {
 		renderer.setClearColor(0x000000, 0);
 		mount.appendChild(renderer.domElement);
 
-		const scene = new THREE.Scene();
-		const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+		const scene = new Scene();
+		const camera = new PerspectiveCamera(45, 1, 0.1, 100);
 		camera.position.z = 8;
-		const group = new THREE.Group();
+		const group = new Group();
 		scene.add(group);
 
 		const positions = new Float32Array(POINT_COUNT * 3);
@@ -61,19 +74,19 @@ export default function HeroCanvas({ onUnavailable, active }: HeroCanvasProps) {
 			positions[index * 3 + 2] = (Math.random() - 0.5) * 4;
 		}
 
-		const pointGeometry = new THREE.BufferGeometry();
+		const pointGeometry = new BufferGeometry();
 		pointGeometry.setAttribute(
 			"position",
-			new THREE.BufferAttribute(positions, 3)
+			new BufferAttribute(positions, 3)
 		);
-		const pointMaterial = new THREE.PointsMaterial({
+		const pointMaterial = new PointsMaterial({
 			color: 0xffffff,
 			size: 0.025,
 			transparent: true,
 			opacity: 0.85,
 			depthWrite: false,
 		});
-		group.add(new THREE.Points(pointGeometry, pointMaterial));
+		group.add(new Points(pointGeometry, pointMaterial));
 
 		const linePositions: number[] = [];
 		for (let index = 0; index < POINT_COUNT; index += 12) {
@@ -94,17 +107,17 @@ export default function HeroCanvas({ onUnavailable, active }: HeroCanvasProps) {
 			}
 		}
 
-		const lineGeometry = new THREE.BufferGeometry();
+		const lineGeometry = new BufferGeometry();
 		lineGeometry.setAttribute(
 			"position",
-			new THREE.Float32BufferAttribute(linePositions, 3)
+			new Float32BufferAttribute(linePositions, 3)
 		);
-		const lineMaterial = new THREE.LineBasicMaterial({
+		const lineMaterial = new LineBasicMaterial({
 			color: 0x8b7cff,
 			transparent: true,
 			opacity: 0.35,
 		});
-		group.add(new THREE.LineSegments(lineGeometry, lineMaterial));
+		group.add(new LineSegments(lineGeometry, lineMaterial));
 
 		const resize = () => {
 			const width = mount.clientWidth;
@@ -124,7 +137,7 @@ export default function HeroCanvas({ onUnavailable, active }: HeroCanvasProps) {
 			pointer.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
 		};
 
-		const clock = new THREE.Clock();
+		const clock = new Clock();
 		let elapsed = 0;
 		let onScreen = false;
 		const tick = () => {

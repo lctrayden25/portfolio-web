@@ -1,6 +1,5 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
-import ReduxProvider from "@/provider/ReduxProvider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { cn } from "@/lib/frontend/helper";
 import Image from "next/image";
@@ -38,7 +37,7 @@ export default function RootLayout({
 				<link rel="manifest" href="/site.webmanifest" />
 			</head>
 			<body className={cn(inter.className, "bg-[#ecf0f3] dark:bg-gray-950")}>
-				<ReduxProvider>{children}</ReduxProvider>
+				{children}
 				<SpeedInsights />
 			</body>
 		</html>

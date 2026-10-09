@@ -3,17 +3,11 @@ import Hero from "@/components/portfolio/Hero";
 import PortfolioStage from "@/components/portfolio/PortfolioStage";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
-import { getProjects } from "@/actions";
+import { getPublishedProjects } from "@/lib/backend/projectQuery";
 import { cookies } from "next/headers";
 
 export default async function Portfolio() {
-	let projects: unknown = [];
-	try {
-		projects = (await getProjects()) ?? [];
-	} catch (error) {
-		console.log(error);
-		projects = [];
-	}
+	const projects = await getPublishedProjects();
 
 	return (
 		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">

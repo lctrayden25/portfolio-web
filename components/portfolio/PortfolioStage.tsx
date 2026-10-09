@@ -46,64 +46,102 @@ export default function PortfolioStage({
 	const [section, setSection] = useState<PortfolioSection>("about");
 	const [leaving, setLeaving] = useState<PortfolioSection | null>(null);
 	const [height, setHeight] = useState<number | undefined>(undefined);
+	const [included, setIncluded] = useState<PortfolioSection[]>(["about"]);
 	const sectionRef = useRef(section);
+	const includedRef = useRef<Set<PortfolioSection>>(
+		new Set<PortfolioSection>(["about"])
+	);
+	const pendingRef = useRef<PortfolioSection | null>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
 	const panelRefs = useRef<Partial<Record<PortfolioSection, HTMLDivElement>>>(
 		{}
 	);
 	const timerRef = useRef<number | null>(null);
 
-	const go = useCallback((next: PortfolioSection, updateHistory: boolean) => {
-		const current = sectionRef.current;
-		if (next === current) return;
-
-		if (updateHistory) {
-			const url = `${window.location.pathname}${window.location.search}#${next}`;
-			window.history.pushState(null, "", url);
-		}
-
-		resetScroll();
-
-		const reduce = window.matchMedia(
-			"(prefers-reduced-motion: reduce)"
-		).matches;
-		const stage = stageRef.current;
-		const nextPanel = panelRefs.current[next];
-
-		sectionRef.current = next;
-
-		if (reduce || !stage || !nextPanel) {
-			setSection(next);
-			setLeaving(null);
-			setHeight(undefined);
-			return;
-		}
-
-		const from = stage.getBoundingClientRect().height;
-		const to = nextPanel.getBoundingClientRect().height;
-		if (timerRef.current) window.clearTimeout(timerRef.current);
-
-		setHeight(from);
-		setLeaving(current);
-		setSection(next);
-		window.requestAnimationFrame(() => {
-			window.requestAnimationFrame(() => setHeight(to));
-		});
-		timerRef.current = window.setTimeout(() => {
-			setHeight(undefined);
-			setLeaving(null);
-			timerRef.current = null;
-		}, 540);
+	const keep = useCallback((keys: PortfolioSection[]) => {
+		includedRef.current = new Set(keys);
+		setIncluded(keys);
 	}, []);
+
+	const transitionTo = useCallback(
+		(next: PortfolioSection) => {
+			const current = sectionRef.current;
+			if (next === current) return;
+
+			const reduce = window.matchMedia(
+				"(prefers-reduced-motion: reduce)"
+			).matches;
+			const stage = stageRef.current;
+			const nextPanel = panelRefs.current[next];
+			sectionRef.current = next;
+
+			if (reduce || !stage || !nextPanel) {
+				setSection(next);
+				setLeaving(null);
+				setHeight(undefined);
+				keep([next]);
+				return;
+			}
+
+			const from = stage.getBoundingClientRect().height;
+			const to = nextPanel.getBoundingClientRect().height;
+			if (timerRef.current) window.clearTimeout(timerRef.current);
+
+			setHeight(from);
+			setLeaving(current);
+			setSection(next);
+			window.requestAnimationFrame(() => {
+				window.requestAnimationFrame(() => setHeight(to));
+			});
+			timerRef.current = window.setTimeout(() => {
+				setHeight(undefined);
+				setLeaving(null);
+				keep([next]);
+				timerRef.current = null;
+			}, 540);
+		},
+		[keep]
+	);
+
+	const go = useCallback(
+		(next: PortfolioSection, updateHistory: boolean) => {
+			if (next === sectionRef.current) return;
+
+			if (updateHistory) {
+				const url = `${window.location.pathname}${window.location.search}#${next}`;
+				window.history.pushState(null, "", url);
+			}
+
+			resetScroll();
+
+			if (!includedRef.current.has(next)) {
+				includedRef.current.add(next);
+				setIncluded(Array.from(includedRef.current));
+				pendingRef.current = next;
+				return;
+			}
+
+			transitionTo(next);
+		},
+		[transitionTo]
+	);
+
+	useLayoutEffect(() => {
+		const next = pendingRef.current;
+		if (!next || !panelRefs.current[next]) return;
+		pendingRef.current = null;
+		transitionTo(next);
+	}, [included, transitionTo]);
 
 	useLayoutEffect(() => {
 		const initial = readSection();
 		if (initial !== "about") {
 			sectionRef.current = initial;
 			setSection(initial);
+			keep([initial]);
 		}
 		resetScroll();
-	}, []);
+	}, [keep]);
 
 	useEffect(() => {
 		const onPop = () => go(readSection(), false);
@@ -114,11 +152,12 @@ export default function PortfolioStage({
 		};
 	}, [go]);
 
-	const panels: { key: PortfolioSection; node: ReactNode }[] = [
-		{ key: "about", node: about },
-		{ key: "skills", node: skills },
-		{ key: "projects", node: projects },
-	];
+	const nodes: Record<PortfolioSection, ReactNode> = {
+		about,
+		skills,
+		projects,
+	};
+	const panels = included.map((key) => ({ key, node: nodes[key] }));
 
 	return (
 		<PortfolioSectionProvider value={section}>
@@ -140,12 +179,15 @@ export default function PortfolioStage({
 							return (
 								<div
 									key={key}
-									ref={(element) => {
-										if (!element) return;
-										panelRefs.current[key] = element;
-										if (current) element.removeAttribute("inert");
-										else element.setAttribute("inert", "");
-									}}
+								ref={(element) => {
+									if (!element) {
+										delete panelRefs.current[key];
+										return;
+									}
+									panelRefs.current[key] = element;
+									if (current) element.removeAttribute("inert");
+									else element.setAttribute("inert", "");
+								}}
 									aria-hidden={!current}
 									className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${current
 										? "relative z-10 translate-y-0 opacity-100"

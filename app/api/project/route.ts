@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { refreshProjects } from "@/lib/backend/projectQuery";
 import { ProjectStatus } from "@/lib/backend/type/enum";
 import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
@@ -44,6 +45,7 @@ export const POST = async (req: NextRequest) => {
 			projectUrl,
 		});
 
+		refreshProjects();
 		return new NextResponse(JSON.stringify(addProject), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });
@@ -54,7 +56,7 @@ export const DELETE = async (req: NextRequest) => {
 	try {
 		await dbConnect();
 		const deleteAll = await Projects.deleteMany({});
-		console.log(deleteAll);
+		refreshProjects();
 		return new NextResponse(JSON.stringify(deleteAll), { status: 200 });
 	} catch (error) {
 		return new NextResponse(JSON.stringify(error), { status: 500 });

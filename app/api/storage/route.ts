@@ -20,12 +20,13 @@ function hasSession() {
 	return Boolean(cookies().get("token")?.value);
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
 	if (!hasSession()) return unauthorized();
 
 	try {
-		const files = await listImages();
-		return NextResponse.json(files);
+		const pageToken = req.nextUrl.searchParams.get("pageToken") || undefined;
+		const page = await listImages(pageToken);
+		return NextResponse.json(page);
 	} catch (error) {
 		console.log(error);
 		return NextResponse.json({ error: "Could not list images" }, { status: 500 });

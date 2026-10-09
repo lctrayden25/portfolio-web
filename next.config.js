@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	images: {
+		minimumCacheTTL: 60 * 60 * 24,
 		remotePatterns: [
 			{
 				protocol: "https",
-				hostname: "*",
+				hostname: "firebasestorage.googleapis.com",
 			},
 		],
 	},

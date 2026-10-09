@@ -36,8 +36,14 @@ export function splitLines(value: string): string[] {
 		.filter((line) => line.length > 0);
 }
 
+const IMAGE_HOST = "firebasestorage.googleapis.com";
+
 export function isRenderableImageSrc(src: string): boolean {
-	return (
-		(src.startsWith("/") && !src.startsWith("//")) || src.startsWith("https://")
-	);
+	if (src.startsWith("/") && !src.startsWith("//")) return true;
+	try {
+		const url = new URL(src);
+		return url.protocol === "https:" && url.hostname === IMAGE_HOST;
+	} catch {
+		return false;
+	}
 }
