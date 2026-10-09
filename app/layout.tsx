@@ -18,9 +18,10 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en">
+		<html lang="en" className="bg-[#07080d]">
 			<head>
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta name="theme-color" content="#07080d" />
 				<meta name="description" content="Rayden Li's Portfolio" />
 				<link
 					rel="icon"
@@ -37,7 +38,7 @@ export default function RootLayout({
 				/>
 				<link rel="manifest" href="/site.webmanifest" />
 			</head>
-			<body className={cn(raleway.className, "bg-[#ecf0f3]")}>
+			<body className={cn(raleway.className, "bg-[#07080d] text-zinc-100")}>
 				{children}
 				<SpeedInsights />
 			</body>
