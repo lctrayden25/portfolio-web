@@ -24,7 +24,7 @@ const navLinkClass =
 	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
 
 const textButtonClass =
-	"rounded-none bg-transparent bg-none p-0 text-sm normal-case tracking-[0.18em] shadow-none hover:opacity-100";
+	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100";
 
 const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => {
 	const { currentUser } = useSelector((state: any) => state.admin);
@@ -154,7 +154,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 								<button
 									type="button"
 									onClick={() => setIsOpen(true)}
-									className={`${textButtonClass} uppercase text-zinc-400 hover:text-zinc-100`}
+									className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
 								>
 									Delete all
 								</button>
@@ -202,7 +202,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 											<button
 												type="button"
 												onClick={() => onDelete(list?._id)}
-												className={`${textButtonClass} text-xs uppercase text-zinc-500 hover:text-zinc-100`}
+												className={`${textButtonClass} text-xs text-zinc-500 hover:text-zinc-100`}
 											>
 												Delete
 											</button>
