@@ -12,7 +12,7 @@ import PublicNav from "@/components/portfolio/PublicNav";
 import {
 	PortfolioSectionProvider,
 	type PortfolioSection,
-} from "@/components/portfolio/sectionContext";
+} from "@/provider/SectionContext";
 
 type PortfolioStageProps = {
 	about: ReactNode;
@@ -146,13 +146,12 @@ export default function PortfolioStage({
 									else element.setAttribute("inert", "");
 								}}
 								aria-hidden={!current}
-								className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-									current
-										? "relative z-10 translate-y-0 opacity-100"
-										: outgoing
-											? "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-0 opacity-0"
-											: "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-2 opacity-0"
-								}`}
+								className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${current
+									? "relative z-10 translate-y-0 opacity-100"
+									: outgoing
+										? "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-0 opacity-0"
+										: "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-2 opacity-0"
+									}`}
 							>
 								{node}
 							</div>

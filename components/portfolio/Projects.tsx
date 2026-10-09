@@ -1,5 +1,5 @@
 import ProjectDialog from "@/components/portfolio/ProjectDialog";
-import { toPublicProjects } from "@/components/portfolio/publicProject";
+import { toPublicProjects } from "@/lib/frontend/helper/publicProject";
 
 type ProjectsProps = {
 	projects: unknown;

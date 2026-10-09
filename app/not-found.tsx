@@ -1,24 +1,31 @@
-import LinkButton from "@/components/LinkButton";
-import AnimateWrapper from "@/components/animation/AnimateWrapper";
-import React from "react";
+import SiteHeader from "@/components/layout/SiteHeader";
+import Link from "next/link";
 
 const NotFound = () => {
 	return (
-		<AnimateWrapper>
-			<div className="flex flex-col items-center justify-center h-screen max-w-2xl p-3 mx-auto gap-7">
-				<div className="flex flex-col justify-center items-center">
-					<p className="font-bold text-[5rem] tracking-widest dark:text-white">
+		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
+			<SiteHeader
+				brandHref="/portfolio"
+				links={[{ href: "/portfolio", label: "Portfolio" }]}
+			/>
+			<main className="px-5 py-16 md:py-24">
+				<div className="mx-auto max-w-[1120px]">
+					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						404
 					</p>
-					<p className="font-bold text-[2rem] uppercase dark:text-white">
-						Page Not Found
+					<h2 className="py-4 text-zinc-100">Page not found</h2>
+					<p className="max-w-xl text-zinc-400">
+						That address does not match a page on this site.
 					</p>
+					<Link
+						href="/portfolio"
+						className="mt-10 inline-block text-sm uppercase tracking-[0.18em] text-[#8b7cff]"
+					>
+						Back to portfolio
+					</Link>
 				</div>
-				<div className="max-w-md">
-					<LinkButton href="/" label="Back to home" />
-				</div>
-			</div>
-		</AnimateWrapper>
+			</main>
+		</div>
 	);
 };
 

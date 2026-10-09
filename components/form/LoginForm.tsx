@@ -16,6 +16,7 @@ import { FaRegEyeSlash } from "react-icons/fa";
 import { cn } from "@/lib/frontend/helper";
 import FieldInput from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
+import SiteHeader from "@/components/layout/SiteHeader";
 
 const fieldClass =
 	"rounded-none border-zinc-800 bg-[#0e1016] pr-12 text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff]";
@@ -78,22 +79,10 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
-			<header className="border-b border-zinc-800 bg-[#07080d]">
-				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5">
-					<Link
-						href="/portfolio"
-						className="text-sm tracking-[0.2em] text-zinc-100"
-					>
-						Rayden Li
-					</Link>
-					<Link
-						href="/portfolio"
-						className="text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]"
-					>
-						Portfolio
-					</Link>
-				</div>
-			</header>
+			<SiteHeader
+				brandHref="/portfolio"
+				links={[{ href: "/portfolio", label: "Portfolio" }]}
+			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[720px]">
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
