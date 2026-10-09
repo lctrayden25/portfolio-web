@@ -19,7 +19,7 @@ import InputWrapper from "@/components/form/InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
 
 const fieldClass =
-	"rounded-none border-zinc-800 bg-[#0e1016] pr-12 text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff]";
+	"dark-field rounded-none border-zinc-800 bg-[#0e1016] pr-12 text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
 
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";

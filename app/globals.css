@@ -65,3 +65,19 @@ body {
 		transform: translateX(100%);
 	}
 }
+
+.dark-field:-webkit-autofill,
+.dark-field:-webkit-autofill:hover,
+.dark-field:-webkit-autofill:focus,
+.dark-field:-webkit-autofill:active {
+	-webkit-text-fill-color: #f4f4f5 !important;
+	caret-color: #f4f4f5;
+	box-shadow: 0 0 0 1000px #0e1016 inset !important;
+	transition: background-color 9999s ease-out;
+}
+
+.dark-field:autofill {
+	-webkit-text-fill-color: #f4f4f5 !important;
+	caret-color: #f4f4f5;
+	box-shadow: 0 0 0 1000px #0e1016 inset !important;
+}

@@ -1,5 +1,9 @@
+import { ProjectStatus } from "@/utils/constant";
 import mongoose, { Mongoose } from "mongoose";
+import { DocumentResult } from "./base";
 const { Schema } = mongoose as Mongoose;
+
+interface ProjectsType extends DocumentResult<ProjectsType> { }
 
 const projectsSchema = new Schema(
 	{
@@ -16,6 +20,7 @@ const projectsSchema = new Schema(
 		status: {
 			type: String,
 			required: true,
+			default: ProjectStatus.Draft,
 		},
 		descriptions: {
 			type: String,
@@ -37,6 +42,6 @@ const projectsSchema = new Schema(
 );
 
 const Projects =
-	mongoose.models.Projects || mongoose.model("Projects", projectsSchema);
+	mongoose.models.Projects<ProjectsType> || mongoose.model<ProjectsType>("Projects", projectsSchema);
 
 export default Projects;

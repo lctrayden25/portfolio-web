@@ -2,11 +2,15 @@ import { FaJava, FaNodeJs, FaReact } from "react-icons/fa";
 import {
 	SiAmazonaws,
 	SiApollographql,
+	SiDocker,
+	SiExpress,
 	SiFirebase,
+	SiGooglecloud,
 	SiJavascript,
 	SiLaravel,
 	SiMongodb,
 	SiMysql,
+	SiNestjs,
 	SiPhp,
 	SiSpringboot,
 	SiTypescript,
@@ -15,22 +19,25 @@ import { TbBrandNextjs } from "react-icons/tb";
 import { BsGit, BsWordpress } from "react-icons/bs";
 
 const skills = [
-	{ label: "JavaScript", icon: <SiJavascript /> },
 	{ label: "TypeScript", icon: <SiTypescript /> },
+	{ label: "JavaScript", icon: <SiJavascript /> },
 	{ label: "React.js", icon: <FaReact /> },
 	{ label: "Node.js", icon: <FaNodeJs /> },
 	{ label: "Next.js", icon: <TbBrandNextjs /> },
+	{ label: "Nest.js", icon: <SiNestjs /> },
 	{ label: "MongoDB", icon: <SiMongodb /> },
 	{ label: "Apollo GraphQL", icon: <SiApollographql /> },
-	{ label: "Java", icon: <FaJava /> },
-	{ label: "Spring Boot", icon: <SiSpringboot /> },
+	{ label: "Java Spring Boot", icon: <SiSpringboot /> },
 	{ label: "PHP", icon: <SiPhp /> },
 	{ label: "MySQL", icon: <SiMysql /> },
-	{ label: "Laravel", icon: <SiLaravel /> },
+	{ label: "PHP Laravel", icon: <SiLaravel /> },
 	{ label: "WordPress", icon: <BsWordpress /> },
 	{ label: "Firebase", icon: <SiFirebase /> },
-	{ label: "AWS", icon: <SiAmazonaws /> },
+	{ label: "Google Cloud Platform", icon: <SiGooglecloud /> },
+	{ label: "Amazon Web Services", icon: <SiAmazonaws /> },
 	{ label: "Git", icon: <BsGit /> },
+	{ label: "Docker", icon: <SiDocker /> },
+	{ label: "Express.js", icon: <SiExpress /> },
 ];
 
 export default function Skills() {

@@ -14,7 +14,7 @@ import InputWrapper from "./InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
 
 const fieldClass =
-	"rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
+	"dark-field rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
 
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
@@ -90,12 +90,12 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		handleSubmit,
 		watch,
 		control,
-		getValues,
 		formState: { errors },
 		reset,
 	} = useForm({
 		mode: "onBlur",
 	});
+	const projectUrl = watch("projectUrl");
 
 	const getProject = useCallback(async () => {
 		if (!projectId) return;
@@ -346,10 +346,10 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 											/>
 										</div>
 									) : null}
-									<div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+									<div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
 										<FieldInput
 											type="file"
-											className={`${fieldClass} file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300`}
+											className={`${fieldClass} min-w-0 max-w-full file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300 sm:flex-1`}
 											{...register("imageSrc")}
 											onChange={handleImageUpload}
 										/>
@@ -403,14 +403,14 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 									className={fieldClass}
 									{...register("projectUrl")}
 								/>
-								{getValues("projectUrl") ? (
+								{projectUrl ? (
 									<Link
-										href={getValues("projectUrl")}
-										className="text-sm text-[#8b7cff]"
+										href={projectUrl}
+										className="break-all text-sm text-[#8b7cff]"
 										target="_blank"
 										referrerPolicy="no-referrer"
 									>
-										{getValues("projectUrl")}
+										{projectUrl}
 									</Link>
 								) : null}
 							</InputWrapper>

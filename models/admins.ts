@@ -1,9 +1,7 @@
 import mongoose, { Mongoose } from "mongoose";
+import { DocumentResult } from "./base";
 const { Schema } = mongoose as Mongoose;
 
-interface DocumentResult<T> {
-	_doc: T;
-}
 
 interface AdminsType extends DocumentResult<AdminsType> {
 	_id: any;

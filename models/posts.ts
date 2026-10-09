@@ -1,11 +1,8 @@
 import mongoose, { Mongoose } from "mongoose";
+import { DocumentResult } from "./base";
 const { Schema } = mongoose as Mongoose;
 
-interface documentResult<T> {
-	_doc: T;
-}
-
-interface PostsType extends documentResult<PostsType> {}
+interface PostsType extends DocumentResult<PostsType> { }
 
 const postsSchema = new Schema(
 	{
