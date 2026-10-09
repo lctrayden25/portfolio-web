@@ -42,7 +42,7 @@ const skills = [
 
 export default function Skills() {
 	return (
-		<section id="skills" className="px-5 py-24">
+		<section id="skills" className="px-5 pt-24 pb-8">
 			<div className="mx-auto max-w-[1120px]">
 				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 					Skills

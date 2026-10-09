@@ -16,7 +16,7 @@ export default async function Portfolio() {
 	}
 
 	return (
-		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
+		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">
 			<PortfolioStage
 				about={<Hero />}
 				skills={<Skills />}

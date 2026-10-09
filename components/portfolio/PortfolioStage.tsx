@@ -122,44 +122,46 @@ export default function PortfolioStage({
 
 	return (
 		<PortfolioSectionProvider value={section}>
-			<PublicNav
-				active={section}
-				loggedIn={loggedIn}
-				onSelect={(key) => go(key, true)}
-			/>
-			<main>
-				<div
-					ref={stageRef}
-					className="relative overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-					style={height === undefined ? undefined : { height }}
-				>
-					{panels.map(({ key, node }) => {
-						const current = key === section;
-						const outgoing = key === leaving;
-						return (
-							<div
-								key={key}
-								ref={(element) => {
-									if (!element) return;
-									panelRefs.current[key] = element;
-									if (current) element.removeAttribute("inert");
-									else element.setAttribute("inert", "");
-								}}
-								aria-hidden={!current}
-								className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${current
-									? "relative z-10 translate-y-0 opacity-100"
-									: outgoing
-										? "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-0 opacity-0"
-										: "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-2 opacity-0"
-									}`}
-							>
-								{node}
-							</div>
-						);
-					})}
-				</div>
-				{footer}
-			</main>
+			<div className="flex flex-1 flex-col">
+				<PublicNav
+					active={section}
+					loggedIn={loggedIn}
+					onSelect={(key) => go(key, true)}
+				/>
+				<main className="flex flex-1 flex-col">
+					<div
+						ref={stageRef}
+						className="relative overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+						style={height === undefined ? undefined : { height }}
+					>
+						{panels.map(({ key, node }) => {
+							const current = key === section;
+							const outgoing = key === leaving;
+							return (
+								<div
+									key={key}
+									ref={(element) => {
+										if (!element) return;
+										panelRefs.current[key] = element;
+										if (current) element.removeAttribute("inert");
+										else element.setAttribute("inert", "");
+									}}
+									aria-hidden={!current}
+									className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${current
+										? "relative z-10 translate-y-0 opacity-100"
+										: outgoing
+											? "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-0 opacity-0"
+											: "pointer-events-none absolute inset-x-0 top-0 z-0 w-full translate-y-2 opacity-0"
+										}`}
+								>
+									{node}
+								</div>
+							);
+						})}
+					</div>
+					<div className="mt-auto">{footer}</div>
+				</main>
+			</div>
 		</PortfolioSectionProvider>
 	);
 }
