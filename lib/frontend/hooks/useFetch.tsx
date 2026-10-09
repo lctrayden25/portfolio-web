@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { useApiDomain } from "./useApiDomain";
+// import { useApiDomain } from "./useApiDomain";
 
 export const useFetch = (endpoint: string, method: string) => {
-	const { domain } = useApiDomain();
+	// const { domain } = useApiDomain();
 
 	const [data, setData] = useState();
 	const [loading, setLoading] = useState<boolean>(false);
@@ -13,7 +13,7 @@ export const useFetch = (endpoint: string, method: string) => {
 	const fetchData = useCallback(async () => {
 		try {
 			setLoading(true);
-			const res = await fetch(`${domain}${endpoint}`, {
+			const res = await fetch(`/${endpoint}`, {
 				method,
 			});
 			const resData = await res?.json();
@@ -27,7 +27,7 @@ export const useFetch = (endpoint: string, method: string) => {
 			setLoading(false);
 			console.log(error);
 		}
-	}, [domain, endpoint, error, method]);
+	}, [endpoint, error, method]);
 
 	const refetch = useCallback(async () => {
 		fetchData();

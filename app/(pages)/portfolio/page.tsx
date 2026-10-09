@@ -4,6 +4,7 @@ import PortfolioStage from "@/components/portfolio/PortfolioStage";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import { getProjects } from "@/actions";
+import { cookies } from "next/headers";
 
 export default async function Portfolio() {
 	let projects: unknown = [];
@@ -21,6 +22,7 @@ export default async function Portfolio() {
 				skills={<Skills />}
 				projects={<Projects projects={projects} />}
 				footer={<Footer />}
+				loggedIn={Boolean(cookies().get("token")?.value)}
 			/>
 		</div>
 	);

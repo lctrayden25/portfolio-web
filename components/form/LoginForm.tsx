@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
+// import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { useDispatch, useSelector } from "react-redux";
 import {
 	loginFailure,
@@ -30,14 +30,14 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 	const [showPassword, setShowPassword] = useState<boolean>(false);
 
 	const router = useRouter();
-	const { domain } = useApiDomain();
+	// const { domain } = useApiDomain();
 	const { register, handleSubmit } = useForm();
 
 	const onFormSubmit = useCallback(
 		async (data: any) => {
 			try {
 				dispatch(loginStart());
-				const res = await fetch(`${domain}/api/auth/login`, {
+				const res = await fetch(`/api/auth/login`, {
 					method: "POST",
 					credentials: "include",
 					body: JSON.stringify(data),
@@ -57,7 +57,7 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 				dispatch(loginFailure());
 			}
 		},
-		[dispatch, domain, router]
+		[dispatch, router]
 	);
 
 	const handlePasswordShow = useCallback(() => {

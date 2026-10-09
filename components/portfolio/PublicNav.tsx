@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
+import Link from "next/link";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import type { PortfolioSection } from "@/components/portfolio/sectionContext";
 
@@ -13,9 +14,17 @@ const links: { key: PortfolioSection; label: string; href: string }[] = [
 type PublicNavProps = {
 	active: PortfolioSection;
 	onSelect: (key: PortfolioSection) => void;
+	loggedIn: boolean;
 };
 
-export default function PublicNav({ active, onSelect }: PublicNavProps) {
+const routeLinkClass =
+	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
+
+export default function PublicNav({
+	active,
+	onSelect,
+	loggedIn,
+}: PublicNavProps) {
 	const [open, setOpen] = useState(false);
 
 	const close = () => setOpen(false);
@@ -64,6 +73,11 @@ export default function PublicNav({ active, onSelect }: PublicNavProps) {
 							{link.label}
 						</a>
 					))}
+					{loggedIn ? (
+						<Link href="/portfolio/dashboard" className={routeLinkClass}>
+							Dashboard
+						</Link>
+					) : null}
 				</nav>
 				<button
 					type="button"
@@ -90,6 +104,15 @@ export default function PublicNav({ active, onSelect }: PublicNavProps) {
 							{link.label}
 						</a>
 					))}
+					{loggedIn ? (
+						<Link
+							href="/portfolio/dashboard"
+							onClick={close}
+							className={`${routeLinkClass} block py-3`}
+						>
+							Dashboard
+						</Link>
+					) : null}
 				</nav>
 			) : null}
 		</header>

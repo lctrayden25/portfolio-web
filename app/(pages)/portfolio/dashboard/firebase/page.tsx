@@ -1,5 +1,4 @@
 "use client";
-import { withAuth } from "@/lib/frontend/AuthWrapper";
 import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
@@ -185,4 +184,4 @@ const Firebase = () => {
 	);
 };
 
-export default withAuth(Firebase);
+export default Firebase;

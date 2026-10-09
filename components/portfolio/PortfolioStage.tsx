@@ -19,6 +19,7 @@ type PortfolioStageProps = {
 	skills: ReactNode;
 	projects: ReactNode;
 	footer: ReactNode;
+	loggedIn: boolean;
 };
 
 function readSection(): PortfolioSection {
@@ -40,6 +41,7 @@ export default function PortfolioStage({
 	skills,
 	projects,
 	footer,
+	loggedIn,
 }: PortfolioStageProps) {
 	const [section, setSection] = useState<PortfolioSection>("about");
 	const [leaving, setLeaving] = useState<PortfolioSection | null>(null);
@@ -120,7 +122,11 @@ export default function PortfolioStage({
 
 	return (
 		<PortfolioSectionProvider value={section}>
-			<PublicNav active={section} onSelect={(key) => go(key, true)} />
+			<PublicNav
+				active={section}
+				loggedIn={loggedIn}
+				onSelect={(key) => go(key, true)}
+			/>
 			<main>
 				<div
 					ref={stageRef}
