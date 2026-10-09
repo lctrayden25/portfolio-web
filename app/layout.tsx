@@ -1,9 +1,10 @@
 import "./globals.css";
 import { Inter, Raleway } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import SiteEnter from "@/components/layout/SiteEnter";
 import { cn } from "@/lib/frontend/helper";
 import Image from "next/image";
-const raleway = Raleway({ subsets: ['latin'], display: 'swap' });
+export const raleway = Raleway({ subsets: ['latin'], display: 'swap' });
 
 // const inter = Inter({ subsets: ["latin"] });
 
@@ -39,6 +40,7 @@ export default function RootLayout({
 				<link rel="manifest" href="/site.webmanifest" />
 			</head>
 			<body className={cn(raleway.className, "bg-[#07080d] text-zinc-100")}>
+				<SiteEnter />
 				{children}
 				<SpeedInsights />
 			</body>
