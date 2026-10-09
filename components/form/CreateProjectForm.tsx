@@ -1,6 +1,6 @@
 "use client";
 
-import FieldInput from "@/components/form/FieldInput";
+import FieldInput, { FieldTextarea } from "@/components/form/FieldInput";
 // import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -417,7 +417,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							</InputWrapper>
 
 							<InputWrapper label="Tags">
-								<textarea
+								<FieldTextarea
 									{...register("tags")}
 									className="w-full rounded-none border border-zinc-800 bg-[#0e1016] p-3 text-zinc-100 outline-none focus:border-[#8b7cff]"
 									rows={5}
@@ -425,7 +425,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							</InputWrapper>
 
 							<InputWrapper label="Descriptions">
-								<textarea
+								<FieldTextarea
 									{...register("descriptions")}
 									className="w-full rounded-none border border-zinc-800 bg-[#0e1016] p-3 text-zinc-100 outline-none focus:border-[#8b7cff]"
 									rows={5}

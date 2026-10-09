@@ -105,6 +105,7 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 							<div className="relative">
 								<FieldInput
 									type={showPassword ? "text" : "password"}
+									endSlot
 									className={cn(fieldClass, error && "border-zinc-400")}
 									placeholder="Password"
 									{...register("password", { required: true })}
