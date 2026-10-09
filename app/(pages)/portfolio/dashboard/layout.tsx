@@ -1,4 +1,4 @@
-import AuthWrapper from "@/lib/frontend/AuthWrapper";
+import AuthWrapper from "@/provider/AuthWrapper";
 import ReduxProvider from "@/provider/ReduxProvider";
 import { cookies } from "next/headers";
 import React from "react";
