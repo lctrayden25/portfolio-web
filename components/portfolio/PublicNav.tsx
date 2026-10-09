@@ -83,31 +83,43 @@ export default function PublicNav({
 					{open ? <AiOutlineClose size={22} /> : <AiOutlineMenu size={22} />}
 				</button>
 			</div>
-			{open ? (
-				<nav className="border-t border-zinc-800 bg-[#07080d] px-5 py-6 md:hidden">
-					{links.map((link) => (
-						<a
-							key={link.key}
-							href={link.href}
-							aria-current={active === link.key ? "page" : undefined}
-							onClick={(event) => select(event, link.key)}
-							className={`block py-3 text-sm uppercase tracking-[0.18em] transition-colors duration-300 ${active === link.key ? "text-[#8b7cff]" : "text-zinc-200"
-								}`}
-						>
-							{link.label}
-						</a>
-					))}
-					{loggedIn ? (
-						<Link
-							href="/portfolio/dashboard"
-							onClick={close}
-							className={`${routeLinkClass} block py-3`}
-						>
-							Dashboard
-						</Link>
-					) : null}
-				</nav>
-			) : null}
+			<div
+				className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+			>
+				<div className="overflow-hidden [perspective:800px]">
+					<nav
+						ref={(node) => {
+							if (!node) return;
+							if (open) node.removeAttribute("inert");
+							else node.setAttribute("inert", "");
+						}}
+						aria-hidden={!open}
+						className={`origin-top border-t border-zinc-800 bg-[#07080d] px-5 py-6 backface-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "[transform:rotateX(0deg)]" : "[transform:rotateX(-90deg)]"}`}
+					>
+						{links.map((link) => (
+							<a
+								key={link.key}
+								href={link.href}
+								aria-current={active === link.key ? "page" : undefined}
+								onClick={(event) => select(event, link.key)}
+								className={`block py-3 text-sm uppercase tracking-[0.18em] transition-colors duration-300 ${active === link.key ? "text-[#8b7cff]" : "text-zinc-200"
+									}`}
+							>
+								{link.label}
+							</a>
+						))}
+						{loggedIn ? (
+							<Link
+								href="/portfolio/dashboard"
+								onClick={close}
+								className={`${routeLinkClass} block py-3`}
+							>
+								Dashboard
+							</Link>
+						) : null}
+					</nav>
+				</div>
+			</div>
 		</header>
 	);
 }

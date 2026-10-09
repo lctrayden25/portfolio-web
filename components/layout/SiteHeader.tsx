@@ -64,20 +64,34 @@ const SiteHeader = ({
 					</button>
 				) : null}
 			</div>
-			{showMenu && open ? (
-				<nav className="border-t border-zinc-800 px-5 py-6 md:hidden">
-					{links.map((link) => (
-						<Link
-							key={link.href}
-							href={link.href}
-							aria-current={currentHref === link.href ? "page" : undefined}
-							onClick={() => setOpen(false)}
-							className={itemClass(link.href, true)}
+			{showMenu ? (
+				<div
+					className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+				>
+					<div className="overflow-hidden [perspective:800px]">
+						<nav
+							ref={(node) => {
+								if (!node) return;
+								if (open) node.removeAttribute("inert");
+								else node.setAttribute("inert", "");
+							}}
+							aria-hidden={!open}
+							className={`origin-top border-t border-zinc-800 bg-[#07080d] px-5 py-6 backface-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "[transform:rotateX(0deg)]" : "[transform:rotateX(-90deg)]"}`}
 						>
-							{link.label}
-						</Link>
-					))}
-				</nav>
+							{links.map((link) => (
+								<Link
+									key={link.href}
+									href={link.href}
+									aria-current={currentHref === link.href ? "page" : undefined}
+									onClick={() => setOpen(false)}
+									className={itemClass(link.href, true)}
+								>
+									{link.label}
+								</Link>
+							))}
+						</nav>
+					</div>
+				</div>
 			) : null}
 		</header>
 	);
