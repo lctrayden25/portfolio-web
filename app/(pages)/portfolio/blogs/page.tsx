@@ -31,7 +31,7 @@ const BlogsPage = () => {
 				links={[
 					{ href: "/portfolio", label: "Portfolio" },
 					{ href: "/portfolio/blogs", label: "Blogs" },
-					{ href: "/portfolio/dashboard/storage", label: "Storage" },
+					{ href: "/portfolio/dashboard/settings", label: "Settings" },
 				]}
 			/>
 			<main className="px-5 py-16 md:py-24">

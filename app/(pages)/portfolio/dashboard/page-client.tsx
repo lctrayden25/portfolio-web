@@ -79,7 +79,6 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 				links={[
 					{ href: "/portfolio", label: "Portfolio" },
 					{ href: "/portfolio/blogs", label: "Blogs" },
-					{ href: "/portfolio/dashboard/storage", label: "Storage" },
 					{ href: "/portfolio/dashboard/settings", label: "Settings" },
 				]}
 			/>

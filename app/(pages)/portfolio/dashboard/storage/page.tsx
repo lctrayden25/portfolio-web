@@ -1,19 +1,5 @@
-import { listImages } from "@/lib/backend/firebaseStorage";
-import StorageClient from "./page-client";
+import { redirect } from "next/navigation";
 
-export default async function StoragePage() {
-	let files: { name: string; url: string }[] = [];
-	let nextPageToken: string | null = null;
-
-	try {
-		const page = await listImages();
-		files = page.files;
-		nextPageToken = page.nextPageToken;
-	} catch (error) {
-		console.log(error);
-	}
-
-	return (
-		<StorageClient initialFiles={files} initialPageToken={nextPageToken} />
-	);
+export default function StoragePage() {
+	redirect("/portfolio/dashboard/settings?section=storage");
 }

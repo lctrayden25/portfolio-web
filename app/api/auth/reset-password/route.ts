@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import dbConnect from "@/lib/backend/dbConnect";
 
-export const dynamic = "force-dynamic";
 export const POST = async (req: NextRequest) => {
     try {
         await dbConnect();
