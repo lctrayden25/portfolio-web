@@ -6,19 +6,12 @@ import {
 	listImages,
 	uploadImage,
 } from "@/lib/backend/firebaseStorage";
+import { hasSession, unauthorized } from "@/lib/backend/helper";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 8 * 1024 * 1024;
-
-function unauthorized() {
-	return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
-function hasSession() {
-	return Boolean(cookies().get("token")?.value);
-}
 
 export async function GET(req: NextRequest) {
 	if (!hasSession()) return unauthorized();

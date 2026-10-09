@@ -1,4 +1,4 @@
-import AnimateWrapper from "@/components/animation/AnimateWrapper";
+import AnimateWrapper from "@/provider/AnimateWrapper";
 import React from "react";
 
 const ProjectCreateLayout = ({ children }: { children: React.ReactNode }) => {

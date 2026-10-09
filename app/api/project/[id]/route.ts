@@ -5,6 +5,7 @@ import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
+
 export const DELETE = async (
 	req: NextRequest,
 	{ params }: { params: { id: string } }

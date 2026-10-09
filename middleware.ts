@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { hasSession } from "./lib/backend/helper";
 
 export const middleware = async (req: NextRequest) => {
 	const response = NextResponse.next();
@@ -17,10 +18,10 @@ export const middleware = async (req: NextRequest) => {
 		"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';"
 	);
 
-	const token = cookies().get("token")?.value as string;
-	// const verifyToken = await tokenVerify(token, jwtSecret);
+	const token = hasSession();
 
 	if (!token) {
+		// Redirect to home page if user is not authenticated
 		return NextResponse.redirect(`${req.nextUrl.origin}`);
 	}
 	return response;

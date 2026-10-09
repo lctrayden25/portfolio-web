@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import HomeLink from "@/components/layout/HomeLink";
+import LogoutButton from "@/components/layout/LogoutButton";
 
 export type SiteHeaderLink = {
 	href: string;
@@ -19,10 +20,12 @@ const SiteHeader = ({
 	brandHref,
 	links,
 	currentHref,
+	showLogout = false,
 }: {
 	brandHref: string;
 	links: SiteHeaderLink[];
 	currentHref?: string;
+	showLogout?: boolean;
 }) => {
 	const [open, setOpen] = useState(false);
 	const showMenu = links.length > 1;
@@ -47,6 +50,7 @@ const SiteHeader = ({
 							{link.label}
 						</Link>
 					))}
+					{showLogout ? <LogoutButton /> : null}
 				</nav>
 				{showMenu ? (
 					<button
@@ -89,6 +93,9 @@ const SiteHeader = ({
 									{link.label}
 								</Link>
 							))}
+							{showLogout ? (
+								<LogoutButton className="mt-3 block py-3 text-left" />
+							) : null}
 						</nav>
 					</div>
 				</div>

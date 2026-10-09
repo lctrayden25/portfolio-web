@@ -50,6 +50,7 @@ const SettingsPageClient = ({
 			<SiteHeader
 				brandHref="/portfolio"
 				currentHref="/portfolio/dashboard/settings"
+				showLogout
 				links={[
 					{ href: "/portfolio", label: "Portfolio" },
 					{ href: "/portfolio/dashboard", label: "Dashboard" },

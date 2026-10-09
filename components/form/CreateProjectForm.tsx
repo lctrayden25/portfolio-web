@@ -286,6 +286,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref="/portfolio/dashboard"
+				showLogout
 				links={[{ href: "/portfolio/dashboard", label: "Dashboard" }]}
 			/>
 			<main className="px-5 py-16 md:py-24">

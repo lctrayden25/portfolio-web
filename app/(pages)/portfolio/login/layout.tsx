@@ -1,4 +1,4 @@
-import AnimateWrapper from "@/components/animation/AnimateWrapper";
+import AnimateWrapper from "@/provider/AnimateWrapper";
 import ReduxProvider from "@/provider/ReduxProvider";
 import React from "react";
 
