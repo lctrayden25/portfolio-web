@@ -7,7 +7,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
-const Firebase = () => {
+const Storage = () => {
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [imageFiles, setImageFiles] = useState<
 		Array<{ name: string; url: string }>
@@ -61,11 +61,11 @@ const Firebase = () => {
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref="/portfolio"
-				currentHref="/portfolio/dashboard/firebase"
+				currentHref="/portfolio/dashboard/storage"
 				links={[
 					{ href: "/portfolio", label: "Portfolio" },
 					{ href: "/portfolio/dashboard", label: "Dashboard" },
-					{ href: "/portfolio/dashboard/firebase", label: "Storage" },
+					{ href: "/portfolio/dashboard/storage", label: "Storage" },
 				]}
 			/>
 
@@ -132,4 +132,4 @@ const Firebase = () => {
 	);
 };
 
-export default Firebase;
+export default Storage;
