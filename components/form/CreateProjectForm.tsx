@@ -8,13 +8,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
 import Select from "react-select";
-import { storage } from "@/firebase/page";
-import {
-	ref,
-	getDownloadURL,
-	uploadBytesResumable,
-	deleteObject,
-} from "firebase/storage";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
 import dayjs from "dayjs";
 import InputWrapper from "./InputWrapper";
@@ -129,56 +122,76 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 			if (!file) {
 				setImageFile(undefined);
 				setImageUrl("");
+				setProgressPercent(0);
 				return;
 			}
 
 			setImageFile(file);
-			const storageRef = ref(storage, `images/${file.name}`);
-			const uploadTask = uploadBytesResumable(storageRef, file);
-
-			uploadTask.on(
-				"state_changed",
-				(snapshot) => {
-					const progress = Math.round(
-						(snapshot.bytesTransferred / snapshot.totalBytes) * 100
-					);
-					setProgressPercent(progress);
-				},
-				(error) => {
+			setProgressPercent(0);
+			const body = new FormData();
+			body.append("file", file);
+			const request = new XMLHttpRequest();
+			request.open("POST", "/api/storage");
+			request.withCredentials = true;
+			request.upload.onprogress = (event) => {
+				if (!event.lengthComputable) return;
+				setProgressPercent(
+					Math.round((event.loaded / event.total) * 100)
+				);
+			};
+			request.onerror = () => {
+				console.log("upload failure");
+				setProgressPercent(0);
+			};
+			request.onload = () => {
+				try {
+					const data = JSON.parse(request.responseText) as {
+						url?: string;
+						error?: string;
+					};
+					if (request.status >= 200 && request.status < 300 && data.url) {
+						setImageUrl(data.url);
+						setProgressPercent(100);
+						return;
+					}
+					console.log("upload failure: ", data.error);
+					setProgressPercent(0);
+				} catch (error) {
 					console.log("upload failure: ", error);
-				},
-				() => {
-					getDownloadURL(uploadTask.snapshot.ref).then((downloadUrl) => {
-						setImageUrl(downloadUrl);
-					});
+					setProgressPercent(0);
 				}
-			);
+			};
+			request.send(body);
 		},
 		[]
 	);
 
 	const handleImageRemove = useCallback(
 		(e: React.MouseEvent<HTMLElement>): void => {
-			if (!project?.imageSrc && !imageFile?.name) return;
+			const url = imageUrl || project?.imageSrc;
+			if (!url && !imageFile?.name) return;
 
-			const httpsReference = ref(storage, project?.imageSrc);
-
-			const deserfRef = ref(
-				storage,
-				`images/${imageFile?.name ?? httpsReference?.name}`
-			);
-
-			deleteObject(deserfRef)
-				.then(() => {
+			fetch("/api/storage", {
+				method: "DELETE",
+				credentials: "include",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ name: imageFile?.name, url }),
+			})
+				.then(async (res) => {
+					if (!res.ok) {
+						console.log("delete failure: ", await res.json());
+						return;
+					}
 					alert("Deleted from firebase");
 					setImageFile(undefined);
 					setImageUrl(undefined);
+					setProgressPercent(0);
 				})
-				.catch((error: any) => {
+				.catch((error: unknown) => {
 					console.log("delete failure: ", error);
 				});
 		},
-		[imageFile?.name, project?.imageSrc]
+		[imageFile?.name, imageUrl, project?.imageSrc]
 	);
 
 	const onCreateFormSubmit = useCallback(
