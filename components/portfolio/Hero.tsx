@@ -8,7 +8,7 @@ export default function Hero({ publicProfile }: { publicProfile: PublicProfile }
 			<div className="mx-auto grid w-full max-w-[1120px] items-center gap-12 md:grid-cols-2">
 				<div>
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
-						Software Engineer
+						{publicProfile.jobTitle}
 					</p>
 					<h1 className="py-4 text-zinc-100">
 						{"Hi, I'm "}

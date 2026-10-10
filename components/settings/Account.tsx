@@ -91,6 +91,7 @@ const Account = () => {
 					jobTitle: data.jobTitle ?? "",
 					image: data.image ?? "",
 				};
+
 				resetProfile(next);
 				dispatch(loginSuccess({ ...currentUserRef.current, ...next }));
 			} catch (error) {

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 async function readAdmin(id: string) {
 	await dbConnect();
 	const admin = await Admins.findById(id)
-		.select("email heading subheading description image")
+		.select("email heading subheading description image jobTitle")
 		.lean();
 	if (!admin || Array.isArray(admin)) return null;
 	return {
