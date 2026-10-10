@@ -7,6 +7,10 @@ interface AdminsType extends DocumentResult<AdminsType> {
 	_id: any;
 	email: string;
 	password: string;
+	heading?: string;
+	subheading?: string;
+	description?: string;
+	image?: string;
 }
 
 const adminsSchema = new Schema(
@@ -20,6 +24,26 @@ const adminsSchema = new Schema(
 			type: String,
 			required: true,
 		},
+		heading: {
+			type: String,
+			required: false,
+		},
+		subheading: {
+			type: String,
+			required: false,
+		},
+		description: {
+			type: String,
+			required: false,
+		},
+		image: {
+			type: String,
+			required: false,
+		},
+		// contact: {
+		// 	type: Object,
+		// 	required: false,
+		// },
 	},
 	{ timestamps: true, versionKey: false }
 );

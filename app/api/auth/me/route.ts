@@ -1,35 +1,82 @@
 import dbConnect from "@/lib/backend/dbConnect";
-import { jwtSecret, tokenVerify } from "@/lib/backend/jwtAuth";
+import { ACCOUNT_DATA_LIMIT, imageField, sessionAdminId, textField, unauthorized } from "@/lib/backend/helper";
 import Admins from "@/models/admins";
-import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+async function readAdmin(id: string) {
+	await dbConnect();
+	const admin = await Admins.findById(id)
+		.select("email heading subheading description image")
+		.lean();
+	if (!admin || Array.isArray(admin)) return null;
+	return {
+		_id: String(admin._id),
+		email: admin.email,
+		heading: admin.heading ?? "",
+		subheading: admin.subheading ?? "",
+		description: admin.description ?? "",
+		image: admin.image ?? "",
+	};
+}
+
 export async function GET() {
-	const token = cookies().get("token")?.value;
-	if (!token) {
-		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-	}
-	console.log({ token })
+	const id = await sessionAdminId();
+	if (!id) return unauthorized();
 
 	try {
-		const payload = await tokenVerify(token, jwtSecret);
-		console.log({ payload })
-		const id = typeof payload.jti === "string" ? payload.jti : "";
-		if (!id) {
-			return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+		const admin = await readAdmin(id);
+		if (!admin) return unauthorized();
+		return NextResponse.json(admin);
+	} catch (error) {
+		console.log(error);
+		return NextResponse.json({ error: "Could not load account" }, { status: 500 });
+	}
+}
+
+export async function PATCH(req: NextRequest) {
+	const id = await sessionAdminId();
+	if (!id) return unauthorized();
+
+	try {
+		const body = await req.json();
+		const heading = textField(body?.heading, ACCOUNT_DATA_LIMIT.heading);
+		const subheading = textField(body?.subheading, ACCOUNT_DATA_LIMIT.subheading);
+		const description = textField(body?.description, ACCOUNT_DATA_LIMIT.description);
+		const image = imageField(body?.image);
+		if (
+			heading === null ||
+			subheading === null ||
+			description === null ||
+			image === null
+		) {
+			return NextResponse.json(
+				{ error: "Check the profile fields and try again." },
+				{ status: 400 }
+			);
 		}
 
 		await dbConnect();
-		const admin = await Admins.findById(id).select("email").lean();
-		if (!admin || Array.isArray(admin)) {
-			return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-		}
+		const updated = await Admins.findByIdAndUpdate(
+			id,
+			{ heading, subheading, description, image },
+			{ new: true }
+		)
+			.select("email heading subheading description image")
+			.lean();
+		if (!updated || Array.isArray(updated)) return unauthorized();
 
-		return NextResponse.json({ _id: String(admin._id), email: admin.email });
+		return NextResponse.json({
+			_id: String(updated._id),
+			email: updated.email,
+			heading: updated.heading ?? "",
+			subheading: updated.subheading ?? "",
+			description: updated.description ?? "",
+			image: updated.image ?? "",
+		});
 	} catch (error) {
 		console.log(error);
-		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+		return NextResponse.json({ error: "Could not save account" }, { status: 500 });
 	}
 }
