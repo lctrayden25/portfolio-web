@@ -92,6 +92,7 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref="/portfolio"
+				loggedIn={hasToken}
 				links={[{ href: "/portfolio", label: "Portfolio" }]}
 			/>
 			<main className="px-5 py-16 md:py-24">

@@ -4,6 +4,9 @@ import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import HomeLink from "@/components/layout/HomeLink";
+import LogoutButton from "@/components/layout/LogoutButton";
+import Separator from "@/components/Separator";
+import { signedInNavLinks } from "@/components/layout/SiteHeader";
 import type { PortfolioSection } from "@/provider/SectionContext";
 
 const links: { key: PortfolioSection; label: string; href: string }[] = [
@@ -52,7 +55,7 @@ export default function PublicNav({
 		<header className="fixed inset-x-0 top-0 z-20 border-b border-zinc-800 bg-[#07080d]">
 			<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5 md:px-0">
 				<HomeLink href="/" onClick={(event) => select(event, "about")} />
-				<nav className="hidden gap-8 md:flex">
+				<nav className="hidden items-center gap-8 md:flex">
 					{links.map((link) => (
 						<a
 							key={link.key}
@@ -67,10 +70,17 @@ export default function PublicNav({
 							{link.label}
 						</a>
 					))}
+					{loggedIn ? <Separator /> : null}
 					{loggedIn ? (
-						<Link href="/portfolio/dashboard" className={routeLinkClass}>
-							Dashboard
-						</Link>
+						<>
+							{signedInNavLinks.map((link) => (
+								<Link key={link.href} href={link.href} className={routeLinkClass}>
+									{link.label}
+								</Link>
+							))}
+							<Separator />
+							<LogoutButton />
+						</>
 					) : null}
 				</nav>
 				<button
@@ -108,14 +118,22 @@ export default function PublicNav({
 								{link.label}
 							</a>
 						))}
+						{loggedIn ? <Separator orientation="horizontal" /> : null}
 						{loggedIn ? (
-							<Link
-								href="/portfolio/dashboard"
-								onClick={close}
-								className={`${routeLinkClass} block py-3`}
-							>
-								Dashboard
-							</Link>
+							<>
+								{signedInNavLinks.map((link) => (
+									<Link
+										key={link.href}
+										href={link.href}
+										onClick={close}
+										className={`${routeLinkClass} block py-3`}
+									>
+										{link.label}
+									</Link>
+								))}
+								<Separator orientation="horizontal" />
+								<LogoutButton className="block py-3 text-left" />
+							</>
 						) : null}
 					</nav>
 				</div>
