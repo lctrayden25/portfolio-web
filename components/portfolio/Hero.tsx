@@ -11,7 +11,6 @@ export default function Hero({ publicProfile }: { publicProfile: PublicProfile }
 						{publicProfile.jobTitle}
 					</p>
 					<h1 className="py-4 text-zinc-100">
-						{"Hi, I'm "}
 						<span className="text-[#8b7cff]">{publicProfile.heading}</span>
 					</h1>
 					<p className="text-2xl text-zinc-300 md:text-4xl">{publicProfile.subheading}</p>
