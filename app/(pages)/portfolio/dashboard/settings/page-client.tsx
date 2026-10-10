@@ -4,6 +4,11 @@ import Account from "@/components/settings/Account";
 import Storage from "@/components/settings/Storage";
 import Tags from "@/components/settings/Tags";
 import SiteHeader from "@/components/layout/SiteHeader";
+import {
+	portfolioLink,
+	settingsLink,
+	settingsPageLinks,
+} from "@/lib/frontend/helper/navbarLinks";
 import { useState, type ReactNode } from "react";
 
 type StorageFile = { name: string; url: string };
@@ -48,15 +53,10 @@ const SettingsPageClient = ({
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
-				brandHref="/portfolio"
-				currentHref="/portfolio/dashboard/settings"
+				brandHref={portfolioLink.href}
+				currentHref={settingsLink.href}
 				showLogout
-				links={[
-					{ href: "/portfolio", label: "Portfolio" },
-					{ href: "/portfolio/dashboard", label: "Dashboard" },
-					{ href: "/portfolio/blogs", label: "Blogs" },
-					{ href: "/portfolio/dashboard/settings", label: "Settings" },
-				]}
+				links={settingsPageLinks}
 			/>
 
 			<main className="px-5 py-16 md:py-24">

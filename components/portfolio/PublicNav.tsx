@@ -3,19 +3,17 @@
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
-import AccountMenu, {
-	accountMenuLinks,
-} from "@/components/layout/AccountMenu";
+import AccountMenu from "@/components/layout/AccountMenu";
 import HomeLink from "@/components/layout/HomeLink";
 import LogoutButton from "@/components/layout/LogoutButton";
 import Separator from "@/components/Separator";
+import {
+	accountMenuLinks,
+	blogsLink,
+	loginLink,
+	portfolioSectionLinks,
+} from "@/lib/frontend/helper/navbarLinks";
 import type { PortfolioSection } from "@/provider/SectionContext";
-
-const links: { key: PortfolioSection; label: string; href: string }[] = [
-	{ key: "about", label: "About", href: "#about" },
-	{ key: "skills", label: "Skills", href: "#skills" },
-	{ key: "projects", label: "Projects", href: "#projects" },
-];
 
 type PublicNavProps = {
 	active: PortfolioSection;
@@ -58,7 +56,7 @@ export default function PublicNav({
 			<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5 md:px-0">
 				<HomeLink href="/" onClick={(event) => select(event, "about")} />
 				<nav className="hidden items-center gap-8 md:flex">
-					{links.map((link) => (
+					{portfolioSectionLinks.map((link) => (
 						<a
 							key={link.key}
 							href={link.href}
@@ -72,14 +70,14 @@ export default function PublicNav({
 							{link.label}
 						</a>
 					))}
-					<Link href="/portfolio/blogs" className={routeLinkClass}>
-						Blogs
+					<Link href={blogsLink.href} className={routeLinkClass}>
+						{blogsLink.label}
 					</Link>
 					{loggedIn ? (
 						<AccountMenu />
 					) : (
-						<Link href="/portfolio/login" className={routeLinkClass}>
-							Login
+						<Link href={loginLink.href} className={routeLinkClass}>
+							{loginLink.label}
 						</Link>
 					)}
 				</nav>
@@ -106,7 +104,7 @@ export default function PublicNav({
 						aria-hidden={!open}
 						className={`origin-top border-t border-zinc-800 bg-[#07080d] px-5 py-6 backface-hidden transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "[transform:rotateX(0deg)]" : "[transform:rotateX(-90deg)]"}`}
 					>
-						{links.map((link) => (
+						{portfolioSectionLinks.map((link) => (
 							<a
 								key={link.key}
 								href={link.href}
@@ -119,20 +117,20 @@ export default function PublicNav({
 							</a>
 						))}
 						<Link
-							href="/portfolio/blogs"
+							href={blogsLink.href}
 							onClick={close}
 							className={`${routeLinkClass} block py-3`}
 						>
-							Blogs
+							{blogsLink.label}
 						</Link>
 						<Separator orientation="horizontal" />
 						{loggedIn ? null : (
 							<Link
-								href="/portfolio/login"
+								href={loginLink.href}
 								onClick={close}
 								className={`${routeLinkClass} block py-3`}
 							>
-								Login
+								{loginLink.label}
 							</Link>
 						)}
 						{loggedIn

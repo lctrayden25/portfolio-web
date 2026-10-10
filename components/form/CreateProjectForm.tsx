@@ -12,6 +12,10 @@ import { ProjectStatus, projectStatus } from "@/utils/constant";
 import dayjs from "dayjs";
 import InputWrapper from "./InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
+import {
+	createProjectLinks,
+	dashboardLink,
+} from "@/lib/frontend/helper/navbarLinks";
 
 const fieldClass =
 	"dark-field rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
@@ -285,9 +289,9 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
-				brandHref="/portfolio/dashboard"
+				brandHref={dashboardLink.href}
 				showLogout
-				links={[{ href: "/portfolio/dashboard", label: "Dashboard" }]}
+				links={createProjectLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[720px]">

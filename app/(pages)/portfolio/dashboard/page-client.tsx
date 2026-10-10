@@ -6,6 +6,11 @@ import { useSelector } from "react-redux";
 import Image from "next/image";
 import { ProjectStatus } from "@/utils/constant";
 import SiteHeader from "@/components/layout/SiteHeader";
+import {
+	dashboardLink,
+	dashboardPageLinks,
+	portfolioLink,
+} from "@/lib/frontend/helper/navbarLinks";
 // import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
 
@@ -75,14 +80,10 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
-				brandHref="/portfolio"
-				currentHref="/portfolio/dashboard"
+				brandHref={portfolioLink.href}
+				currentHref={dashboardLink.href}
 				showLogout
-				links={[
-					{ href: "/portfolio", label: "Portfolio" },
-					{ href: "/portfolio/blogs", label: "Blogs" },
-					{ href: "/portfolio/dashboard/settings", label: "Settings" },
-				]}
+				links={dashboardPageLinks}
 			/>
 
 			<main className="px-5 py-16 md:py-24">

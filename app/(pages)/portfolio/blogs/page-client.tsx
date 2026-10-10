@@ -2,6 +2,7 @@
 import FieldInput from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { blogsLink, blogsPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import { cn } from "@/lib/frontend/helper";
 import React, { useCallback } from "react";
 import { useForm } from "react-hook-form";
@@ -26,13 +27,10 @@ const BlogsPage = ({ loggedIn }: { loggedIn: boolean }) => {
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
-				brandHref="/portfolio"
-				currentHref="/portfolio/blogs"
+				brandHref={portfolioLink.href}
+				currentHref={blogsLink.href}
 				loggedIn={loggedIn}
-				links={[
-					{ href: "/portfolio", label: "Portfolio" },
-					{ href: "/portfolio/blogs", label: "Blogs" },
-				]}
+				links={blogsPageLinks}
 			/>
 
 			<main className="px-5 py-16 md:py-24">

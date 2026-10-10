@@ -1,14 +1,15 @@
 import SiteHeader from "@/components/layout/SiteHeader";
 import { hasSession } from "@/lib/backend/helper";
+import { notFoundLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import Link from "next/link";
 
 const NotFound = () => {
 	return (
 		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
-				brandHref="/portfolio"
+				brandHref={portfolioLink.href}
 				loggedIn={hasSession()}
-				links={[{ href: "/portfolio", label: "Portfolio" }]}
+				links={notFoundLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[1120px]">

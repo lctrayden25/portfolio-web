@@ -17,6 +17,7 @@ import { cn } from "@/lib/frontend/helper";
 import FieldInput from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { loginLink, loginPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 
 const fieldClass =
 	"dark-field rounded-none border-zinc-800 bg-[#0e1016] pr-12 text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
@@ -91,10 +92,10 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
-				brandHref="/portfolio"
-				currentHref="/portfolio/login"
+				brandHref={portfolioLink.href}
+				currentHref={loginLink.href}
 				loggedIn={hasToken}
-				links={[{ href: "/portfolio", label: "Portfolio" }]}
+				links={loginPageLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[720px]">

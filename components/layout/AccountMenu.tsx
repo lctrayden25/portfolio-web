@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import LogoutButton from "@/components/layout/LogoutButton";
-
-export const accountMenuLinks = [
-	{ href: "/portfolio/dashboard", label: "Dashboard" },
-	{ href: "/portfolio/dashboard/settings", label: "Settings" },
-];
+import { accountMenuLinks } from "@/lib/frontend/helper/navbarLinks";
 
 const menuItemClass =
 	"block px-4 py-3 text-left text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";

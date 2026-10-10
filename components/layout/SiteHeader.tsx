@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
-import AccountMenu, { accountMenuLinks } from "@/components/layout/AccountMenu";
+import AccountMenu from "@/components/layout/AccountMenu";
 import HomeLink from "@/components/layout/HomeLink";
 import LogoutButton from "@/components/layout/LogoutButton";
 import Separator from "../Separator";
-
-export type SiteHeaderLink = {
-	href: string;
-	label: string;
-};
+import {
+	accountMenuLinks,
+	loginLink,
+	type NavLink,
+} from "@/lib/frontend/helper/navbarLinks";
 
 const linkClass =
 	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
@@ -28,7 +28,7 @@ const SiteHeader = ({
 	loggedIn = false,
 }: {
 	brandHref: string;
-	links: SiteHeaderLink[];
+	links: NavLink[];
 	currentHref?: string;
 	showLogout?: boolean;
 	loggedIn?: boolean;
@@ -64,13 +64,13 @@ const SiteHeader = ({
 							<AccountMenu currentHref={currentHref} />
 						) : (
 							<Link
-								href="/portfolio/login"
+								href={loginLink.href}
 								aria-current={
-									currentHref === "/portfolio/login" ? "page" : undefined
+									currentHref === loginLink.href ? "page" : undefined
 								}
-								className={itemClass("/portfolio/login")}
+								className={itemClass(loginLink.href)}
 							>
-								Login
+								{loginLink.label}
 							</Link>
 						)}
 					</nav>
@@ -121,14 +121,14 @@ const SiteHeader = ({
 							) : null}
 							{signedIn ? null : (
 								<Link
-									href="/portfolio/login"
+									href={loginLink.href}
 									aria-current={
-										currentHref === "/portfolio/login" ? "page" : undefined
+										currentHref === loginLink.href ? "page" : undefined
 									}
 									onClick={() => setOpen(false)}
-									className={itemClass("/portfolio/login", true)}
+									className={itemClass(loginLink.href, true)}
 								>
-									Login
+									{loginLink.label}
 								</Link>
 							)}
 							{signedIn
