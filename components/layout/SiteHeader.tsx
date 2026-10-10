@@ -40,7 +40,8 @@ const SiteHeader = ({
 
 	return (
 		<header className="sticky top-0 z-20 border-b border-zinc-800 bg-[#07080d]">
-			<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5 md:px-0">
+			<div className="px-5">
+				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between">
 				<HomeLink href={brandHref} />
 				<nav className={showMenu ? "hidden items-center gap-8 md:flex" : "flex gap-2"}>
 					{links.map((link) => (
@@ -75,6 +76,7 @@ const SiteHeader = ({
 						)}
 					</button>
 				) : null}
+				</div>
 			</div>
 			{showMenu ? (
 				<div
