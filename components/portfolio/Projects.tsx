@@ -9,7 +9,7 @@ export default function Projects({ projects }: ProjectsProps) {
 	const list = toPublicProjects(projects);
 
 	return (
-		<section id="projects" className="px-5 py-24">
+		<section id="projects" className="px-5 pb-16 pt-36 md:pb-24 md:pt-44">
 			<div className="mx-auto max-w-[1120px]">
 				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 					Projects
