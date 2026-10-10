@@ -76,6 +76,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref="/portfolio"
+				currentHref="/portfolio/dashboard"
 				showLogout
 				links={[
 					{ href: "/portfolio", label: "Portfolio" },

@@ -3,10 +3,12 @@
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
+import AccountMenu, {
+	accountMenuLinks,
+} from "@/components/layout/AccountMenu";
 import HomeLink from "@/components/layout/HomeLink";
 import LogoutButton from "@/components/layout/LogoutButton";
 import Separator from "@/components/Separator";
-import { signedInNavLinks } from "@/components/layout/SiteHeader";
 import type { PortfolioSection } from "@/provider/SectionContext";
 
 const links: { key: PortfolioSection; label: string; href: string }[] = [
@@ -70,18 +72,16 @@ export default function PublicNav({
 							{link.label}
 						</a>
 					))}
-					{loggedIn ? <Separator /> : null}
+					<Link href="/portfolio/blogs" className={routeLinkClass}>
+						Blogs
+					</Link>
 					{loggedIn ? (
-						<>
-							{signedInNavLinks.map((link) => (
-								<Link key={link.href} href={link.href} className={routeLinkClass}>
-									{link.label}
-								</Link>
-							))}
-							<Separator />
-							<LogoutButton />
-						</>
-					) : null}
+						<AccountMenu />
+					) : (
+						<Link href="/portfolio/login" className={routeLinkClass}>
+							Login
+						</Link>
+					)}
 				</nav>
 				<button
 					type="button"
@@ -118,10 +118,25 @@ export default function PublicNav({
 								{link.label}
 							</a>
 						))}
-						{loggedIn ? <Separator orientation="horizontal" /> : null}
-						{loggedIn ? (
-							<>
-								{signedInNavLinks.map((link) => (
+						<Link
+							href="/portfolio/blogs"
+							onClick={close}
+							className={`${routeLinkClass} block py-3`}
+						>
+							Blogs
+						</Link>
+						<Separator orientation="horizontal" />
+						{loggedIn ? null : (
+							<Link
+								href="/portfolio/login"
+								onClick={close}
+								className={`${routeLinkClass} block py-3`}
+							>
+								Login
+							</Link>
+						)}
+						{loggedIn
+							? accountMenuLinks.map((link) => (
 									<Link
 										key={link.href}
 										href={link.href}
@@ -130,10 +145,10 @@ export default function PublicNav({
 									>
 										{link.label}
 									</Link>
-								))}
-								<Separator orientation="horizontal" />
-								<LogoutButton className="block py-3 text-left" />
-							</>
+								))
+							: null}
+						{loggedIn ? (
+							<LogoutButton className="block py-3 text-left" />
 						) : null}
 					</nav>
 				</div>

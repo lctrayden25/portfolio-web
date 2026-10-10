@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/layout/SiteHeader";
+import { hasSession } from "@/lib/backend/helper";
 import Link from "next/link";
 
 const NotFound = () => {
@@ -6,6 +7,7 @@ const NotFound = () => {
 		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref="/portfolio"
+				loggedIn={hasSession()}
 				links={[{ href: "/portfolio", label: "Portfolio" }]}
 			/>
 			<main className="px-5 py-16 md:py-24">

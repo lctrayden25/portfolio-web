@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
+import AccountMenu, { accountMenuLinks } from "@/components/layout/AccountMenu";
 import HomeLink from "@/components/layout/HomeLink";
 import LogoutButton from "@/components/layout/LogoutButton";
 import Separator from "../Separator";
@@ -11,12 +12,6 @@ export type SiteHeaderLink = {
 	href: string;
 	label: string;
 };
-
-export const signedInNavLinks: SiteHeaderLink[] = [
-	{ href: "/portfolio/dashboard", label: "Dashboard" },
-	{ href: "/portfolio/blogs", label: "Blogs" },
-	{ href: "/portfolio/dashboard/settings", label: "Settings" },
-];
 
 const linkClass =
 	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
@@ -40,13 +35,9 @@ const SiteHeader = ({
 }) => {
 	const [open, setOpen] = useState(false);
 	const signedIn = loggedIn || showLogout;
-	const accountHrefs = new Set(signedInNavLinks.map((link) => link.href));
-	const publicLinks = signedIn
-		? links.filter((link) => !accountHrefs.has(link.href))
-		: links;
-	const accountLinks = signedIn ? signedInNavLinks : [];
-	const navLinks = [...publicLinks, ...accountLinks];
-	const showMenu = navLinks.length > 1;
+	const accountHrefs = new Set(accountMenuLinks.map((link) => link.href));
+	const publicLinks = links.filter((link) => !accountHrefs.has(link.href));
+	const showMenu = publicLinks.length > 1 || signedIn;
 
 	const itemClass = (href: string, block = false) => {
 		const current = currentHref === href;
@@ -58,7 +49,7 @@ const SiteHeader = ({
 			<div className="px-5">
 				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between">
 					<HomeLink href={brandHref} />
-					<nav className={showMenu ? "hidden items-center gap-8 md:flex" : "flex gap-2"}>
+					<nav className={showMenu ? "hidden items-center gap-8 md:flex" : "flex items-center gap-8"}>
 						{publicLinks.map((link) => (
 							<Link
 								key={link.href}
@@ -69,25 +60,19 @@ const SiteHeader = ({
 								{link.label}
 							</Link>
 						))}
-						{publicLinks.length > 0 && accountLinks.length > 0 ? (
-							<Separator />
-						) : null}
-						{accountLinks.map((link) => (
-							<Link
-								key={link.href}
-								href={link.href}
-								aria-current={currentHref === link.href ? "page" : undefined}
-								className={itemClass(link.href)}
-							>
-								{link.label}
-							</Link>
-						))}
 						{signedIn ? (
-							<>
-								<Separator />
-								<LogoutButton />
-							</>
-						) : null}
+							<AccountMenu currentHref={currentHref} />
+						) : (
+							<Link
+								href="/portfolio/login"
+								aria-current={
+									currentHref === "/portfolio/login" ? "page" : undefined
+								}
+								className={itemClass("/portfolio/login")}
+							>
+								Login
+							</Link>
+						)}
 					</nav>
 					{showMenu ? (
 						<button
@@ -131,25 +116,38 @@ const SiteHeader = ({
 									{link.label}
 								</Link>
 							))}
-							{publicLinks.length > 0 && accountLinks.length > 0 ? (
+							{publicLinks.length > 0 ? (
 								<Separator orientation="horizontal" />
 							) : null}
-							{accountLinks.map((link) => (
+							{signedIn ? null : (
 								<Link
-									key={link.href}
-									href={link.href}
-									aria-current={currentHref === link.href ? "page" : undefined}
+									href="/portfolio/login"
+									aria-current={
+										currentHref === "/portfolio/login" ? "page" : undefined
+									}
 									onClick={() => setOpen(false)}
-									className={itemClass(link.href, true)}
+									className={itemClass("/portfolio/login", true)}
 								>
-									{link.label}
+									Login
 								</Link>
-							))}
+							)}
+							{signedIn
+								? accountMenuLinks.map((link) => (
+										<Link
+											key={link.href}
+											href={link.href}
+											aria-current={
+												currentHref === link.href ? "page" : undefined
+											}
+											onClick={() => setOpen(false)}
+											className={itemClass(link.href, true)}
+										>
+											{link.label}
+										</Link>
+									))
+								: null}
 							{signedIn ? (
-								<>
-									<Separator orientation="horizontal" />
-									<LogoutButton className="block py-3 text-left" />
-								</>
+								<LogoutButton className="block py-3 text-left" />
 							) : null}
 						</nav>
 					</div>
