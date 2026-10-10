@@ -15,6 +15,7 @@ async function readAdmin(id: string) {
 	return {
 		_id: String(admin._id),
 		email: admin.email,
+		jobTitle: admin.jobTitle ?? "",
 		heading: admin.heading ?? "",
 		subheading: admin.subheading ?? "",
 		description: admin.description ?? "",
