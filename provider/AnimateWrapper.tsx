@@ -1,22 +1,17 @@
 "use client";
-import { motion } from "framer-motion";
-import React from "react";
 
-const variants = {
-	hidden: { opacity: 0, x: -200, y: 0 },
-	enter: { opacity: 1, x: 0, y: 0 },
-};
+import { usePathname } from "next/navigation";
 
 const AnimateWrapper = ({ children }: { children: React.ReactNode }) => {
+	const pathname = usePathname();
+
 	return (
-		<motion.main
-			variants={variants}
-			initial="hidden"
-			animate="enter"
-			transition={{ type: "spring", duration: "0.5" }}
+		<div
+			key={pathname}
+			className="page-enter"
 		>
 			{children}
-		</motion.main>
+		</div>
 	);
 };
 
