@@ -53,7 +53,8 @@ export default function PublicNav({
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-20 border-b border-zinc-800 bg-[#07080d]">
-			<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5 md:px-0">
+			<div className="px-5">
+				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between">
 				<HomeLink href="/" onClick={(event) => select(event, "about")} />
 				<nav className="hidden items-center gap-8 md:flex">
 					{portfolioSectionLinks.map((link) => (
@@ -70,6 +71,7 @@ export default function PublicNav({
 							{link.label}
 						</a>
 					))}
+					<Separator />
 					<Link href={blogsLink.href} className={routeLinkClass}>
 						{blogsLink.label}
 					</Link>
@@ -90,6 +92,7 @@ export default function PublicNav({
 				>
 					{open ? <AiOutlineClose size={22} /> : <AiOutlineMenu size={22} />}
 				</button>
+				</div>
 			</div>
 			<div
 				className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
@@ -116,6 +119,7 @@ export default function PublicNav({
 								{link.label}
 							</a>
 						))}
+						<Separator orientation="horizontal" />
 						<Link
 							href={blogsLink.href}
 							onClick={close}
@@ -123,7 +127,6 @@ export default function PublicNav({
 						>
 							{blogsLink.label}
 						</Link>
-						<Separator orientation="horizontal" />
 						{loggedIn ? null : (
 							<Link
 								href={loginLink.href}
