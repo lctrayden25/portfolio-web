@@ -24,6 +24,10 @@ const adminsSchema = new Schema(
 			type: String,
 			required: true,
 		},
+		jobTitle: {
+			type: String,
+			required: false,
+		},
 		heading: {
 			type: String,
 			required: false,

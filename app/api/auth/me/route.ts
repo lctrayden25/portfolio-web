@@ -1,5 +1,6 @@
 import dbConnect from "@/lib/backend/dbConnect";
 import { ACCOUNT_DATA_LIMIT, imageField, sessionAdminId, textField, unauthorized } from "@/lib/backend/helper";
+import { refreshPublicProfile } from "@/lib/backend/publicProfileQuery";
 import Admins from "@/models/admins";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -45,11 +46,13 @@ export async function PATCH(req: NextRequest) {
 		const subheading = textField(body?.subheading, ACCOUNT_DATA_LIMIT.subheading);
 		const description = textField(body?.description, ACCOUNT_DATA_LIMIT.description);
 		const image = imageField(body?.image);
+		const jobTitle = textField(body?.jobTitle, ACCOUNT_DATA_LIMIT.jobTitle);
 		if (
 			heading === null ||
 			subheading === null ||
 			description === null ||
-			image === null
+			image === null ||
+			jobTitle === null
 		) {
 			return NextResponse.json(
 				{ error: "Check the profile fields and try again." },
@@ -67,9 +70,11 @@ export async function PATCH(req: NextRequest) {
 			.lean();
 		if (!updated || Array.isArray(updated)) return unauthorized();
 
+		refreshPublicProfile();
 		return NextResponse.json({
 			_id: String(updated._id),
 			email: updated.email,
+			jobTitle: updated.jobTitle ?? "",
 			heading: updated.heading ?? "",
 			subheading: updated.subheading ?? "",
 			description: updated.description ?? "",

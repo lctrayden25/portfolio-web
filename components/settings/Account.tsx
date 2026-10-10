@@ -14,6 +14,7 @@ type AccountProfile = {
 	heading: string;
 	subheading: string;
 	description: string;
+	jobTitle: string;
 	image: string;
 };
 
@@ -43,6 +44,7 @@ const emptyProfile: AccountProfile = {
 	subheading: "",
 	description: "",
 	image: "",
+	jobTitle: "",
 };
 
 const Account = () => {
@@ -86,6 +88,7 @@ const Account = () => {
 					heading: data.heading ?? "",
 					subheading: data.subheading ?? "",
 					description: data.description ?? "",
+					jobTitle: data.jobTitle ?? "",
 					image: data.image ?? "",
 				};
 				resetProfile(next);
@@ -152,6 +155,7 @@ const Account = () => {
 						subheading: form.subheading,
 						description: form.description,
 						image: form.image,
+						jobTitle: form.jobTitle,
 					}),
 				});
 				const data = await res.json();
@@ -172,6 +176,7 @@ const Account = () => {
 					subheading: data.subheading ?? "",
 					description: data.description ?? "",
 					image: data.image ?? "",
+					jobTitle: data.jobTitle ?? "",
 				});
 				dispatch(loginSuccess({ ...currentUserRef.current, ...data }));
 				setProfileStatus({
@@ -268,6 +273,14 @@ const Account = () => {
 						</dd>
 					</div>
 				</dl>
+				<InputWrapper label="Job Title">
+					<FieldInput
+						type="text"
+						className={fieldClass}
+						maxLength={80}
+						{...registerProfile("jobTitle", { onChange: clearProfileNotice })}
+					/>
+				</InputWrapper>
 
 				<InputWrapper label="Heading">
 					<FieldInput
