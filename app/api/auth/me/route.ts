@@ -64,10 +64,10 @@ export async function PATCH(req: NextRequest) {
 		await dbConnect();
 		const updated = await Admins.findByIdAndUpdate(
 			id,
-			{ heading, subheading, description, image },
+			{ heading, subheading, description, image, jobTitle },
 			{ new: true }
 		)
-			.select("email heading subheading description image")
+			.select("email heading subheading description image jobTitle")
 			.lean();
 		if (!updated || Array.isArray(updated)) return unauthorized();
 
