@@ -11,9 +11,11 @@ export async function GET() {
 	if (!token) {
 		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 	}
+	console.log({ token })
 
 	try {
 		const payload = await tokenVerify(token, jwtSecret);
+		console.log({ payload })
 		const id = typeof payload.jti === "string" ? payload.jti : "";
 		if (!id) {
 			return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

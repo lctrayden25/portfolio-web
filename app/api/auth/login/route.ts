@@ -50,6 +50,8 @@ export const POST = async (req: NextRequest) => {
 		}
 	} catch (error) {
 		console.log(error);
-		return new NextResponse(JSON.stringify(error), { status: 500 });
+		return new NextResponse(JSON.stringify({ error: "Login failure" }), {
+			status: 500,
+		});
 	}
 };

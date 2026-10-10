@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 // import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import { useDispatch, useSelector } from "react-redux";
@@ -31,21 +31,23 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 	const [showPassword, setShowPassword] = useState<boolean>(false);
 
 	const router = useRouter();
+	const pending = useRef(false);
 	// const { domain } = useApiDomain();
 	const { register, handleSubmit } = useForm();
 
 	const onFormSubmit = useCallback(
 		async (data: any) => {
+			pending.current = true;
 			try {
 				dispatch(loginStart());
 				const res = await fetch(`/api/auth/login`, {
 					method: "POST",
-					credentials: "include",
+					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify(data),
 				});
 
-				const resData = await res?.json();
-				if (resData?.error || !resData) {
+				const resData = await res.json().catch(() => null);
+				if (!res.ok || resData?.error || !resData) {
 					dispatch(loginFailure());
 					setError(true);
 					return;
@@ -56,6 +58,9 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 			} catch (error) {
 				console.log(error);
 				dispatch(loginFailure());
+				setError(true);
+			} finally {
+				pending.current = false;
 			}
 		},
 		[dispatch, router]
@@ -64,6 +69,12 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 	const handlePasswordShow = useCallback(() => {
 		setShowPassword(!showPassword);
 	}, [showPassword]);
+
+	useEffect(() => {
+		if (loading && !currentUser && !pending.current) {
+			dispatch(loginFailure());
+		}
+	}, [currentUser, dispatch, loading]);
 
 	useEffect(() => {
 		if (!hasToken) {

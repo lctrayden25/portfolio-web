@@ -2,7 +2,6 @@ import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 
 export const alg = "HS256";
 export const type = "JWT";
-export const iat = Math.floor(Date.now() / 1000);
 export const expiry = 30 * 60;
 export const jwtSecret = process.env.JWT_SECRET as string;
 
@@ -13,9 +12,9 @@ export const tokenSign = async (
 	const encodeSecret = new TextEncoder().encode(secret);
 	const signToken = await new SignJWT()
 		.setProtectedHeader({ alg, typ: type })
-		.setIssuedAt(iat)
+		.setIssuedAt()
 		.setJti(jwtId)
-		.setExpirationTime(expiry)
+		.setExpirationTime(`${expiry}s`)
 		.sign(encodeSecret);
 
 	return signToken;
