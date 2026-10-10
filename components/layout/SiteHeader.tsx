@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import HomeLink from "@/components/layout/HomeLink";
 import LogoutButton from "@/components/layout/LogoutButton";
+import Separator from "../Separator";
 
 export type SiteHeaderLink = {
 	href: string;
@@ -15,6 +16,8 @@ const linkClass =
 	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
 
 const currentClass = "text-sm uppercase tracking-[0.18em] text-[#8b7cff]";
+
+
 
 const SiteHeader = ({
 	brandHref,
@@ -36,10 +39,10 @@ const SiteHeader = ({
 	};
 
 	return (
-		<header className="border-b border-zinc-800 bg-[#07080d]">
+		<header className="sticky top-0 z-20 border-b border-zinc-800 bg-[#07080d]">
 			<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5 md:px-0">
 				<HomeLink href={brandHref} />
-				<nav className={showMenu ? "hidden items-center gap-8 md:flex" : "flex"}>
+				<nav className={showMenu ? "hidden items-center gap-8 md:flex" : "flex gap-2"}>
 					{links.map((link) => (
 						<Link
 							key={link.href}
@@ -50,7 +53,12 @@ const SiteHeader = ({
 							{link.label}
 						</Link>
 					))}
-					{showLogout ? <LogoutButton /> : null}
+					{showLogout ? (
+						<>
+							<Separator />
+							<LogoutButton />
+						</>
+					) : null}
 				</nav>
 				{showMenu ? (
 					<button
@@ -94,7 +102,10 @@ const SiteHeader = ({
 								</Link>
 							))}
 							{showLogout ? (
-								<LogoutButton className="mt-3 block py-3 text-left" />
+								<>
+									<Separator orientation="horizontal" />
+									<LogoutButton className="block py-3 text-left" />
+								</>
 							) : null}
 						</nav>
 					</div>

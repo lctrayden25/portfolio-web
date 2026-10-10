@@ -29,7 +29,7 @@ const LogoutButton = ({ className }: { className?: string }) => {
 			type="button"
 			disabled={pending}
 			onClick={logout}
-			className={`rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] text-zinc-300 shadow-none hover:text-[#8b7cff] disabled:opacity-40 ${className ?? ""}`}
+			className={`rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] text-red-400 shadow-none hover:text-red-100 hover:underline disabled:opacity-40 ${className ?? ""}`}
 		>
 			{pending ? "Logging out" : "Logout"}
 		</button>
