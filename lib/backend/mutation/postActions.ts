@@ -5,6 +5,7 @@ import { refreshPosts, slugify } from "@/lib/backend/query/postQuery";
 import { listTagNames } from "@/lib/backend/query/tagQuery";
 import dbConnect from "@/lib/backend/dbConnect";
 import Admins from "@/models/admins";
+import { isPostStatus, PostStatus } from "@/lib/backend/type/enum";
 import Posts from "@/models/posts";
 
 const TITLE_LIMIT = 140;
@@ -17,7 +18,12 @@ export type PostDraft = {
 	title: string;
 	content: string;
 	tags: string[];
+	status: PostStatus;
 };
+
+function chosenStatus(value: PostStatus) {
+	return isPostStatus(value) ? value : null;
+}
 
 function chosenTags(value: string[]) {
 	const tags: string[] = [];
@@ -45,6 +51,7 @@ export async function savePost(draft: PostDraft) {
 	const title = draft.title.trim();
 	const content = draft.content.trim();
 	const tags = chosenTags(draft.tags);
+	const status = chosenStatus(draft.status);
 
 	if (!title || title.length > TITLE_LIMIT) {
 		return { error: "Title is required and must be 140 characters or fewer." };
@@ -55,6 +62,7 @@ export async function savePost(draft: PostDraft) {
 	if (tags.some((tag) => tag.length > TAG_LIMIT)) {
 		return { error: "Each tag must be 40 characters or fewer." };
 	}
+	if (!status) return { error: "Choose draft or published." };
 
 	try {
 		await dbConnect();
@@ -79,7 +87,7 @@ export async function savePost(draft: PostDraft) {
 		if (current) {
 			await Posts.updateOne(
 				{ _id: current._id },
-				{ title, content, tags, slug: storedSlug(current) }
+				{ title, content, tags, status, slug: storedSlug(current) }
 			);
 			await refreshPosts();
 			return { slug: storedSlug(current) };
@@ -98,7 +106,7 @@ export async function savePost(draft: PostDraft) {
 			admin && !Array.isArray(admin) ? text(admin.email) : "";
 		if (!author) return { error: "Sign in to save a post." };
 
-		await Posts.create({ title, content, tags, slug, author });
+		await Posts.create({ title, content, tags, status, slug, author });
 		await refreshPosts();
 		return { slug };
 	} catch (error) {

@@ -1,5 +1,6 @@
 import { revalidateTag, unstable_cache } from "next/cache";
 import dbConnect from "@/lib/backend/dbConnect";
+import { isPostStatus, PostStatus } from "@/lib/backend/type/enum";
 import Posts from "@/models/posts";
 import { stamp, text } from "../helper";
 
@@ -8,6 +9,7 @@ export type PostSummary = {
 	title: string;
 	excerpt: string;
 	tags: string[];
+	status: PostStatus;
 	createdAt: string;
 };
 
@@ -34,6 +36,10 @@ function tagsOf(value: unknown) {
 	);
 }
 
+function statusOf(value: unknown): PostStatus {
+	return isPostStatus(value) ? value : PostStatus.PUBLISHED;
+}
+
 function excerptOf(content: string) {
 	const paragraph = content
 		.split(/\n\s*\n/)
@@ -51,7 +57,7 @@ function excerptOf(content: string) {
 async function readPosts(): Promise<PostArticle[]> {
 	await dbConnect();
 	const docs = await Posts.find()
-		.select("title content tags slug createdAt")
+		.select("title content tags slug status createdAt")
 		.sort({ createdAt: -1 })
 		.lean();
 
@@ -69,6 +75,7 @@ async function readPosts(): Promise<PostArticle[]> {
 			content,
 			excerpt: excerptOf(content),
 			tags: tagsOf(doc.tags),
+			status: statusOf(doc.status),
 			createdAt: stamp(doc.createdAt),
 		};
 	});
@@ -87,20 +94,25 @@ async function posts() {
 	}
 }
 
-export async function getPosts(): Promise<PostSummary[]> {
+export async function getPosts(includeUnpublished = false): Promise<PostSummary[]> {
 	const list = await posts();
-	return list.map(({ slug, title, excerpt, tags, createdAt }) => ({
-		slug,
-		title,
-		excerpt,
-		tags,
-		createdAt,
-	}));
+	return list
+		.filter((post) => includeUnpublished || post.status === PostStatus.PUBLISHED)
+		.map(({ slug, title, excerpt, tags, status, createdAt }) => ({
+			slug,
+			title,
+			excerpt,
+			tags,
+			status,
+			createdAt,
+		}));
 }
 
-export async function getPost(slug: string): Promise<PostArticle | null> {
+export async function getPost(slug: string, includeUnpublished = false): Promise<PostArticle | null> {
 	const list = await posts();
-	return list.find((post) => post.slug === slug) ?? null;
+	const post = list.find((item) => item.slug === slug) ?? null;
+	if (!post || (!includeUnpublished && post.status !== PostStatus.PUBLISHED)) return null;
+	return post;
 }
 
 export async function refreshPosts() {

@@ -9,7 +9,7 @@ export default async function EditPostPage({
 	params: Promise<{ slug: string }>;
 }) {
 	const { slug } = await params;
-	const post = await getPost(slug);
+	const post = await getPost(slug, true);
 	if (!post) notFound();
 
 	const tagOptions = await listTagNames();
@@ -26,6 +26,7 @@ export default async function EditPostPage({
 				title: post.title,
 				content: post.content,
 				tags: post.tags,
+				status: post.status,
 			}}
 		/>
 	);

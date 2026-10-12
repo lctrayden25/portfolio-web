@@ -1,8 +1,19 @@
+import { PostStatus } from "@/lib/backend/type/enum";
 import mongoose, { Mongoose } from "mongoose";
 import { DocumentResult } from "./base";
 const { Schema } = mongoose as Mongoose;
 
-interface PostsType extends DocumentResult<PostsType> { }
+export { PostStatus };
+
+interface PostsType extends DocumentResult<PostsType> {
+	title: string;
+	content: string;
+	author: string;
+	slug?: string;
+	tags?: string[];
+	categories?: string[];
+	status: PostStatus;
+}
 
 const postsSchema = new Schema(
 	{
@@ -30,6 +41,11 @@ const postsSchema = new Schema(
 			type: [String],
 			required: false,
 		},
+		status: {
+			type: String,
+			enum: [PostStatus.DRAFT, PostStatus.PUBLISHED],
+			default: PostStatus.DRAFT,
+		}
 	},
 	{ timestamps: true, versionKey: false }
 );

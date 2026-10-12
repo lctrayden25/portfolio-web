@@ -1,5 +1,6 @@
 import DeletePostButton from "@/components/blogs/DeletePostButton";
 import Link from "next/link";
+import { PostStatus } from "@/lib/backend/type/enum";
 import { PostSummary } from "@/lib/backend/query/postQuery";
 
 function postDate(value: string) {
@@ -44,16 +45,21 @@ export default function PostList({
 						return (
 							<li key={post.slug} className="py-8">
 								<div className="flex items-start justify-between gap-x-8 gap-y-3">
-									{date ? (
-										<time
-											dateTime={post.createdAt}
-											className="text-xs uppercase tracking-[0.18em] text-zinc-500"
-										>
-											{date}
-										</time>
-									) : (
-										<span />
-									)}
+									<div className="flex items-center gap-4">
+										{date ? (
+											<time
+												dateTime={post.createdAt}
+												className="text-xs uppercase tracking-[0.18em] text-zinc-500"
+											>
+												{date}
+											</time>
+										) : null}
+										{loggedIn && post.status === PostStatus.DRAFT ? (
+											<span className="text-xs uppercase tracking-[0.18em] text-zinc-500">
+												Draft
+											</span>
+										) : null}
+									</div>
 									{loggedIn ? (
 										<DeletePostButton
 											slug={post.slug}

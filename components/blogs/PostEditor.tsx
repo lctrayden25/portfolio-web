@@ -6,6 +6,7 @@ import DeletePostButton from "@/components/blogs/DeletePostButton";
 import InputWrapper from "@/components/form/InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
 import { savePost } from "@/lib/backend/mutation/postActions";
+import { PostStatus } from "@/lib/backend/type/enum";
 import { blogsLink, blogsPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -66,6 +67,10 @@ const selectStyles = {
 		...baseStyles,
 		color: "#a1a1aa",
 	}),
+	singleValue: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#f4f4f5",
+	}),
 	indicatorSeparator: () => ({ display: "none" }),
 	dropdownIndicator: (baseStyles: Record<string, unknown>) => ({
 		...baseStyles,
@@ -73,8 +78,16 @@ const selectStyles = {
 	}),
 };
 
+type StatusOption = { value: PostStatus; label: string };
+
+const statusOptions: StatusOption[] = [
+	{ value: PostStatus.DRAFT, label: "Draft" },
+	{ value: PostStatus.PUBLISHED, label: "Published" },
+];
+
 type PostValues = {
 	title: string;
+	status: PostStatus;
 	tags: string[];
 	content: string;
 };
@@ -83,7 +96,7 @@ export default function PostEditor({
 	post,
 	tagOptions,
 }: {
-	post?: { slug: string; title: string; content: string; tags: string[] };
+	post?: { slug: string; title: string; content: string; tags: string[]; status: PostStatus };
 	tagOptions: string[];
 }) {
 	const router = useRouter();
@@ -92,6 +105,7 @@ export default function PostEditor({
 	const { register, handleSubmit, control } = useForm<PostValues>({
 		defaultValues: {
 			title: post?.title ?? "",
+			status: post?.status ?? PostStatus.DRAFT,
 			tags: post?.tags ?? [],
 			content: post?.content ?? "",
 		},
@@ -106,6 +120,7 @@ export default function PostEditor({
 			title: values.title,
 			content: values.content,
 			tags: values.tags,
+			status: values.status,
 		});
 		if (result.error || !result.slug) {
 			setError(result.error ?? "Could not save the post.");
@@ -137,6 +152,25 @@ export default function PostEditor({
 					<form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-8">
 						<InputWrapper label="Title">
 							<FieldInput className={fieldClass} {...register("title", { required: true })} />
+						</InputWrapper>
+						<InputWrapper label="Status">
+							<Controller
+								control={control}
+								name="status"
+								rules={{ required: true }}
+								render={({ field }) => (
+									<Select
+										options={statusOptions}
+										value={statusOptions.find((option) => option.value === field.value)}
+										onChange={(selected: StatusOption | null) =>
+											field.onChange(selected?.value ?? PostStatus.DRAFT)
+										}
+										isSearchable={false}
+										placeholder=""
+										styles={selectStyles as StylesConfig<StatusOption, false>}
+									/>
+								)}
+							/>
 						</InputWrapper>
 						<InputWrapper label="Tags">
 							<Controller

@@ -4,7 +4,8 @@ import { hasSession } from "@/lib/backend/helper";
 import { getPosts } from "@/lib/backend/query/postQuery";
 
 export default async function Page() {
-	const [posts, loggedIn] = await Promise.all([getPosts(), hasSession()]);
+	const loggedIn = await hasSession();
+	const posts = await getPosts(loggedIn);
 	return (
 		<BlogFrame>
 			<PostList posts={posts} loggedIn={loggedIn} />
