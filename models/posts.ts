@@ -36,19 +36,25 @@ const postsSchema = new Schema(
 		tags: {
 			type: [String],
 			required: false,
+			index: true
 		},
 		categories: {
 			type: [String],
 			required: false,
+			index: true
 		},
 		status: {
 			type: String,
 			enum: [PostStatus.DRAFT, PostStatus.PUBLISHED],
 			default: PostStatus.DRAFT,
+			index: true
 		}
 	},
 	{ timestamps: true, versionKey: false }
 );
+
+postsSchema.index({ status: 1, createdAt: -1 });
+postsSchema.index({ slug: 1 }, { unique: true, sparse: true });
 
 const Posts =
 	mongoose.models.Posts<PostsType> ||
