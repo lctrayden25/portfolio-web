@@ -7,7 +7,9 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import { savePost } from "@/lib/backend/mutation/postActions";
 import { blogsLink, blogsPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
+import { AiOutlineArrowLeft } from "react-icons/ai";
 import { Controller, useForm } from "react-hook-form";
 import Select, { type StylesConfig } from "react-select";
 
@@ -122,6 +124,13 @@ export default function PostEditor({
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[42rem]">
+					<Link
+						href={blogsLink.href}
+						className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
+					>
+						<AiOutlineArrowLeft size={16} aria-hidden />
+						Back
+					</Link>
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">Writing</p>
 					<h2 className="py-4 text-zinc-100">{post ? "Edit post" : "New post"}</h2>
 					<form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-8">

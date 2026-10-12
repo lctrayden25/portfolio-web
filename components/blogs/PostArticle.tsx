@@ -1,5 +1,8 @@
 import MarkdownBody from "@/components/blogs/MarkdownBody";
+import { blogsLink } from "@/lib/frontend/helper/navbarLinks";
 import { PostArticle as Post } from "@/lib/backend/query/postQuery";
+import Link from "next/link";
+import { AiOutlineArrowLeft } from "react-icons/ai";
 
 function postDate(value: string) {
 	const date = new Date(value);
@@ -16,6 +19,13 @@ export default function PostArticle({ post }: { post: Post }) {
 	const date = postDate(post.createdAt);
 	return (
 		<article className="mx-auto max-w-[42rem]">
+			<Link
+				href={blogsLink.href}
+				className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
+			>
+				<AiOutlineArrowLeft size={16} aria-hidden />
+				Back
+			</Link>
 			{date ? (
 				<time
 					dateTime={post.createdAt}

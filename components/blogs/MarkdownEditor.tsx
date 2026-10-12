@@ -4,7 +4,7 @@ import MarkdownBody from "@/components/blogs/MarkdownBody";
 import { useRef, useState } from "react";
 
 const fieldClass =
-	"dark-field min-h-80 w-full resize-y rounded-none border-0 bg-transparent p-4 font-mono text-sm leading-6 text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500";
+	"dark-field min-h-[400px] w-full resize-y rounded-none border-0 bg-transparent p-4 font-mono text-sm leading-6 text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500";
 
 const modeClass =
 	"rounded-none bg-transparent bg-none p-0 text-xs uppercase tracking-[0.18em] shadow-none";
