@@ -67,17 +67,24 @@ export default function PostList({
 										/>
 									) : null}
 								</div>
-								<Link href={`/portfolio/blogs/${post.slug}`} className="mt-3 block">
-									<h3 className="text-2xl text-zinc-100">{post.title}</h3>
+								<Link
+									href={`/portfolio/blogs/${post.slug}`}
+									className="group mt-3 block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-2 focus-visible:translate-x-2 motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+								>
+									<h3 className="text-2xl text-zinc-100 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#8b7cff] group-focus-visible:text-[#8b7cff] motion-reduce:transition-none">
+										{post.title}
+									</h3>
+									{post.excerpt ? (
+										<p className="mt-3 max-w-xl text-zinc-400 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-zinc-200 group-focus-visible:text-zinc-200 motion-reduce:transition-none">
+											{post.excerpt}
+										</p>
+									) : null}
+									{post.tags.length > 0 ? (
+										<p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#8b7cff]">
+											{post.tags.join(" · ")}
+										</p>
+									) : null}
 								</Link>
-								{post.excerpt ? (
-									<p className="mt-3 max-w-xl text-zinc-400">{post.excerpt}</p>
-								) : null}
-								{post.tags.length > 0 ? (
-									<p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#8b7cff]">
-										{post.tags.join(" · ")}
-									</p>
-								) : null}
 							</li>
 						);
 					})}
