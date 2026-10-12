@@ -18,6 +18,10 @@ const postsSchema = new Schema(
 			type: String,
 			required: true,
 		},
+		slug: {
+			type: String,
+			required: false,
+		},
 		tags: {
 			type: [String],
 			required: false,

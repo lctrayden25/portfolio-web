@@ -26,5 +26,9 @@ export const proxy = async (req: NextRequest) => {
 };
 
 export const config = {
-	matcher: ["/portfolio/dashboard/:path*"],
+	matcher: [
+		"/portfolio/dashboard/:path*",
+		"/portfolio/blogs/edit",
+		"/portfolio/blogs/edit/:path*",
+	],
 };
