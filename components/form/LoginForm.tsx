@@ -98,7 +98,7 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 				links={loginPageLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
-				<div className="mx-auto max-w-[720px]">
+				<div className="mx-auto max-w-[50rem]">
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>

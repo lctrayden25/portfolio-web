@@ -139,7 +139,7 @@ export default function PostEditor({
 				links={blogsPageLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
-				<div className="mx-auto max-w-[42rem]">
+				<div className="mx-auto max-w-[50rem]">
 					<Link
 						href={blogsLink.href}
 						className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"

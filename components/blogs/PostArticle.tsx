@@ -18,7 +18,7 @@ function postDate(value: string) {
 export default function PostArticle({ post }: { post: Post }) {
 	const date = postDate(post.createdAt);
 	return (
-		<article className="mx-auto min-w-0 max-w-[42rem] overflow-x-clip">
+		<article className="mx-auto min-w-0 max-w-[50rem] overflow-x-clip">
 			<Link
 				href={blogsLink.href}
 				className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"

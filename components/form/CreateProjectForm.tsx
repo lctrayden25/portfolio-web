@@ -326,7 +326,7 @@ const CreateProjectForm = ({
 				links={createProjectLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
-				<div className="mx-auto min-w-0 max-w-[720px] overflow-x-clip">
+				<div className="mx-auto min-w-0 max-w-[50rem] overflow-x-clip">
 					<Link
 						href={dashboardLink.href}
 						className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
