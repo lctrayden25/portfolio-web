@@ -1,5 +1,5 @@
-import MarkdownBody from "@/components/portfolio/MarkdownBody";
-import { PostArticle as Post } from "@/lib/backend/postQuery";
+import MarkdownBody from "@/components/blogs/MarkdownBody";
+import { PostArticle as Post } from "@/lib/backend/query/postQuery";
 
 function postDate(value: string) {
 	const date = new Date(value);

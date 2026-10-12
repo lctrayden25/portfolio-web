@@ -1,6 +1,6 @@
 "use client";
 
-import MarkdownBody from "@/components/portfolio/MarkdownBody";
+import MarkdownBody from "@/components/blogs/MarkdownBody";
 import { useRef, useState } from "react";
 
 const fieldClass =

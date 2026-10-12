@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import PostEditor from "@/components/portfolio/PostEditor";
-import { getPost } from "@/lib/backend/postQuery";
-import { listTagNames } from "@/lib/backend/tagQuery";
+import PostEditor from "@/components/blogs/PostEditor";
+import { getPost } from "@/lib/backend/query/postQuery";
+import { listTagNames } from "@/lib/backend/query/tagQuery";
 
 export default async function EditPostPage({
 	params,

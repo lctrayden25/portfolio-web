@@ -1,5 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
-import { refreshProjects } from "@/lib/backend/projectQuery";
+import { refreshProjects } from "@/lib/backend/query/projectQuery";
 import { ProjectStatus } from "@/lib/backend/type/enum";
 import Projects from "@/models/projects";
 import { NextRequest, NextResponse } from "next/server";
@@ -7,8 +7,8 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 export const DELETE = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
-    const params = await props.params;
-    try {
+	const params = await props.params;
+	try {
 		await dbConnect();
 		const listing = await Projects.findById({ _id: params?.id });
 		if (!listing)
@@ -27,8 +27,8 @@ export const DELETE = async (req: NextRequest, props: { params: Promise<{ id: st
 };
 
 export const GET = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
-    const params = await props.params;
-    try {
+	const params = await props.params;
+	try {
 		const listing = await Projects.findById({ _id: params?.id });
 		return new NextResponse(JSON.stringify(listing), { status: 200 });
 	} catch (error) {
@@ -37,8 +37,8 @@ export const GET = async (req: NextRequest, props: { params: Promise<{ id: strin
 };
 
 export const POST = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
-    const params = await props.params;
-    try {
+	const params = await props.params;
+	try {
 		const { id } = params ?? {};
 		if (!id)
 			return new NextResponse(JSON.stringify({ error: `ID ${id} not found` }), {

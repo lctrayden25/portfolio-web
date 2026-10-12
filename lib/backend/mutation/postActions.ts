@@ -1,8 +1,8 @@
 "use server";
 
 import { sessionAdminId, text } from "@/lib/backend/helper";
-import { refreshPosts, slugify } from "@/lib/backend/postQuery";
-import { listTagNames } from "@/lib/backend/tagQuery";
+import { refreshPosts, slugify } from "@/lib/backend/query/postQuery";
+import { listTagNames } from "@/lib/backend/query/tagQuery";
 import dbConnect from "@/lib/backend/dbConnect";
 import Admins from "@/models/admins";
 import Posts from "@/models/posts";

@@ -4,8 +4,8 @@ import PortfolioStage from "@/components/portfolio/PortfolioStage";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import { hasSession } from "@/lib/backend/helper";
-import { getPublishedProjects } from "@/lib/backend/projectQuery";
-import { getPublicProfile } from "@/lib/backend/publicProfileQuery";
+import { getPublishedProjects } from "@/lib/backend/query/projectQuery";
+import { getPublicProfile } from "@/lib/backend/query/publicProfileQuery";
 
 export default async function Portfolio() {
 	const projects = await getPublishedProjects();

@@ -1,7 +1,7 @@
-import BlogFrame from "@/components/portfolio/BlogFrame";
-import PostList from "@/components/portfolio/PostList";
+import BlogFrame from "@/components/blogs/BlogFrame";
+import PostList from "@/components/blogs/PostList";
 import { hasSession } from "@/lib/backend/helper";
-import { getPosts } from "@/lib/backend/postQuery";
+import { getPosts } from "@/lib/backend/query/postQuery";
 
 export default async function Page() {
 	const [posts, loggedIn] = await Promise.all([getPosts(), hasSession()]);

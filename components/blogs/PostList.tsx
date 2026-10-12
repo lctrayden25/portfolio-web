@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PostSummary } from "@/lib/backend/postQuery";
+import { PostSummary } from "@/lib/backend/query/postQuery";
 
 function postDate(value: string) {
 	const date = new Date(value);

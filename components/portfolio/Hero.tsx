@@ -1,6 +1,6 @@
 import { socialLink } from "@/components/layout/social";
 import HeroStage from "@/components/portfolio/HeroStage";
-import { PublicProfile } from "@/lib/backend/publicProfileQuery";
+import { PublicProfile } from "@/lib/backend/query/publicProfileQuery";
 
 export default function Hero({ publicProfile }: { publicProfile: PublicProfile }) {
 	return (

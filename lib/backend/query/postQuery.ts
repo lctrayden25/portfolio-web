@@ -1,7 +1,7 @@
 import { revalidateTag, unstable_cache } from "next/cache";
 import dbConnect from "@/lib/backend/dbConnect";
 import Posts from "@/models/posts";
-import { stamp, text } from "./helper";
+import { stamp, text } from "../helper";
 
 export type PostSummary = {
 	slug: string;

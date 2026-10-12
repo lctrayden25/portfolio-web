@@ -1,10 +1,10 @@
 "use client";
 
 import FieldInput from "@/components/form/FieldInput";
-import MarkdownEditor from "@/components/portfolio/MarkdownEditor";
+import MarkdownEditor from "@/components/blogs/MarkdownEditor";
 import InputWrapper from "@/components/form/InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
-import { savePost } from "@/lib/backend/postActions";
+import { savePost } from "@/lib/backend/mutation/postActions";
 import { blogsLink, blogsPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

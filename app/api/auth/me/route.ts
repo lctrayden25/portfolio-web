@@ -1,6 +1,6 @@
 import dbConnect from "@/lib/backend/dbConnect";
 import { ACCOUNT_DATA_LIMIT, imageField, sessionAdminId, textField, unauthorized } from "@/lib/backend/helper";
-import { refreshPublicProfile } from "@/lib/backend/publicProfileQuery";
+import { refreshPublicProfile } from "@/lib/backend/query/publicProfileQuery";
 import Admins from "@/models/admins";
 import { NextRequest, NextResponse } from "next/server";
 

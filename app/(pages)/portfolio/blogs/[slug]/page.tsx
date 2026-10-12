@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import BlogFrame from "@/components/portfolio/BlogFrame";
-import PostArticle from "@/components/portfolio/PostArticle";
-import { getPost } from "@/lib/backend/postQuery";
+import BlogFrame from "@/components/blogs/BlogFrame";
+import PostArticle from "@/components/blogs/PostArticle";
+import { getPost } from "@/lib/backend/query/postQuery";
 
 export async function generateMetadata({
 	params,

@@ -1,4 +1,4 @@
-import { getDashboardProjects } from "@/lib/backend/projectQuery";
+import { getDashboardProjects } from "@/lib/backend/query/projectQuery";
 import DashboardPageClient, {
 	type DashboardProject,
 } from "./page-client";
