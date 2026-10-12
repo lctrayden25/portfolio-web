@@ -1,6 +1,7 @@
 "use client";
 
-import FieldInput, { FieldTextarea } from "@/components/form/FieldInput";
+import MarkdownEditor from "@/components/blogs/MarkdownEditor";
+import FieldInput from "@/components/form/FieldInput";
 // import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -58,12 +59,47 @@ const selectStyles = {
 		...baseStyles,
 		color: "#71717a",
 	}),
+	multiValue: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		backgroundColor: "#27272a",
+		borderRadius: 0,
+	}),
+	multiValueLabel: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#f4f4f5",
+	}),
+	multiValueRemove: (baseStyles: Record<string, unknown>) => ({
+		...baseStyles,
+		color: "#a1a1aa",
+	}),
 	indicatorSeparator: () => ({ display: "none" }),
 	dropdownIndicator: (baseStyles: Record<string, unknown>) => ({
 		...baseStyles,
 		color: "#a1a1aa",
 	}),
 };
+
+type TagOption = { value: string; label: string };
+
+function tagNames(value: unknown) {
+	const source = Array.isArray(value)
+		? value
+		: typeof value === "string"
+			? value.split("\n")
+			: [];
+	const names: string[] = [];
+	for (const item of source) {
+		if (typeof item !== "string") continue;
+		const name = item.trim();
+		if (!name || names.includes(name)) continue;
+		names.push(name);
+	}
+	return names;
+}
+
+function storedTags(value: unknown) {
+	return tagNames(value).join("\n");
+}
 
 type ProjectInput = {
 	name?: string;
@@ -77,7 +113,13 @@ type ProjectInput = {
 };
 
 
-const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
+const CreateProjectForm = ({
+	isUpdate,
+	tagOptions,
+}: {
+	isUpdate?: boolean;
+	tagOptions: string[];
+}) => {
 	const router = useRouter();
 	// const { domain } = useApiDomain();
 	const params = useParams();
@@ -209,7 +251,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 					headers: {
 						"Content-type": "application/json",
 					},
-					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
+					body: JSON.stringify({
+						...data,
+						imageSrc: imageUrl,
+						tags: storedTags(data?.tags),
+					}),
 				});
 				const resData = await res?.json();
 				if (!resData?.errors) {
@@ -233,7 +279,11 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 						"Content-type": "application/json",
 					},
 					cache: "no-store",
-					body: JSON.stringify({ ...data, imageSrc: imageUrl }),
+					body: JSON.stringify({
+						...data,
+						imageSrc: imageUrl,
+						tags: storedTags(data?.tags),
+					}),
 				});
 				const resData = await res?.json();
 				if (resData) {
@@ -261,7 +311,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 		return {
 			name,
 			imageSrc,
-			tags,
+			tags: tagNames(tags),
 			descriptions,
 			status,
 			developedIn,
@@ -423,18 +473,47 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							</InputWrapper>
 
 							<InputWrapper label="Tags">
-								<FieldTextarea
-									{...register("tags")}
-									className="w-full rounded-none border border-zinc-800 bg-[#0e1016] p-3 text-zinc-100 outline-none focus:border-[#8b7cff]"
-									rows={5}
+								<Controller
+									control={control}
+									name="tags"
+									render={({ field }) => {
+										const selected = tagNames(field.value);
+										const choices = [...tagOptions];
+										for (const name of selected) {
+											if (!choices.includes(name)) choices.push(name);
+										}
+										const options: TagOption[] = choices.map((name) => ({
+											value: name,
+											label: name,
+										}));
+										return (
+											<Select
+												isMulti
+												options={options}
+												value={options.filter((option) =>
+													selected.includes(option.value)
+												)}
+												onChange={(next: readonly TagOption[]) =>
+													field.onChange(next.map((option) => option.value))
+												}
+												placeholder=""
+												styles={selectStyles}
+											/>
+										);
+									}}
 								/>
 							</InputWrapper>
 
 							<InputWrapper label="Descriptions">
-								<FieldTextarea
-									{...register("descriptions")}
-									className="w-full rounded-none border border-zinc-800 bg-[#0e1016] p-3 text-zinc-100 outline-none focus:border-[#8b7cff]"
-									rows={5}
+								<Controller
+									control={control}
+									name="descriptions"
+									render={({ field }) => (
+										<MarkdownEditor
+											value={typeof field.value === "string" ? field.value : ""}
+											onChange={field.onChange}
+										/>
+									)}
 								/>
 							</InputWrapper>
 

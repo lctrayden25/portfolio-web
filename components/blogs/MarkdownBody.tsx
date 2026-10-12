@@ -1,8 +1,14 @@
 import ReactMarkdown from "react-markdown";
 
-export default function MarkdownBody({ content }: { content: string }) {
+export default function MarkdownBody({
+	content,
+	className = "min-w-0 space-y-6 text-lg leading-8 text-zinc-300",
+}: {
+	content: string;
+	className?: string;
+}) {
 	return (
-		<div className="min-w-0 space-y-6 text-lg leading-8 text-zinc-300">
+		<div className={className}>
 			<ReactMarkdown
 				components={{
 					h1: ({ children }) => (

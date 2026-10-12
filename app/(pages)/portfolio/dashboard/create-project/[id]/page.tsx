@@ -1,8 +1,7 @@
-"use client";
 import CreateProjectForm from "@/components/form/CreateProjectForm";
-import React from "react";
-const UpdateProject = () => {
-	return <CreateProjectForm isUpdate={true} />;
-};
+import { listTagNames } from "@/lib/backend/query/tagQuery";
 
-export default UpdateProject;
+export default async function UpdateProject() {
+	const tagOptions = await listTagNames();
+	return <CreateProjectForm isUpdate tagOptions={tagOptions} />;
+}

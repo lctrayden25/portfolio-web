@@ -1,9 +1,7 @@
-"use client";
 import CreateProjectForm from "@/components/form/CreateProjectForm";
-import React from "react";
+import { listTagNames } from "@/lib/backend/query/tagQuery";
 
-const CreateProject = () => {
-	return <CreateProjectForm />;
-};
-
-export default CreateProject;
+export default async function CreateProject() {
+	const tagOptions = await listTagNames();
+	return <CreateProjectForm tagOptions={tagOptions} />;
+}

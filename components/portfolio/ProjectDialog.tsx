@@ -1,5 +1,6 @@
 "use client";
 
+import MarkdownBody from "@/components/blogs/MarkdownBody";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -8,6 +9,19 @@ import {
 	splitLines,
 	type PublicProject,
 } from "../../lib/frontend/helper/publicProject";
+
+function descriptionMarkdown(value: string) {
+	if (
+		value.includes("\n\n") ||
+		/^([#>*-]|\d+\.)\s/m.test(value) ||
+		value.includes("```")
+	) {
+		return value;
+	}
+	const lines = splitLines(value);
+	if (lines.length <= 1) return value;
+	return lines.map((line) => `- ${line}`).join("\n");
+}
 
 type ProjectDialogProps = {
 	projects: PublicProject[];
@@ -141,11 +155,12 @@ export default function ProjectDialog({ projects }: ProjectDialogProps) {
 									</li>
 								))}
 							</ul>
-							<ul className="mt-6 list-disc space-y-3 pl-5 text-zinc-300">
-								{splitLines(rendered.descriptions).map((line, index) => (
-									<li key={`${index}-${line}`}>{line}</li>
-								))}
-							</ul>
+							<div className="mt-6">
+								<MarkdownBody
+									content={descriptionMarkdown(rendered.descriptions)}
+									className="min-w-0 space-y-4 text-base leading-7 text-zinc-300"
+								/>
+							</div>
 						</div>
 					</div>,
 					document.body
