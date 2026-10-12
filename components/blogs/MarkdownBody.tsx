@@ -2,7 +2,7 @@ import ReactMarkdown from "react-markdown";
 
 export default function MarkdownBody({ content }: { content: string }) {
 	return (
-		<div className="space-y-6 text-lg leading-8 text-zinc-300">
+		<div className="min-w-0 space-y-6 text-lg leading-8 text-zinc-300">
 			<ReactMarkdown
 				components={{
 					h1: ({ children }) => (
@@ -30,12 +30,19 @@ export default function MarkdownBody({ content }: { content: string }) {
 						<ol className="list-decimal space-y-2 pl-5">{children}</ol>
 					),
 					pre: ({ children }) => (
-						<pre className="overflow-x-auto border border-zinc-800 bg-[#0e1016] p-4 text-sm leading-6 text-zinc-100">
+						<pre className="max-w-full min-w-0 overflow-x-auto border border-zinc-800 bg-[#0e1016] p-4 text-sm leading-6 text-zinc-100">
 							{children}
 						</pre>
 					),
-					code: ({ children }) => (
-						<code className="font-mono text-[0.9em] text-[#c4b5fd]">{children}</code>
+					code: ({ className, children }) => (
+						<code
+							className={`${className ? "" : "break-words"} font-mono text-[0.9em] text-[#c4b5fd]`}
+						>
+							{children}
+						</code>
+					),
+					img: ({ src, alt }) => (
+						<img src={src} alt={alt ?? ""} className="max-w-full" />
 					),
 				}}
 			>

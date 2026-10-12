@@ -18,7 +18,7 @@ import {
 } from "@/lib/frontend/helper/navbarLinks";
 
 const fieldClass =
-	"dark-field rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
+	"dark-field w-full min-w-0 max-w-full rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
 
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
@@ -287,14 +287,14 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 	}, [formDefaultValues, isUpdate, loading, reset]);
 
 	return (
-		<div className="min-h-screen bg-[#07080d] text-zinc-100">
+		<div className="min-h-screen overflow-x-clip bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref={dashboardLink.href}
 				showLogout
 				links={createProjectLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">
-				<div className="mx-auto max-w-[720px]">
+				<div className="mx-auto min-w-0 max-w-[720px] overflow-x-clip">
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>
@@ -308,7 +308,7 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 							onSubmit={handleSubmit(
 								isUpdate ? onUpdateFormSubmit : onCreateFormSubmit
 							)}
-							className="mt-8 flex w-full flex-col gap-8"
+							className="mt-8 flex w-full min-w-0 flex-col gap-8"
 						>
 							<InputWrapper label="Status">
 								<Controller
@@ -351,13 +351,15 @@ const CreateProjectForm = ({ isUpdate }: { isUpdate?: boolean }) => {
 											/>
 										</div>
 									) : null}
-									<div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-										<FieldInput
-											type="file"
-											className={`${fieldClass} min-w-0 max-w-full file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300 sm:flex-1`}
-											{...register("imageSrc")}
-											onChange={handleImageUpload}
-										/>
+									<div className="flex w-full min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center">
+										<div className="w-full min-w-0 overflow-hidden sm:flex-1">
+											<FieldInput
+												type="file"
+												className={`${fieldClass} file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300`}
+												{...register("imageSrc")}
+												onChange={handleImageUpload}
+											/>
+										</div>
 										<button
 											type="button"
 											className={`${textButtonClass} uppercase text-red-400 hover:text-red-100`}
