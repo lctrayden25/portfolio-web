@@ -43,18 +43,17 @@ export default function PostList({
 						const date = postDate(post.createdAt);
 						return (
 							<li key={post.slug} className="py-8">
-								{date ? (
-									<time
-										dateTime={post.createdAt}
-										className="text-xs uppercase tracking-[0.18em] text-zinc-500"
-									>
-										{date}
-									</time>
-								) : null}
-								<div className="mt-3 flex items-baseline justify-between gap-6">
-									<Link href={`/portfolio/blogs/${post.slug}`}>
-										<h3 className="text-2xl text-zinc-100">{post.title}</h3>
-									</Link>
+								<div className="flex items-start justify-between gap-x-8 gap-y-3">
+									{date ? (
+										<time
+											dateTime={post.createdAt}
+											className="text-xs uppercase tracking-[0.18em] text-zinc-500"
+										>
+											{date}
+										</time>
+									) : (
+										<span />
+									)}
 									{loggedIn ? (
 										<DeletePostButton
 											slug={post.slug}
@@ -62,6 +61,9 @@ export default function PostList({
 										/>
 									) : null}
 								</div>
+								<Link href={`/portfolio/blogs/${post.slug}`} className="mt-3 block">
+									<h3 className="text-2xl text-zinc-100">{post.title}</h3>
+								</Link>
 								{post.excerpt ? (
 									<p className="mt-3 max-w-xl text-zinc-400">{post.excerpt}</p>
 								) : null}

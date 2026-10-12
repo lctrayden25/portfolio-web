@@ -167,8 +167,8 @@ export default function PostEditor({
 							/>
 						</InputWrapper>
 						{error ? <p className="text-sm text-zinc-400">{error}</p> : null}
-						<div className="flex items-center justify-between gap-6">
-							<button type="submit" disabled={pending} className={`${textButtonClass} text-[#8b7cff]`}>
+						<div className="flex min-w-0 items-start justify-between gap-x-6 gap-y-3">
+							<button type="submit" disabled={pending} className={`${textButtonClass} shrink-0 text-[#8b7cff]`}>
 								{pending ? "Saving" : "Save"}
 							</button>
 							{post ? <DeletePostButton slug={post.slug} /> : null}
