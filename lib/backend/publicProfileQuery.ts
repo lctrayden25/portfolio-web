@@ -53,6 +53,6 @@ export async function getPublicProfile() {
 	}
 }
 
-export function refreshPublicProfile() {
-	revalidateTag(PROFILE_TAG);
+export async function refreshPublicProfile() {
+	await revalidateTag(PROFILE_TAG, "page");
 }

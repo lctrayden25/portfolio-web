@@ -1,10 +1,10 @@
+import { hasSession } from "@/lib/backend/helper";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
-export const GET = async (req: NextRequest, res: NextResponse) => {
+export const GET = async (req: NextRequest) => {
 	try {
-		const getToken = (await cookies()).get("token");
-		if (getToken?.value && req.method === "GET") {
+		if (await hasSession() && req.method === "GET") {
 
 			(await cookies()).delete("token");
 			return new NextResponse(JSON.stringify({ message: "Logout already" }), {

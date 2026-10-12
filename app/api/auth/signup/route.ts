@@ -3,16 +3,15 @@ import bcrypt from "bcrypt";
 import Admins from "@/models/admins";
 import dbConnect from "@/lib/backend/dbConnect";
 
-export const POST = async (req: NextRequest, res: NextResponse) => {
+export const POST = async (req: NextRequest) => {
 	try {
-		await dbConnect();
-
 		const data = {
 			email: process.env.USER_EMAIL as string,
 			password: process.env.USER_PASSWORD as string,
 		};
 
 		const { email, password } = data ?? {};
+		await dbConnect();
 
 		const getAdmin = await Admins.findOne({ email });
 		if (getAdmin)

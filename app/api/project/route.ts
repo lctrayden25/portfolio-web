@@ -7,9 +7,10 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const GET = async (req: NextRequest) => {
 	try {
-		await dbConnect();
+
 		const { searchParams } = new URL(req?.url);
 		const statusParams = searchParams?.get("status");
+		await dbConnect();
 
 		const projectListing = await Projects.find(
 			statusParams ? { status: statusParams } : {}
@@ -22,7 +23,7 @@ export const GET = async (req: NextRequest) => {
 
 export const POST = async (req: NextRequest) => {
 	try {
-		await dbConnect();
+
 		const {
 			name,
 			imageSrc,
@@ -33,6 +34,8 @@ export const POST = async (req: NextRequest) => {
 			developedIn,
 			projectUrl,
 		} = await req?.json();
+
+		await dbConnect();
 
 		const addProject = await Projects.create({
 			name,

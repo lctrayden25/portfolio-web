@@ -3,12 +3,12 @@ import { hasSession } from "@/lib/backend/helper";
 import { notFoundLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import Link from "next/link";
 
-const NotFound = () => {
+const NotFound = async () => {
 	return (
 		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
 			<SiteHeader
 				brandHref={portfolioLink.href}
-				loggedIn={hasSession()}
+				loggedIn={await hasSession()}
 				links={notFoundLinks}
 			/>
 			<main className="px-5 py-16 md:py-24">

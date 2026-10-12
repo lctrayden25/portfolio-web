@@ -67,6 +67,6 @@ export async function getDashboardProjects() {
 	}
 }
 
-export function refreshProjects() {
-	revalidateTag(PROJECT_TAG);
+export async function refreshProjects() {
+	await revalidateTag(PROJECT_TAG, "page");
 }

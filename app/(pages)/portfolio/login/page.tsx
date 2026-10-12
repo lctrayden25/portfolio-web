@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 import LoginForm from "../../../../components/form/LoginForm";
+import { hasSession } from "@/lib/backend/helper";
 
 export default async function LoginPage() {
-	const hasToken = Boolean((await cookies()).get("token")?.value);
-	console.log({ hasToken })
-	return <LoginForm hasToken={hasToken} />;
+	return <LoginForm hasToken={await hasSession()} />;
 }
