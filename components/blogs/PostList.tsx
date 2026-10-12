@@ -56,15 +56,10 @@ export default function PostList({
 										<h3 className="text-2xl text-zinc-100">{post.title}</h3>
 									</Link>
 									{loggedIn ? (
-										<div className="flex shrink-0 items-center gap-5">
-											<Link
-												href={`/portfolio/blogs/edit/${post.slug}`}
-												className={editClass}
-											>
-												Edit
-											</Link>
-											<DeletePostButton slug={post.slug} />
-										</div>
+										<DeletePostButton
+											slug={post.slug}
+											editHref={`/portfolio/blogs/edit/${post.slug}`}
+										/>
 									) : null}
 								</div>
 								{post.excerpt ? (

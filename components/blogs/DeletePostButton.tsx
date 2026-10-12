@@ -2,12 +2,19 @@
 
 import { deletePost } from "@/lib/backend/mutation/postActions";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 
 const buttonClass =
 	"rounded-none bg-transparent bg-none p-0 text-xs uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
-export default function DeletePostButton({ slug }: { slug: string }) {
+export default function DeletePostButton({
+	slug,
+	editHref,
+}: {
+	slug: string;
+	editHref?: string;
+}) {
 	const router = useRouter();
 	const [confirming, setConfirming] = useState(false);
 	const [pending, setPending] = useState(false);
@@ -28,13 +35,23 @@ export default function DeletePostButton({ slug }: { slug: string }) {
 
 	if (!confirming) {
 		return (
-			<button
-				type="button"
-				className={`${buttonClass} text-red-400 hover:text-red-100`}
-				onClick={() => setConfirming(true)}
-			>
-				Delete
-			</button>
+			<div className="flex shrink-0 items-center gap-5">
+				{editHref ? (
+					<Link
+						href={editHref}
+						className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]"
+					>
+						Edit
+					</Link>
+				) : null}
+				<button
+					type="button"
+					className={`${buttonClass} text-red-400 hover:text-red-100`}
+					onClick={() => setConfirming(true)}
+				>
+					Delete
+				</button>
+			</div>
 		);
 	}
 
