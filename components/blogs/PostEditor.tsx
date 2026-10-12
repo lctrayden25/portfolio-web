@@ -2,6 +2,7 @@
 
 import FieldInput from "@/components/form/FieldInput";
 import MarkdownEditor from "@/components/blogs/MarkdownEditor";
+import DeletePostButton from "@/components/blogs/DeletePostButton";
 import InputWrapper from "@/components/form/InputWrapper";
 import SiteHeader from "@/components/layout/SiteHeader";
 import { savePost } from "@/lib/backend/mutation/postActions";
@@ -166,9 +167,12 @@ export default function PostEditor({
 							/>
 						</InputWrapper>
 						{error ? <p className="text-sm text-zinc-400">{error}</p> : null}
-						<button type="submit" disabled={pending} className={`${textButtonClass} self-start text-[#8b7cff]`}>
-							{pending ? "Saving" : "Save"}
-						</button>
+						<div className="flex items-center justify-between gap-6">
+							<button type="submit" disabled={pending} className={`${textButtonClass} text-[#8b7cff]`}>
+								{pending ? "Saving" : "Save"}
+							</button>
+							{post ? <DeletePostButton slug={post.slug} /> : null}
+						</div>
 					</form>
 				</div>
 			</main>

@@ -106,3 +106,25 @@ export async function savePost(draft: PostDraft) {
 		return { error: "Could not save the post." };
 	}
 }
+
+export async function deletePost(slug: string) {
+	const adminId = await sessionAdminId();
+	if (!adminId) return { error: "Sign in to delete a post." };
+
+	const target = slug.trim();
+	if (!target) return { error: "That post was not found." };
+
+	try {
+		await dbConnect();
+		const docs = await Posts.find().select("_id title slug").lean();
+		const current = docs.find((doc) => storedSlug(doc) === target);
+		if (!current) return { error: "That post was not found." };
+
+		await Posts.deleteOne({ _id: current._id });
+		await refreshPosts();
+		return {};
+	} catch (error) {
+		console.log(error);
+		return { error: "Could not delete the post." };
+	}
+}

@@ -1,3 +1,4 @@
+import DeletePostButton from "@/components/blogs/DeletePostButton";
 import Link from "next/link";
 import { PostSummary } from "@/lib/backend/query/postQuery";
 
@@ -55,12 +56,15 @@ export default function PostList({
 										<h3 className="text-2xl text-zinc-100">{post.title}</h3>
 									</Link>
 									{loggedIn ? (
-										<Link
-											href={`/portfolio/blogs/edit/${post.slug}`}
-											className={editClass}
-										>
-											Edit
-										</Link>
+										<div className="flex shrink-0 items-center gap-5">
+											<Link
+												href={`/portfolio/blogs/edit/${post.slug}`}
+												className={editClass}
+											>
+												Edit
+											</Link>
+											<DeletePostButton slug={post.slug} />
+										</div>
 									) : null}
 								</div>
 								{post.excerpt ? (
