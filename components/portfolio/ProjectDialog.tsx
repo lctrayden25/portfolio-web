@@ -146,7 +146,7 @@ export default function ProjectDialog({ projects }: ProjectDialogProps) {
 								</button>
 							</div>
 							<ul className="mt-6 flex flex-wrap gap-2">
-								{splitLines(rendered.tags).map((tag, index) => (
+								{rendered.tags.map((tag, index) => (
 									<li
 										key={`${index}-${tag}`}
 										className="text-sm tracking-wide text-zinc-400"

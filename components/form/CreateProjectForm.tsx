@@ -8,6 +8,7 @@ import { useParams, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
+import { AiOutlineArrowLeft } from "react-icons/ai";
 import Select from "react-select";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
 import dayjs from "dayjs";
@@ -17,6 +18,7 @@ import {
 	createProjectLinks,
 	dashboardLink,
 } from "@/lib/frontend/helper/navbarLinks";
+import { projectTagNames } from "@/lib/backend/helper/projectTags";
 
 const fieldClass =
 	"dark-field w-full min-w-0 max-w-full rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff] [color-scheme:dark]";
@@ -80,26 +82,6 @@ const selectStyles = {
 };
 
 type TagOption = { value: string; label: string };
-
-function tagNames(value: unknown) {
-	const source = Array.isArray(value)
-		? value
-		: typeof value === "string"
-			? value.split("\n")
-			: [];
-	const names: string[] = [];
-	for (const item of source) {
-		if (typeof item !== "string") continue;
-		const name = item.trim();
-		if (!name || names.includes(name)) continue;
-		names.push(name);
-	}
-	return names;
-}
-
-function storedTags(value: unknown) {
-	return tagNames(value).join("\n");
-}
 
 type ProjectInput = {
 	name?: string;
@@ -254,7 +236,7 @@ const CreateProjectForm = ({
 					body: JSON.stringify({
 						...data,
 						imageSrc: imageUrl,
-						tags: storedTags(data?.tags),
+						tags: projectTagNames(data?.tags),
 					}),
 				});
 				const resData = await res?.json();
@@ -282,7 +264,7 @@ const CreateProjectForm = ({
 					body: JSON.stringify({
 						...data,
 						imageSrc: imageUrl,
-						tags: storedTags(data?.tags),
+						tags: projectTagNames(data?.tags),
 					}),
 				});
 				const resData = await res?.json();
@@ -311,7 +293,7 @@ const CreateProjectForm = ({
 		return {
 			name,
 			imageSrc,
-			tags: tagNames(tags),
+			tags: projectTagNames(tags),
 			descriptions,
 			status,
 			developedIn,
@@ -345,6 +327,13 @@ const CreateProjectForm = ({
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto min-w-0 max-w-[720px] overflow-x-clip">
+					<Link
+						href={dashboardLink.href}
+						className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
+					>
+						<AiOutlineArrowLeft size={16} aria-hidden />
+						Back
+					</Link>
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>
@@ -400,9 +389,8 @@ const CreateProjectForm = ({
 												className="object-cover"
 											/>
 										</div>
-									) : null}
-									<div className="flex w-full min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center">
-										<div className="w-full min-w-0 overflow-hidden sm:flex-1">
+									) : (
+										<div className="w-full min-w-0 overflow-hidden">
 											<FieldInput
 												type="file"
 												className={`${fieldClass} file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300`}
@@ -410,15 +398,16 @@ const CreateProjectForm = ({
 												onChange={handleImageUpload}
 											/>
 										</div>
+									)}
+									{imageUrl ? (
 										<button
 											type="button"
-											className={`${textButtonClass} uppercase text-red-400 hover:text-red-100`}
+											className={`${textButtonClass} self-start uppercase text-red-400 hover:text-red-100`}
 											onClick={handleImageRemove}
-											disabled={!imageFile && !imageUrl}
 										>
 											Remove
 										</button>
-									</div>
+									) : null}
 									<InputWrapper label="Image URL">
 										<FieldInput
 											type="text"
@@ -477,7 +466,7 @@ const CreateProjectForm = ({
 									control={control}
 									name="tags"
 									render={({ field }) => {
-										const selected = tagNames(field.value);
+										const selected = projectTagNames(field.value);
 										const choices = [...tagOptions];
 										for (const name of selected) {
 											if (!choices.includes(name)) choices.push(name);
@@ -517,21 +506,13 @@ const CreateProjectForm = ({
 								/>
 							</InputWrapper>
 
-							<div className="flex items-center justify-between">
-								<button
-									type="submit"
-									className={`${textButtonClass} uppercase text-[#8b7cff]`}
-									disabled={progressPercent > 0 && progressPercent < 100}
-								>
-									<span className="uppercase">{isUpdate ? "Update" : "Create"}</span>
-								</button>
-								<Link
-									href="/portfolio/dashboard"
-									className="text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
-								>
-									Back
-								</Link>
-							</div>
+							<button
+								type="submit"
+								className={`${textButtonClass} self-start uppercase text-[#8b7cff]`}
+								disabled={progressPercent > 0 && progressPercent < 100}
+							>
+								<span className="uppercase">{isUpdate ? "Update" : "Create"}</span>
+							</button>
 						</form>
 					)}
 				</div>

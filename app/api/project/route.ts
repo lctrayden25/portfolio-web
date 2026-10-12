@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { projectTagNames } from "@/lib/backend/helper/projectTags";
 import { refreshProjects } from "@/lib/backend/query/projectQuery";
 import { ProjectStatus } from "@/lib/backend/type/enum";
 import Projects from "@/models/projects";
@@ -40,7 +41,7 @@ export const POST = async (req: NextRequest) => {
 		const addProject = await Projects.create({
 			name,
 			imageSrc: imageSrc ?? "",
-			tags,
+			tags: projectTagNames(tags),
 			descriptions,
 			developedAt,
 			status: status ?? ProjectStatus.Draft,

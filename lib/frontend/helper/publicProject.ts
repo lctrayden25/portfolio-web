@@ -1,8 +1,10 @@
+import { projectTagNames } from "@/lib/backend/helper/projectTags";
+
 export type PublicProject = {
 	_id: string;
 	name: string;
 	imageSrc: string;
-	tags: string;
+	tags: string[];
 	descriptions: string;
 };
 
@@ -21,7 +23,7 @@ export function toPublicProjects(data: unknown): PublicProject[] {
 				_id: record._id,
 				name: record.name,
 				imageSrc: typeof record.imageSrc === "string" ? record.imageSrc : "",
-				tags: typeof record.tags === "string" ? record.tags : "",
+				tags: projectTagNames(record.tags),
 				descriptions:
 					typeof record.descriptions === "string" ? record.descriptions : "",
 			},

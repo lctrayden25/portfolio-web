@@ -19,7 +19,7 @@ export type DashboardProject = {
 	descriptions: string | string[];
 	imageSrc: string;
 	name: string;
-	tags: string | string[];
+	tags: string[];
 	status?: ProjectStatus;
 	updatedAt: string;
 	_id: string;
