@@ -116,5 +116,5 @@ export async function getPost(slug: string, includeUnpublished = false): Promise
 }
 
 export async function refreshPosts() {
-	await revalidateTag(POST_TAG, "page");
+	await revalidateTag(POST_TAG, { expire: 0 });
 }

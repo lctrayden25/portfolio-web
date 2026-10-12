@@ -54,5 +54,5 @@ export async function getPublicProfile() {
 }
 
 export async function refreshPublicProfile() {
-	await revalidateTag(PROFILE_TAG, "page");
+	await revalidateTag(PROFILE_TAG, { expire: 0 });
 }
