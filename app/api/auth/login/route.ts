@@ -28,7 +28,7 @@ export const POST = async (req: NextRequest) => {
 
 		const token = await tokenSign(jwtSecret, rest?._id);
 
-		const setToken = cookies().set("token", token, {
+		const setToken = (await cookies()).set("token", token, {
 			maxAge: expiry,
 			sameSite: "strict",
 			httpOnly: process.env.NODE_ENV === "production",

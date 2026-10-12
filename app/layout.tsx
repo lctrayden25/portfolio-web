@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteEnter from "@/components/layout/SiteEnter";
 import { cn } from "@/lib/frontend/helper";
 import Image from "next/image";
+
 export const raleway = Raleway({ subsets: ['latin'], display: 'swap' });
 
 // const inter = Inter({ subsets: ["latin"] });

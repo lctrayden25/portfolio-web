@@ -1,19 +1,11 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { hasSession, unauthorized } from "@/lib/backend/helper";
 import Tags from "@/models/tags";
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
 const MAX_NAME_LENGTH = 80;
-
-function unauthorized() {
-	return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
-function hasSession() {
-	return Boolean(cookies().get("token")?.value);
-}
 
 function tagName(value: unknown) {
 	if (typeof value !== "string") return null;

@@ -6,11 +6,9 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-export const DELETE = async (
-	req: NextRequest,
-	{ params }: { params: { id: string } }
-) => {
-	try {
+export const DELETE = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
+    const params = await props.params;
+    try {
 		await dbConnect();
 		const listing = await Projects.findById({ _id: params?.id });
 		if (!listing)
@@ -28,11 +26,9 @@ export const DELETE = async (
 	}
 };
 
-export const GET = async (
-	req: NextRequest,
-	{ params }: { params: { id: string } }
-) => {
-	try {
+export const GET = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
+    const params = await props.params;
+    try {
 		const listing = await Projects.findById({ _id: params?.id });
 		return new NextResponse(JSON.stringify(listing), { status: 200 });
 	} catch (error) {
@@ -40,11 +36,9 @@ export const GET = async (
 	}
 };
 
-export const POST = async (
-	req: NextRequest,
-	{ params }: { params: { id: string } }
-) => {
-	try {
+export const POST = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
+    const params = await props.params;
+    try {
 		const { id } = params ?? {};
 		if (!id)
 			return new NextResponse(JSON.stringify({ error: `ID ${id} not found` }), {

@@ -3,18 +3,12 @@ import Tags from "@/models/tags";
 import { cookies } from "next/headers";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";
+import { hasSession, unauthorized } from "@/lib/backend/helper";
 
 export const dynamic = "force-dynamic";
 
 const MAX_NAME_LENGTH = 80;
 
-function unauthorized() {
-	return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-}
-
-function hasSession() {
-	return Boolean(cookies().get("token")?.value);
-}
 
 function tagName(value: unknown) {
 	if (typeof value !== "string") return null;
@@ -36,10 +30,8 @@ function duplicate(error: unknown) {
 	);
 }
 
-export async function PATCH(
-	req: NextRequest,
-	{ params }: { params: { id: string } }
-) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+	const params = await props.params;
 	if (!hasSession()) return unauthorized();
 	if (!mongoose.isValidObjectId(params.id)) return missing();
 
@@ -70,10 +62,8 @@ export async function PATCH(
 	}
 }
 
-export async function DELETE(
-	_req: NextRequest,
-	{ params }: { params: { id: string } }
-) {
+export async function DELETE(_req: NextRequest, props: { params: Promise<{ id: string }> }) {
+	const params = await props.params;
 	if (!hasSession()) return unauthorized();
 	if (!mongoose.isValidObjectId(params.id)) return missing();
 
