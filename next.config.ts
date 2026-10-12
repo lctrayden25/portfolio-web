@@ -1,5 +1,8 @@
+import { withBotId } from 'botid/next/config';
+import { NextConfig } from 'next';
+
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
 	images: {
 		minimumCacheTTL: 60 * 60 * 24,
 		remotePatterns: [
@@ -14,4 +17,4 @@ const nextConfig = {
 	},
 };
 
-module.exports = nextConfig;
+export default withBotId(nextConfig);

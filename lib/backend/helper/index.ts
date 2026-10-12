@@ -8,13 +8,13 @@ export function unauthorized() {
 }
 
 // check if there is a session
-export function hasSession() {
-    return Boolean(cookies().get("token")?.value);
+export async function hasSession() {
+    return Boolean((await cookies()).get("token")?.value);
 }
 
 // get session admin id from token
 export async function sessionAdminId() {
-    const token = cookies().get("token")?.value;
+    const token = (await cookies()).get("token")?.value;
     if (!token) return null;
 
     try {

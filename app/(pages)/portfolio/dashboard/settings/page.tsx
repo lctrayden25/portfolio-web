@@ -1,11 +1,13 @@
 import { listImages } from "@/lib/backend/firebaseStorage";
 import SettingsPageClient from "./page-client";
 
-export default async function SettingsPage({
-	searchParams,
-}: {
-	searchParams: { section?: string };
-}) {
+
+export default async function SettingsPage(
+	props: {
+		searchParams: Promise<{ section?: string }>;
+	}
+) {
+	const searchParams = await props.searchParams;
 	let files: { name: string; url: string }[] = [];
 	let nextPageToken: string | null = null;
 

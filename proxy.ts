@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { hasSession } from "./lib/backend/helper";
 
-export const middleware = async (req: NextRequest) => {
+export const proxy = async (req: NextRequest) => {
 	const response = NextResponse.next();
 
 	// Add security headers

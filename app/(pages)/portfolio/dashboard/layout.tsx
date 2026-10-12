@@ -3,8 +3,8 @@ import ReduxProvider from "@/provider/ReduxProvider";
 import { cookies } from "next/headers";
 import React from "react";
 
-const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
-	const hasToken = Boolean(cookies().get("token")?.value);
+const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
+	const hasToken = Boolean((await cookies()).get("token")?.value);
 
 	return (
 		<ReduxProvider>
