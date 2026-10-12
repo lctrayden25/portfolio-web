@@ -1,6 +1,4 @@
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { hasSession } from "./lib/backend/helper";
 
 export const proxy = async (req: NextRequest) => {
 	const response = NextResponse.next();
@@ -18,7 +16,7 @@ export const proxy = async (req: NextRequest) => {
 		"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';"
 	);
 
-	const token = hasSession();
+	const token = req.cookies.get("token")?.value;
 
 	if (!token) {
 		// Redirect to home page if user is not authenticated
