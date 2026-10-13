@@ -10,7 +10,21 @@ interface AdminsType extends DocumentResult<AdminsType> {
 	heading?: string;
 	subheading?: string;
 	description?: string;
-	image?: string;
+	contacts?: {
+		github?: {
+			link: string;
+			slug?: string;
+		};
+		linkedin?: {
+			link: string;
+			slug?: string;
+		};
+		contactEmail?: {
+			link: string;
+			slug?: string;
+		} | null;
+		image?: string;
+	}
 }
 
 const adminsSchema = new Schema(
@@ -44,10 +58,41 @@ const adminsSchema = new Schema(
 			type: String,
 			required: false,
 		},
-		// contact: {
-		// 	type: Object,
-		// 	required: false,
-		// },
+		contacts: {
+			github: {
+				link: {
+					type: String,
+					required: false,
+				},
+				slug: {
+					type: String,
+					required: false,
+					default: "github",
+				}
+			},
+			linkedin: {
+				link: {
+					type: String,
+					required: false,
+				},
+				slug: {
+					type: String,
+					required: false,
+					default: "linkedin",
+				}
+			},
+			contactEmail: {
+				link: {
+					type: String,
+					required: false,
+				},
+				slug: {
+					type: String,
+					required: false,
+					default: "contactEmail",
+				}
+			}
+		}
 	},
 	{ timestamps: true, versionKey: false }
 );

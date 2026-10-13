@@ -16,6 +16,9 @@ type AccountProfile = {
 	description: string;
 	jobTitle: string;
 	image: string;
+	github: string;
+	linkedin: string;
+	contactEmail: string;
 };
 
 const fieldClass =
@@ -45,6 +48,9 @@ const emptyProfile: AccountProfile = {
 	description: "",
 	image: "",
 	jobTitle: "",
+	github: "",
+	linkedin: "",
+	contactEmail: "",
 };
 
 const Account = () => {
@@ -90,6 +96,9 @@ const Account = () => {
 					description: data.description ?? "",
 					jobTitle: data.jobTitle ?? "",
 					image: data.image ?? "",
+					github: data.github ?? "",
+					linkedin: data.linkedin ?? "",
+					contactEmail: data.contactEmail ?? "",
 				};
 
 				resetProfile(next);
@@ -157,6 +166,9 @@ const Account = () => {
 						description: form.description,
 						image: form.image,
 						jobTitle: form.jobTitle,
+						github: form.github,
+						linkedin: form.linkedin,
+						contactEmail: form.contactEmail,
 					}),
 				});
 				const data = await res.json();
@@ -178,6 +190,9 @@ const Account = () => {
 					description: data.description ?? "",
 					image: data.image ?? "",
 					jobTitle: data.jobTitle ?? "",
+					github: data.github ?? "",
+					linkedin: data.linkedin ?? "",
+					contactEmail: data.contactEmail ?? "",
 				});
 				dispatch(loginSuccess({ ...currentUserRef.current, ...data }));
 				setProfileStatus({
@@ -344,6 +359,50 @@ const Account = () => {
 						) : null}
 					</div>
 				</InputWrapper>
+
+				<div className="border-t border-zinc-800 pt-8">
+					<h4 className="text-lg font-medium tracking-normal text-zinc-100">
+						Contact
+					</h4>
+					<p className="mt-2 text-sm text-zinc-400">
+						Public links and the email shown on the portfolio.
+					</p>
+					<div className="mt-6 flex flex-col gap-8">
+						<InputWrapper label="Github">
+							<FieldInput
+								type="text"
+								className={fieldClass}
+								maxLength={140}
+								placeholder="https://github.com/username"
+								{...registerProfile("github", {
+									onChange: clearProfileNotice,
+								})}
+							/>
+						</InputWrapper>
+						<InputWrapper label="Linkedin">
+							<FieldInput
+								type="text"
+								className={fieldClass}
+								maxLength={140}
+								placeholder="https://linkedin.com/in/username"
+								{...registerProfile("linkedin", {
+									onChange: clearProfileNotice,
+								})}
+							/>
+						</InputWrapper>
+						<InputWrapper label="Contact email">
+							<FieldInput
+								type="email"
+								className={fieldClass}
+								maxLength={140}
+								placeholder="hello@example.com"
+								{...registerProfile("contactEmail", {
+									onChange: clearProfileNotice,
+								})}
+							/>
+						</InputWrapper>
+					</div>
+				</div>
 
 				{profileStatus.notice ? (
 					<p

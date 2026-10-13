@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 async function readAdmin(id: string) {
 	await dbConnect();
 	const admin = await Admins.findById(id)
-		.select("email heading subheading description image jobTitle")
+		.select("email heading subheading description image jobTitle contacts")
 		.lean();
 	if (!admin || Array.isArray(admin)) return null;
 	return {
@@ -20,6 +20,9 @@ async function readAdmin(id: string) {
 		subheading: admin.subheading ?? "",
 		description: admin.description ?? "",
 		image: admin.image ?? "",
+		github: admin.contacts?.github ?? "",
+		linkedin: admin.contacts?.linkedin ?? "",
+		contactEmail: admin.contacts?.contactEmail ?? "",
 	};
 }
 
@@ -48,12 +51,21 @@ export async function PATCH(req: NextRequest) {
 		const description = textField(body?.description, ACCOUNT_DATA_LIMIT.description);
 		const image = imageField(body?.image);
 		const jobTitle = textField(body?.jobTitle, ACCOUNT_DATA_LIMIT.jobTitle);
+		const github = textField(body?.github, ACCOUNT_DATA_LIMIT.github);
+		const linkedin = textField(body?.linkedin, ACCOUNT_DATA_LIMIT.linkedin);
+		const contactEmail = textField(
+			body?.contactEmail,
+			ACCOUNT_DATA_LIMIT.contactEmail
+		);
 		if (
 			heading === null ||
 			subheading === null ||
 			description === null ||
 			image === null ||
-			jobTitle === null
+			jobTitle === null ||
+			github === null ||
+			linkedin === null ||
+			contactEmail === null
 		) {
 			return NextResponse.json(
 				{ error: "Check the profile fields and try again." },
@@ -64,10 +76,17 @@ export async function PATCH(req: NextRequest) {
 		await dbConnect();
 		const updated = await Admins.findByIdAndUpdate(
 			id,
-			{ heading, subheading, description, image, jobTitle },
+			{
+				heading,
+				subheading,
+				description,
+				image,
+				jobTitle,
+				contacts: { github, linkedin, contactEmail },
+			},
 			{ new: true }
 		)
-			.select("email heading subheading description image jobTitle")
+			.select("email heading subheading description image jobTitle contacts")
 			.lean();
 		if (!updated || Array.isArray(updated)) return unauthorized();
 
@@ -80,6 +99,9 @@ export async function PATCH(req: NextRequest) {
 			subheading: updated.subheading ?? "",
 			description: updated.description ?? "",
 			image: updated.image ?? "",
+			github: updated.contacts?.github ?? "",
+			linkedin: updated.contacts?.linkedin ?? "",
+			contactEmail: updated.contacts?.contactEmail ?? "",
 		});
 	} catch (error) {
 		console.log(error);

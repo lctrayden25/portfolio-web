@@ -44,6 +44,9 @@ export const ACCOUNT_DATA_LIMIT = {
     description: 600,
     image: 2000,
     jobTitle: 80,
+    github: 140,
+    linkedin: 140,
+    contactEmail: 140,
 } as const;
 
 export function textField(value: unknown, max: number) {
