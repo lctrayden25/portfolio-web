@@ -12,6 +12,7 @@ import {
 	settingsPageLinks,
 } from "@/lib/frontend/helper/navbarLinks";
 import { useState, type ReactNode } from "react";
+import Visitor from "@/components/settings/Visitor";
 
 type StorageFile = { name: string; url: string };
 
@@ -32,19 +33,24 @@ const SettingsPageClient = ({
 		label: string;
 		panel: ReactNode;
 	}[] = [
-		{ id: "account", label: "Account", panel: <Account /> },
-		{ id: "tags", label: "Tags", panel: <Tags /> },
-		{
-			id: "storage",
-			label: "Storage",
-			panel: (
-				<Storage
-					initialFiles={initialFiles}
-					initialPageToken={initialPageToken}
-				/>
-			),
-		},
-	];
+			{ id: "account", label: "Account", panel: <Account /> },
+			{ id: "tags", label: "Tags", panel: <Tags /> },
+			{
+				id: "storage",
+				label: "Storage",
+				panel: (
+					<Storage
+						initialFiles={initialFiles}
+						initialPageToken={initialPageToken}
+					/>
+				),
+			},
+			{
+				id: "visitor",
+				label: "Visitor",
+				panel: <Visitor />
+			}
+		];
 	const initial =
 		settingsSections.find((item) => item.id === initialSection)?.id ??
 		settingsSections[0].id;
