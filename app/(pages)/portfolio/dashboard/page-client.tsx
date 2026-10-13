@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Image from "next/image";
 import { ProjectStatus } from "@/utils/constant";
+import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
 import {
 	dashboardLink,
@@ -88,6 +89,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[1120px]">
+					<BackButton href={portfolioLink.href} />
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>

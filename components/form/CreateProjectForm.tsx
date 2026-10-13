@@ -8,11 +8,11 @@ import { useParams, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import Image from "next/image";
-import { AiOutlineArrowLeft } from "react-icons/ai";
 import Select from "react-select";
 import { ProjectStatus, projectStatus } from "@/utils/constant";
 import dayjs from "dayjs";
 import InputWrapper from "./InputWrapper";
+import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
 import {
 	createProjectLinks,
@@ -327,13 +327,7 @@ const CreateProjectForm = ({
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto min-w-0 max-w-[50rem] overflow-x-clip">
-					<Link
-						href={dashboardLink.href}
-						className="sticky top-20 z-10 mb-8 flex w-full items-center gap-2 bg-[#07080d] py-3 text-sm uppercase tracking-[0.18em] text-zinc-400 hover:text-zinc-100"
-					>
-						<AiOutlineArrowLeft size={16} aria-hidden />
-						Back
-					</Link>
+					<BackButton href={dashboardLink.href} />
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>

@@ -3,8 +3,10 @@
 import Account from "@/components/settings/Account";
 import Storage from "@/components/settings/Storage";
 import Tags from "@/components/settings/Tags";
+import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
 import {
+	dashboardLink,
 	portfolioLink,
 	settingsLink,
 	settingsPageLinks,
@@ -61,6 +63,7 @@ const SettingsPageClient = ({
 
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[1120px]">
+					<BackButton href={dashboardLink.href} />
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>

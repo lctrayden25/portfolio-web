@@ -16,6 +16,7 @@ import { FaRegEyeSlash } from "react-icons/fa";
 import { cn } from "@/lib/frontend/helper";
 import FieldInput from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
+import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
 import { loginLink, loginPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 
@@ -99,6 +100,7 @@ const LoginForm = ({ hasToken }: { hasToken: boolean }) => {
 			/>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[50rem]">
+					<BackButton href={portfolioLink.href} />
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Dashboard
 					</p>

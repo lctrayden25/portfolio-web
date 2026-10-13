@@ -1,7 +1,10 @@
 import DeletePostButton from "@/components/blogs/DeletePostButton";
+import BackButton from "@/components/layout/BackButton";
 import Link from "next/link";
 import { PostStatus } from "@/lib/backend/type/enum";
 import { PostSummary } from "@/lib/backend/query/postQuery";
+import { portfolioLink } from "@/lib/frontend/helper/navbarLinks";
+import { AiOutlinePlus } from "react-icons/ai";
 
 function postDate(value: string) {
 	const date = new Date(value);
@@ -14,7 +17,8 @@ function postDate(value: string) {
 	}).format(date);
 }
 
-const editClass = "text-xs uppercase tracking-[0.18em] text-[#8b7cff]";
+const newPostClass =
+	"inline-flex items-center gap-2 border border-[#8b7cff]/40 px-3 py-2 text-sm uppercase tracking-[0.18em] text-[#8b7cff] transition-colors duration-300 hover:border-[#8b7cff] hover:bg-[#8b7cff]/10 hover:text-[#c4b5fd]";
 
 export default function PostList({
 	posts,
@@ -25,16 +29,18 @@ export default function PostList({
 }) {
 	return (
 		<div className="mx-auto max-w-[1120px]">
-			<div className="flex items-end justify-between gap-6">
-				<div>
-					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">Writing</p>
-					<h2 className="py-4 text-zinc-100">Blogs</h2>
+			<BackButton href={portfolioLink.href} />
+			<div>
+				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">Writing</p>
+				<div className="flex items-center justify-between gap-6 py-4">
+					<h2 className="text-zinc-100">Blogs</h2>
+					{loggedIn ? (
+						<Link href="/portfolio/blogs/edit" className={newPostClass}>
+							<AiOutlinePlus size={14} aria-hidden />
+							New
+						</Link>
+					) : null}
 				</div>
-				{loggedIn ? (
-					<Link href="/portfolio/blogs/edit" className={editClass}>
-						New
-					</Link>
-				) : null}
 			</div>
 			{posts.length === 0 ? (
 				<p className="text-zinc-400">No posts yet.</p>
