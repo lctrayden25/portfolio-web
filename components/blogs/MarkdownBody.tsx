@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export default function MarkdownBody({
 	content,
@@ -10,6 +11,7 @@ export default function MarkdownBody({
 	return (
 		<div className={className}>
 			<ReactMarkdown
+				remarkPlugins={[remarkGfm]}
 				components={{
 					h1: ({ children }) => (
 						<h2 className="pt-4 text-3xl text-zinc-100">{children}</h2>
@@ -60,8 +62,30 @@ export default function MarkdownBody({
 						<img src={src} alt={alt ?? ""} className="max-w-full" />
 					),
 					blockquote: ({ children }) => (
-						<blockquote className="border-l-4 border-zinc-800 bg-[#0e1016] pl-4 text-zinc-100">{children}</blockquote>
+						<blockquote className="border-l-4 border-zinc-800 bg-[#0e1016] pl-4 text-zinc-100">
+							{children}
+						</blockquote>
 					),
+					table: ({ children }) => (
+						<div className="max-w-full min-w-0 overflow-x-auto">
+							<table className="w-full border-collapse text-left text-base leading-7 text-zinc-300">
+								{children}
+							</table>
+						</div>
+					),
+					thead: ({ children }) => (
+						<thead className="border-b border-zinc-700 text-zinc-100">
+							{children}
+						</thead>
+					),
+					tbody: ({ children }) => <tbody>{children}</tbody>,
+					tr: ({ children }) => (
+						<tr className="border-b border-zinc-800">{children}</tr>
+					),
+					th: ({ children }) => (
+						<th className="px-3 py-2 font-medium">{children}</th>
+					),
+					td: ({ children }) => <td className="px-3 py-2">{children}</td>,
 				}}
 			>
 				{content}
