@@ -6,17 +6,13 @@ const visitorsSchema = new Schema({
         required: true,
         unique: true
     },
-    isUsed: {
-        type: Boolean,
-        default: false
-    },
     usedAt: {
         type: Date,
         default: null
     },
     expiresAt: {
         type: Date,
-        default: Date.now() + 1000 * 60 * 60 * 24 * 2 // 2 days
+        default: () => new Date(Date.now() + 1000 * 60 * 60 * 24 * 2) // 2 days
     }
 }, {
     timestamps: true,
