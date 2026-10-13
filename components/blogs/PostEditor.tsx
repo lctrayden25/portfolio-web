@@ -82,6 +82,7 @@ type StatusOption = { value: PostStatus; label: string };
 const statusOptions: StatusOption[] = [
 	{ value: PostStatus.DRAFT, label: "Draft" },
 	{ value: PostStatus.PUBLISHED, label: "Published" },
+	{ value: PostStatus.PRIVATE, label: "Private" },
 ];
 
 type PostValues = {

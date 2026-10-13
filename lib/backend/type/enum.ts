@@ -6,6 +6,7 @@ export enum ProjectStatus {
 export enum PostStatus {
 	DRAFT = "draft",
 	PUBLISHED = "published",
+	PRIVATE = "private",
 }
 
 export function isPostStatus(value: unknown): value is PostStatus {

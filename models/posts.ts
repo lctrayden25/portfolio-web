@@ -45,7 +45,7 @@ const postsSchema = new Schema(
 		},
 		status: {
 			type: String,
-			enum: [PostStatus.DRAFT, PostStatus.PUBLISHED],
+			enum: [PostStatus.DRAFT, PostStatus.PUBLISHED, PostStatus.PRIVATE],
 			default: PostStatus.DRAFT,
 			index: true
 		}
