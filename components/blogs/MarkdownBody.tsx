@@ -20,6 +20,15 @@ export default function MarkdownBody({
 					h3: ({ children }) => (
 						<h3 className="pt-2 text-xl text-zinc-100">{children}</h3>
 					),
+					h4: ({ children }) => (
+						<h4 className="pt-2 text-lg text-zinc-100">{children}</h4>
+					),
+					h5: ({ children }) => (
+						<h5 className="pt-2 text-base text-zinc-100">{children}</h5>
+					),
+					h6: ({ children }) => (
+						<h6 className="pt-2 text-sm text-zinc-100">{children}</h6>
+					),
 					p: ({ children }) => <p>{children}</p>,
 					a: ({ href, children }) => (
 						<a
@@ -49,6 +58,9 @@ export default function MarkdownBody({
 					),
 					img: ({ src, alt }) => (
 						<img src={src} alt={alt ?? ""} className="max-w-full" />
+					),
+					blockquote: ({ children }) => (
+						<blockquote className="border-l-4 border-zinc-800 bg-[#0e1016] pl-4 text-zinc-100">{children}</blockquote>
 					),
 				}}
 			>
