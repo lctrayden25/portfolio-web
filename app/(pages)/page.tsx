@@ -1,6 +1,3 @@
-import dbConnect from "@/lib/backend/dbConnect";
-import Logs from "@/models/logs";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default function Index() {
