@@ -6,6 +6,34 @@ import Skills from "@/components/portfolio/Skills";
 import { hasSession } from "@/lib/backend/helper";
 import { getPublishedProjects } from "@/lib/backend/query/projectQuery";
 import { getPublicProfile } from "@/lib/backend/query/publicProfileQuery";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+	const profile = await getPublicProfile();
+	const title = profile.heading
+		? `${profile.heading} — ${profile.jobTitle || "Portfolio"}`
+		: "Portfolio";
+	const description =
+		profile.description ||
+		profile.subheading ||
+		"Software engineer portfolio of Rayden Li.";
+
+	return {
+		title,
+		description,
+		alternates: { canonical: "/portfolio" },
+		openGraph: {
+			title,
+			description,
+			url: "/portfolio",
+			type: "website",
+		},
+		twitter: {
+			title,
+			description,
+		},
+	};
+}
 
 export default async function Portfolio() {
 	const projects = await getPublishedProjects();

@@ -1,17 +1,55 @@
 import "./globals.css";
-import { Inter, Raleway } from "next/font/google";
+import { Raleway } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteEnter from "@/components/layout/SiteEnter";
 import { cn } from "@/lib/frontend/helper";
-import Image from "next/image";
+import { siteUrl } from "@/lib/frontend/helper/site";
+import type { Metadata, Viewport } from "next";
 
-export const raleway = Raleway({ subsets: ['latin'], display: 'swap' });
+export const raleway = Raleway({ subsets: ["latin"], display: "swap" });
 
-// const inter = Inter({ subsets: ["latin"] });
+const title = "Portfolio of Rayden Li";
+const description =
+	"Software engineer portfolio of Rayden Li — frontend and full-stack work with React, Next.js, and TypeScript.";
 
-export const metadata = {
-	title: "Portfolio of Rayden Li",
-	description: "Software Engineer",
+export const metadata: Metadata = {
+	metadataBase: new URL(siteUrl()),
+	title: {
+		default: title,
+		template: "%s | Rayden Li",
+	},
+	description,
+	applicationName: "Rayden Li Portfolio",
+	authors: [{ name: "Rayden Li" }],
+	creator: "Rayden Li",
+	openGraph: {
+		type: "website",
+		locale: "en_US",
+		url: "/",
+		siteName: title,
+		title,
+		description,
+	},
+	twitter: {
+		card: "summary_large_image",
+		title,
+		description,
+	},
+	icons: {
+		icon: [
+			{ url: "/favicon/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+			{ url: "/favicon/favicon.svg", type: "image/svg+xml" },
+		],
+		shortcut: "/favicon/favicon.ico",
+		apple: "/favicon/apple-touch-icon.png",
+	},
+	manifest: "/favicon/site.webmanifest",
+};
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	themeColor: "#07080d",
 };
 
 export default function RootLayout({
@@ -21,25 +59,6 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en" className="bg-[#07080d]">
-			<head>
-				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<meta name="theme-color" content="#07080d" />
-				<meta name="description" content="Rayden Li's Portfolio" />
-				<link
-					rel="icon"
-					type="image/png"
-					href="/favicon/favicon-96x96.png"
-					sizes="96x96"
-				/>
-				<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
-				<link rel="shortcut icon" href="/favicon/favicon.ico" />
-				<link
-					rel="apple-touch-icon"
-					sizes="180x180"
-					href="/favicon/apple-touch-icon.png"
-				/>
-				<link rel="manifest" href="/site.webmanifest" />
-			</head>
 			<body className={cn(raleway.className, "bg-[#07080d] text-zinc-100")}>
 				<SiteEnter />
 				{children}
