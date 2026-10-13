@@ -6,6 +6,15 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
+function contactLink(value: unknown) {
+	if (typeof value === "string") return value;
+	if (value && typeof value === "object" && "link" in value) {
+		const link = (value as { link?: unknown }).link;
+		return typeof link === "string" ? link : "";
+	}
+	return "";
+}
+
 async function readAdmin(id: string) {
 	await dbConnect();
 	const admin = await Admins.findById(id)
@@ -20,9 +29,9 @@ async function readAdmin(id: string) {
 		subheading: admin.subheading ?? "",
 		description: admin.description ?? "",
 		image: admin.image ?? "",
-		github: admin.contacts?.github ?? "",
-		linkedin: admin.contacts?.linkedin ?? "",
-		contactEmail: admin.contacts?.contactEmail ?? "",
+		github: contactLink(admin.contacts?.github),
+		linkedin: contactLink(admin.contacts?.linkedin),
+		contactEmail: contactLink(admin.contacts?.contactEmail),
 	};
 }
 
@@ -82,7 +91,11 @@ export async function PATCH(req: NextRequest) {
 				description,
 				image,
 				jobTitle,
-				contacts: { github, linkedin, contactEmail },
+				contacts: {
+					github: { link: github, slug: "github" },
+					linkedin: { link: linkedin, slug: "linkedin" },
+					contactEmail: { link: contactEmail, slug: "contactEmail" },
+				},
 			},
 			{ new: true }
 		)
@@ -99,9 +112,9 @@ export async function PATCH(req: NextRequest) {
 			subheading: updated.subheading ?? "",
 			description: updated.description ?? "",
 			image: updated.image ?? "",
-			github: updated.contacts?.github ?? "",
-			linkedin: updated.contacts?.linkedin ?? "",
-			contactEmail: updated.contacts?.contactEmail ?? "",
+			github: contactLink(updated.contacts?.github),
+			linkedin: contactLink(updated.contacts?.linkedin),
+			contactEmail: contactLink(updated.contacts?.contactEmail),
 		});
 	} catch (error) {
 		console.log(error);
