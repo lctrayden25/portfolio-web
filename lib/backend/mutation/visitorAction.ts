@@ -1,10 +1,10 @@
 "use server";
 
-import { randomUUID } from "crypto";
 import dbConnect from "../dbConnect";
 import Visitors from "@/models/visitors";
 import { stamp, text } from "../helper";
 import { refreshVisitorData } from "../query/visitorQuery";
+import { generateRandomToken, hashToken } from "@/lib/shared";
 export interface VisitorData {
     visitorToken: string;
     visitorUrl: string;
@@ -12,6 +12,7 @@ export interface VisitorData {
     usedAt: string | null;
     remarks: string | null;
 }
+
 
 function visitorOf(doc: {
     _id: unknown;
@@ -32,24 +33,27 @@ function visitorOf(doc: {
 }
 
 export async function generateVisitorTokenUrl(origin: string, remarks: string | null = null) {
-    const visitorToken = await randomUUID();
+
+    const visitorTokenPlain = generateRandomToken()
+    const visitorTokenHashed = hashToken(visitorTokenPlain);
+
     try {
         if (!origin) return { error: "Origin is required" }
 
         await dbConnect();
-        const visitorUrl = `${origin}/portfolio?visitorToken=${visitorToken}`;
+        const visitorUrl = `${origin}/portfolio?visitorToken=${visitorTokenPlain}`;
         const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString();
-        await Visitors.create({ visitorToken, visitorUrl, remarks, expiresAt });
+        await Visitors.create({ visitorToken: visitorTokenHashed, visitorUrl, remarks, expiresAt });
         await refreshVisitorData();
         return {
-            visitorToken,
+            visitorToken: visitorTokenPlain,
             visitorUrl,
             expiresAt,
             usedAt: null,
             remarks,
         } satisfies VisitorData;
     } catch (error) {
-        console.error({ error, visitorToken });
+        console.error({ error, visitorTokenPlain });
         return { error: "Failed to generate visitor token URL" };
     }
 }
@@ -61,7 +65,9 @@ export async function validateVisitorToken(visitorToken: string) {
         }
         await dbConnect();
 
-        const visitor = await Visitors.findOne({ visitorToken }).select("visitorUrl visitorToken expiresAt usedAt")
+        const visitorTokenHashed = hashToken(visitorToken);
+        const visitor = await Visitors.findOne({ visitorToken: visitorTokenHashed }).select("visitorUrl visitorToken expiresAt usedAt")
+
         if (!visitor) {
             return { error: "Visitor token is invalid", success: false as const };
         }
@@ -75,7 +81,7 @@ export async function validateVisitorToken(visitorToken: string) {
         if (visitorData?.expiresAt && new Date(visitorData.expiresAt) < new Date()) throw new Error("Visitor token has expired")
 
         const usedAt = new Date().toISOString();
-        await Visitors.updateOne({ visitorToken }, { $set: { usedAt } });
+        await Visitors.updateOne({ visitorToken: visitorTokenHashed }, { $set: { usedAt } });
 
         // Cookie must be set on the Route Handler's NextResponse, not here.
         await refreshVisitorData();
