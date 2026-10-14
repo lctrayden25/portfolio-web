@@ -87,7 +87,7 @@ const SettingsPageClient = ({
 					<div className="mt-12 flex flex-col gap-10 md:flex-row md:items-start md:gap-16">
 						<nav
 							aria-label="Settings"
-							className="flex shrink-0 gap-6 border-b border-zinc-800 pb-4 md:w-44 md:flex-col md:gap-1 md:border-b-0 md:border-r md:pb-0 md:pr-8"
+							className="flex shrink-0 gap-6 overflow-x-auto border-b border-zinc-800 pb-4 md:sticky md:top-36 md:z-10 md:w-44 md:flex-col md:gap-1 md:overflow-visible md:border-b-0 md:border-r md:pb-0 md:pr-8"
 						>
 							{settingsSections.map((item) => {
 								const current = section === item.id;
