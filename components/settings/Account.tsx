@@ -264,7 +264,7 @@ const Account = () => {
 	};
 
 	return (
-		<section className="min-w-0 max-w-xl flex-1">
+		<section className="min-w-0 max-w-3xl flex-1">
 			<h3 className="text-xl font-medium tracking-normal text-zinc-100">
 				Account
 			</h3>

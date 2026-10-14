@@ -77,6 +77,7 @@ export default function DeleteConfirmButton({
 	if (confirming) {
 		return (
 			<div
+				data-confirming=""
 				className={`flex flex-col gap-3 ${align === "end" ? "items-end" : "items-start"} ${className}`}
 			>
 				<p className={`${textSize} text-zinc-400`}>{message}</p>

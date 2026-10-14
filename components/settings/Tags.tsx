@@ -133,7 +133,7 @@ const Tags = () => {
 	}, []);
 
 	return (
-		<section className="min-w-0 max-w-xl flex-1">
+		<section className="min-w-0 max-w-3xl flex-1">
 			<h3 className="text-xl font-medium tracking-normal text-zinc-100">Tags</h3>
 			<p className="mt-3 text-zinc-400">Create a tag and save it.</p>
 			<form
@@ -164,7 +164,7 @@ const Tags = () => {
 					{tags.map((tag) => (
 						<li
 							key={tag.id}
-							className="border-b border-zinc-800 py-4 text-zinc-100"
+							className="group border-b border-zinc-800 py-4 text-zinc-100"
 						>
 							{editingId === tag.id ? (
 								<form
@@ -203,31 +203,42 @@ const Tags = () => {
 									</div>
 								</form>
 							) : (
-								<div className="flex flex-col items-start gap-3 sm:flex-row sm:items-baseline sm:justify-between">
-									<span className="break-all">{tag.name}</span>
-									<DeleteConfirmButton
-										message="Delete this tag?"
-										size="sm"
-										disabled={saving}
-										onBeginConfirm={() => {
-											setEditingId(null);
-											setRowError(null);
-										}}
-										idleActions={
-											<button
-												type="button"
-												onClick={() => {
-													setEditingId(tag.id);
-													setEditName(tag.name);
-													setRowError(null);
-												}}
-												className={`${textButtonClass} text-[#8b7cff]`}
-											>
-												Edit
-											</button>
-										}
-										onConfirm={() => onDelete(tag.id)}
-									/>
+								<div className="flex items-center justify-between gap-6">
+									<span className="min-w-0 break-all">{tag.name}</span>
+									<div
+										className={[
+											"shrink-0 transition-opacity duration-200",
+											// Touch: keep actions visible. Hover devices: reveal on row hover/focus.
+											"[@media(hover:hover)]:opacity-0",
+											"[@media(hover:hover)]:group-hover:opacity-100",
+											"[@media(hover:hover)]:group-focus-within:opacity-100",
+											"[@media(hover:hover)]:has-[[data-confirming]]:opacity-100",
+										].join(" ")}
+									>
+										<DeleteConfirmButton
+											message="Delete this tag?"
+											size="sm"
+											disabled={saving}
+											onBeginConfirm={() => {
+												setEditingId(null);
+												setRowError(null);
+											}}
+											idleActions={
+												<button
+													type="button"
+													onClick={() => {
+														setEditingId(tag.id);
+														setEditName(tag.name);
+														setRowError(null);
+													}}
+													className={`${textButtonClass} text-[#8b7cff]`}
+												>
+													Edit
+												</button>
+											}
+											onConfirm={() => onDelete(tag.id)}
+										/>
+									</div>
 								</div>
 							)}
 							{rowError && editingId === tag.id ? (
