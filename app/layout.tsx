@@ -58,7 +58,6 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode;
 }) {
-	console.log("dummy")
 	return (
 		<html lang="en" className="bg-[#07080d]">
 			<body className={cn(raleway.className, "bg-[#07080d] text-zinc-100")}>

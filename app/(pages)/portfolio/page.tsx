@@ -41,7 +41,6 @@ export default async function Portfolio({ searchParams }: { searchParams: Promis
 	const publicProfile = await getPublicProfile();
 	const loggedIn = await hasSession();
 	const isVisitor = await hasVisitorToken();
-	console.log({ isVisitor, loggedIn })
 
 	const { visitorToken } = await searchParams;
 
