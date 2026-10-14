@@ -28,6 +28,7 @@ export const sendEmail = async (fromEmail: string, toEmail: string, subject: str
             toEmail,
             subject,
             body: message,
+            messageId: info.messageId,
         });
 
         // return NextResponse.json({ ok: true, info });

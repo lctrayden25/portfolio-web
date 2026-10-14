@@ -6,6 +6,7 @@ const emailsSchema = new Schema(
         fromEmail: { type: String, required: true },
         toEmail: { type: String, required: true },
         body: { type: String, required: true },
+        messageId: { type: String },
     },
     {
         timestamps: {
