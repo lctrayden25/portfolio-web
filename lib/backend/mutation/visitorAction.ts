@@ -5,6 +5,7 @@ import Visitors from "@/models/visitors";
 import { stamp, text } from "../helper";
 import { refreshVisitorData } from "../query/visitorQuery";
 import { generateRandomToken, hashToken } from "@/lib/shared";
+import { redirect } from "next/navigation";
 export interface VisitorData {
     visitorToken: string;
     visitorUrl: string;
