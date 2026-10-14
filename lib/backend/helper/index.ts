@@ -25,6 +25,11 @@ export async function sessionAdminId() {
     }
 }
 
+export async function hasVisitorToken() {
+    const visitorToken = (await cookies()).get("visitorToken")?.value;
+    return Boolean(visitorToken);
+}
+
 // convert unknown to string
 export function text(value: unknown) {
     return typeof value === "string" ? value : "";

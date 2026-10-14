@@ -1,7 +1,6 @@
 import { listImages } from "@/lib/backend/firebaseStorage";
 import SettingsPageClient from "./page-client";
 
-
 export default async function SettingsPage(
 	props: {
 		searchParams: Promise<{ section?: string }>;

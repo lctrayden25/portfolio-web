@@ -1,10 +1,14 @@
 import { Schema, model, models } from "mongoose";
 
 const visitorsSchema = new Schema({
-    visitToken: {
+    visitorToken: {
         type: String,
         required: true,
         unique: true
+    },
+    visitorUrl: {
+        type: String,
+        required: true,
     },
     usedAt: {
         type: Date,
@@ -16,6 +20,7 @@ const visitorsSchema = new Schema({
     }
 }, {
     timestamps: true,
+    updatedAt: false
 });
 
 const Visitors = models.Visitors || model("Visitors", visitorsSchema);

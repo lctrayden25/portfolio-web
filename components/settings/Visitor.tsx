@@ -1,3 +1,5 @@
+"use client";
+import { generateVisitorTokenUrl, validateVisitorToken } from "@/lib/backend/mutation/visitorAction";
 import { AiOutlineLink } from "react-icons/ai";
 
 const actionClass =
@@ -5,9 +7,16 @@ const actionClass =
 
 const Visitor = () => {
 
-    const generateVisitorURL = () => {
-        console.log("generateVisitorURL");
+    const onGenerateVisitorURL = async () => {
+        if (!window.location.host) return;
+        const origin = window.location.origin;
+        await generateVisitorTokenUrl(origin);
     }
+
+    // const onValidateVisitorToken = async () => {
+    //     const result = await validateVisitorToken("6279aea0-ed9c-446a-a9eb-22e5e1ae89b7");
+    //     console.log({ result })
+    // }
 
     return (
         <section className="min-w-0 flex-1">
@@ -18,11 +27,17 @@ const Visitor = () => {
                 The visitor settings for projects page.
             </p>
             <div className="mt-8">
-                <button type="button" className={actionClass} onClick={generateVisitorURL}>
+                <button type="button" className={actionClass} onClick={onGenerateVisitorURL}>
                     <AiOutlineLink size={14} aria-hidden />
                     Generate visitor URL
                 </button>
             </div>
+            {/* <div className="mt-8">
+                <button type="button" className={actionClass} onClick={onValidateVisitorToken}>
+                    <AiOutlineLink size={14} aria-hidden />
+                    Validate visitor token
+                </button>
+            </div> */}
         </section>
     );
 };

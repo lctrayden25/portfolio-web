@@ -3,10 +3,10 @@
 import { sessionAdminId, text } from "@/lib/backend/helper";
 import { refreshPosts, slugify } from "@/lib/backend/query/postQuery";
 import { listTagNames } from "@/lib/backend/query/tagQuery";
-import dbConnect from "@/lib/backend/dbConnect";
 import Admins from "@/models/admins";
 import { isPostStatus, PostStatus } from "@/lib/backend/type/enum";
 import Posts from "@/models/posts";
+import dbConnect from "../dbConnect";
 
 const TITLE_LIMIT = 140;
 const CONTENT_LIMIT = 50000;

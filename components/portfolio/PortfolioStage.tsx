@@ -20,6 +20,7 @@ type PortfolioStageProps = {
 	projects: ReactNode;
 	footer: ReactNode;
 	loggedIn: boolean;
+	isVisitor: boolean
 };
 
 function readSection(): PortfolioSection {
@@ -42,6 +43,7 @@ export default function PortfolioStage({
 	projects,
 	footer,
 	loggedIn,
+	isVisitor
 }: PortfolioStageProps) {
 	const [section, setSection] = useState<PortfolioSection>("about");
 	const [leaving, setLeaving] = useState<PortfolioSection | null>(null);
@@ -179,15 +181,15 @@ export default function PortfolioStage({
 							return (
 								<div
 									key={key}
-								ref={(element) => {
-									if (!element) {
-										delete panelRefs.current[key];
-										return;
-									}
-									panelRefs.current[key] = element;
-									if (current) element.removeAttribute("inert");
-									else element.setAttribute("inert", "");
-								}}
+									ref={(element) => {
+										if (!element) {
+											delete panelRefs.current[key];
+											return;
+										}
+										panelRefs.current[key] = element;
+										if (current) element.removeAttribute("inert");
+										else element.setAttribute("inert", "");
+									}}
 									aria-hidden={!current}
 									className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${current
 										? "relative z-10 translate-y-0 opacity-100"
