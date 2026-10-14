@@ -1,5 +1,5 @@
+import { sendEmail } from "@/lib/backend/mutation/emailAction";
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 
 export async function POST(req: NextRequest) {
     const { fromEmail, toEmail, subject, message } = (await req.json()) ?? {};
@@ -18,27 +18,17 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-                user: process.env.GMAIL_SMTP_USER,
-                pass: process.env.GMAIL_SMTP_APP_PASSWORD,
-            },
+        const result = await sendEmail(fromEmail, toEmail, subject, message);
+
+        return NextResponse.json({
+            success: result,
+            error: result ? null : "Could not send message",
         });
-
-        const mailOptions = {
-            from: `"Rayden Li" <${process.env.GMAIL_SMTP_USER}>`,
-            to: toEmail,
-            subject: subjectText,
-            html: `${message}`,
-            replyTo: fromEmail,
-        };
-
-        const info = await transporter.sendMail(mailOptions);
-        console.log(info);
-        return NextResponse.json({ ok: true, info });
     } catch (error) {
         console.log(error);
-        return NextResponse.json({ error: "Could not send message" }, { status: 500 });
+        return NextResponse.json({
+            success: false,
+            error: error instanceof Error ? error.message : "Unknown error",
+        });
     }
 }
