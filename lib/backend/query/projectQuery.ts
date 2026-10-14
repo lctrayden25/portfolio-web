@@ -42,11 +42,11 @@ async function readProjects(status?: ProjectStatus): Promise<StoredProject[]> {
 
 const readPublished = unstable_cache(
 	() => readProjects(ProjectStatus.Published),
-	["published-projects"],
+	["projects-published"],
 	{ tags: [PROJECT_TAG] }
 );
 
-const readAll = unstable_cache(() => readProjects(), ["all-projects"], {
+const readAll = unstable_cache(() => readProjects(), ["projects-all"], {
 	tags: [PROJECT_TAG],
 });
 

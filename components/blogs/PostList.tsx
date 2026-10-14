@@ -65,6 +65,11 @@ export default function PostList({
 												Draft
 											</span>
 										) : null}
+										{loggedIn && post.status === PostStatus.PRIVATE ? (
+											<span className="text-xs uppercase tracking-[0.18em] text-zinc-500">
+												Private
+											</span>
+										) : null}
 									</div>
 									{loggedIn ? (
 										<DeletePostButton

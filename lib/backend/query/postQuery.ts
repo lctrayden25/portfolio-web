@@ -19,6 +19,7 @@ export type PostArticle = PostSummary & {
 };
 
 const POST_TAG = "posts";
+const POST_SELECT = "title content tags slug status createdAt";
 
 export function slugify(title: string) {
 	const slug = title
@@ -55,6 +56,10 @@ function excerptOf(content: string) {
 	return `${plain.slice(0, 157).trimEnd()}...`;
 }
 
+function statusQuery(includeUnpublished: boolean) {
+	return includeUnpublished ? {} : { status: PostStatus.PUBLISHED };
+}
+
 function articleOf(
 	doc: {
 		_id?: unknown;
@@ -79,17 +84,23 @@ function articleOf(
 	};
 }
 
-async function readPosts(): Promise<PostArticle[]> {
-	await dbConnect();
-	const docs = await Posts.find()
-		.select("title content tags slug status createdAt")
-		.sort({ createdAt: -1 })
-		.lean();
-
+function articlesFromDocs(
+	docs: {
+		_id?: unknown;
+		title?: unknown;
+		content?: unknown;
+		tags?: unknown;
+		slug?: unknown;
+		status?: unknown;
+		createdAt?: unknown;
+	}[]
+): PostArticle[] {
 	const seen = new Map<string, number>();
 	return docs.map((doc) => {
-		const title = text(doc.title);
-		const base = text(doc.slug) || slugify(title);
+		const stored = text(doc.slug);
+		if (stored) return articleOf(doc, stored);
+
+		const base = slugify(text(doc.title));
 		const count = seen.get(base) ?? 0;
 		seen.set(base, count + 1);
 		const slug = count === 0 ? base : `${base}-${String(doc._id).slice(-6)}`;
@@ -97,46 +108,72 @@ async function readPosts(): Promise<PostArticle[]> {
 	});
 }
 
-const readCachedPosts = unstable_cache(readPosts, ["posts"], {
+async function readPosts(includeUnpublished: boolean): Promise<PostArticle[]> {
+	await dbConnect();
+	const docs = await Posts.find(statusQuery(includeUnpublished))
+		.select(POST_SELECT)
+		.sort({ createdAt: -1 })
+		.lean();
+	return articlesFromDocs(docs);
+}
+
+const readCachedPublishedPosts = unstable_cache(
+	() => readPosts(false),
+	["posts-published"],
+	{ tags: [POST_TAG] }
+);
+
+const readCachedAllPosts = unstable_cache(() => readPosts(true), ["posts-all"], {
 	tags: [POST_TAG],
 });
 
-async function posts() {
+async function posts(includeUnpublished: boolean) {
 	try {
-		return await readCachedPosts();
+		return includeUnpublished
+			? await readCachedAllPosts()
+			: await readCachedPublishedPosts();
 	} catch (error) {
 		console.log(error);
 		return [];
 	}
 }
 
-async function readPostBySlug(slug: string): Promise<PostArticle | null> {
+async function readPostBySlug(
+	slug: string,
+	includeUnpublished: boolean
+): Promise<PostArticle | null> {
 	await dbConnect();
-	const doc = await Posts.findOne({ slug })
-		.select("title content tags slug status createdAt")
+	const doc = await Posts.findOne({ slug, ...statusQuery(includeUnpublished) })
+		.select(POST_SELECT)
 		.lean();
-	if (!doc || Array.isArray(doc)) return null;
-	return articleOf(doc, text(doc.slug) || slug);
+	if (doc && !Array.isArray(doc)) {
+		return articleOf(doc, text(doc.slug) || slug);
+	}
+
+	// Compat for posts that never stored a slug and used a derived URL.
+	const list = await posts(includeUnpublished);
+	return list.find((item) => item.slug === slug) ?? null;
 }
 
-function cachedPostBySlug(slug: string) {
-	return unstable_cache(() => readPostBySlug(slug), ["post-by-slug", slug], {
-		tags: [POST_TAG],
-	})();
+function cachedPostBySlug(slug: string, includeUnpublished: boolean) {
+	const scope = includeUnpublished ? "all" : "published";
+	return unstable_cache(
+		() => readPostBySlug(slug, includeUnpublished),
+		["post-by-slug", slug, scope],
+		{ tags: [POST_TAG] }
+	)();
 }
 
 export async function getPosts(includeUnpublished = false): Promise<PostSummary[]> {
-	const list = await posts();
-	return list
-		.filter((post) => includeUnpublished || post.status === PostStatus.PUBLISHED)
-		.map(({ slug, title, excerpt, tags, status, createdAt }) => ({
-			slug,
-			title,
-			excerpt,
-			tags,
-			status,
-			createdAt,
-		}));
+	const list = await posts(includeUnpublished);
+	return list.map(({ slug, title, excerpt, tags, status, createdAt }) => ({
+		slug,
+		title,
+		excerpt,
+		tags,
+		status,
+		createdAt,
+	}));
 }
 
 export const getPost = cache(async (
@@ -144,15 +181,7 @@ export const getPost = cache(async (
 	includeUnpublished = false
 ): Promise<PostArticle | null> => {
 	try {
-		let post = await cachedPostBySlug(slug);
-		if (!post) {
-			const list = await posts();
-			post = list.find((item) => item.slug === slug) ?? null;
-		}
-		if (!post || (!includeUnpublished && post.status !== PostStatus.PUBLISHED)) {
-			return null;
-		}
-		return post;
+		return await cachedPostBySlug(slug, includeUnpublished);
 	} catch (error) {
 		console.log(error);
 		return null;
