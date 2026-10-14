@@ -130,7 +130,7 @@ export default function ContactEmailTemplate({
             shown={shown}
             onClose={close}
             labelledBy="contact-email-title"
-            panelClassName="max-w-lg"
+            panelClassName="max-w-lg md:max-w-2xl"
         >
             <div className="flex items-start justify-between gap-6">
                 <div>
@@ -231,8 +231,11 @@ export default function ContactEmailTemplate({
 
                 {fieldError || notice ? (
                     <p
-                        className={`text-sm ${notice === "Message sent." ? "text-[#8b7cff]" : "text-zinc-400"
-                            }`}
+                        className={`text-sm ${
+                            notice === "Message sent."
+                                ? "text-[#8b7cff]"
+                                : "text-red-400"
+                        }`}
                     >
                         {fieldError || notice}
                     </p>
