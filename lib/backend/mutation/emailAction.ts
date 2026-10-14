@@ -6,6 +6,12 @@ export const sendEmail = async (fromEmail: string, toEmail: string, subject: str
     try {
         const transporter = nodemailer.createTransport({
             service: "gmail",
+            secure: true,
+            pool: true,
+            maxConnections: 1,
+            maxMessages: 10, // 10 emails per connection
+            rateLimit: 1, // 1 email per second
+            rateDelta: 1000, // 1 second
             auth: {
                 user: process.env.GMAIL_SMTP_USER,
                 pass: process.env.GMAIL_SMTP_APP_PASSWORD,
@@ -18,6 +24,7 @@ export const sendEmail = async (fromEmail: string, toEmail: string, subject: str
             subject: subject,
             html: `${message}`,
             replyTo: fromEmail,
+            maxRecipients: 1,
         };
 
         const info = await transporter.sendMail(mailOptions);
