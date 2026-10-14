@@ -5,6 +5,7 @@ import SiteEnter from "@/components/layout/SiteEnter";
 import { cn } from "@/lib/frontend/helper";
 import { siteUrl } from "@/lib/frontend/helper/site";
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next"
 
 export const raleway = Raleway({ subsets: ["latin"], display: "swap" });
 
@@ -63,6 +64,7 @@ export default function RootLayout({
 				<SiteEnter />
 				{children}
 				<SpeedInsights />
+				<Analytics />
 			</body>
 		</html>
 	);
