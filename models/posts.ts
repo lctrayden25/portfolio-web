@@ -13,6 +13,8 @@ interface PostsType extends DocumentResult<PostsType> {
 	tags?: string[];
 	categories?: string[];
 	status: PostStatus;
+	publishedAt?: Date;
+	unpublishedAt?: Date;
 }
 
 const postsSchema = new Schema(
@@ -47,6 +49,18 @@ const postsSchema = new Schema(
 			type: String,
 			enum: [PostStatus.DRAFT, PostStatus.PUBLISHED, PostStatus.PRIVATE],
 			default: PostStatus.DRAFT,
+			index: true
+		},
+		publishedAt: {
+			type: Date,
+			required: false,
+			default: null,
+			index: true
+		},
+		unpublishedAt: {
+			type: Date,
+			required: false,
+			default: null,
 			index: true
 		}
 	},
