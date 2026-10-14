@@ -1,9 +1,9 @@
 "use client";
 
 import MarkdownBody from "@/components/blogs/MarkdownBody";
+import SiteModal, { siteModalCloseClass } from "@/components/layout/SiteModal";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import {
 	isRenderableImageSrc,
 	splitLines,
@@ -118,54 +118,56 @@ export default function ProjectDialog({ projects }: ProjectDialogProps) {
 					</li>
 				))}
 			</ul>
-			{rendered
-				? createPortal(
-					<div
-						onClick={closeDialog}
-						className={`fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4 transition-opacity duration-200 motion-reduce:transition-none ${shown ? "opacity-100" : "pointer-events-none opacity-0"
-							}`}
-					>
-						<div
-							role="dialog"
-							aria-modal="true"
-							aria-labelledby="project-dialog-title"
-							onClick={(event) => event.stopPropagation()}
-							className={`max-h-[80vh] w-full max-w-2xl overflow-auto border border-zinc-800 bg-[#0e1016] p-8 transition duration-200 motion-reduce:transition-none ${shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-								}`}
-						>
-							<div className="flex items-start justify-between gap-6">
-								<h3 id="project-dialog-title" className="text-2xl text-zinc-100">
+			<SiteModal
+				open={Boolean(rendered)}
+				shown={shown}
+				onClose={closeDialog}
+				labelledBy="project-dialog-title"
+				panelClassName="max-h-[80vh] max-w-2xl overflow-auto"
+			>
+				{rendered ? (
+					<>
+						<div className="flex items-start justify-between gap-6">
+							<div>
+								<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
+									Project
+								</p>
+								<h3
+									id="project-dialog-title"
+									className="mt-3 text-2xl text-zinc-100"
+								>
 									{rendered.name}
 								</h3>
-								<button
-									type="button"
-									className="rounded-none bg-transparent bg-none p-0 text-sm normal-case text-zinc-400 shadow-none hover:opacity-100"
-									onClick={closeDialog}
-								>
-									Close
-								</button>
 							</div>
-							<ul className="mt-6 flex flex-wrap gap-2">
+							<button
+								type="button"
+								className={siteModalCloseClass}
+								onClick={closeDialog}
+							>
+								Close
+							</button>
+						</div>
+						{rendered.tags.length > 0 ? (
+							<ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
 								{rendered.tags.map((tag, index) => (
 									<li
 										key={`${index}-${tag}`}
-										className="text-sm tracking-wide text-zinc-400"
+										className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80"
 									>
 										{tag}
 									</li>
 								))}
 							</ul>
-							<div className="mt-6">
-								<MarkdownBody
-									content={descriptionMarkdown(rendered.descriptions)}
-									className="min-w-0 space-y-4 text-base leading-7 text-zinc-300"
-								/>
-							</div>
+						) : null}
+						<div className="mt-8">
+							<MarkdownBody
+								content={descriptionMarkdown(rendered.descriptions)}
+								className="min-w-0 space-y-4 text-base leading-7 text-zinc-300"
+							/>
 						</div>
-					</div>,
-					document.body
-				)
-				: null}
+					</>
+				) : null}
+			</SiteModal>
 		</>
 	);
 }
