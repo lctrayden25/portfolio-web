@@ -1,4 +1,5 @@
 "use server";
+import Emails from "@/models/emails";
 import nodemailer from "nodemailer";
 
 export const sendEmail = async (fromEmail: string, toEmail: string, subject: string, message: string) => {
@@ -21,6 +22,14 @@ export const sendEmail = async (fromEmail: string, toEmail: string, subject: str
 
         const info = await transporter.sendMail(mailOptions);
         console.log(info);
+
+        await Emails.create({
+            fromEmail,
+            toEmail,
+            subject,
+            body: message,
+        });
+
         // return NextResponse.json({ ok: true, info });
         return true
     } catch (error) {
