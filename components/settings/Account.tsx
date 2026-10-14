@@ -342,17 +342,19 @@ const Account = () => {
 								className={`${fieldClass} min-w-0 max-w-full file:mr-4 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.18em] file:text-zinc-300 sm:flex-1`}
 								onChange={(event) => uploadImage(event.target.files?.[0])}
 							/>
-							<button
-								type="button"
-								className={`${textButtonClass} text-red-400 hover:text-red-100`}
-								onClick={() => {
-									setProfileValue("image", "");
-									clearProfileNotice();
-								}}
-								disabled={!image || profileStatus.busy !== "idle"}
-							>
-								Remove
-							</button>
+							{image ? (
+								<button
+									type="button"
+									className={`${textButtonClass} text-red-400 hover:text-red-100`}
+									onClick={() => {
+										setProfileValue("image", "");
+										clearProfileNotice();
+									}}
+									disabled={profileStatus.busy !== "idle"}
+								>
+									Remove
+								</button>
+							) : null}
 						</div>
 						{profileStatus.busy === "upload" ? (
 							<p className="text-sm text-zinc-400">Uploading</p>
