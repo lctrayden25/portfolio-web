@@ -103,7 +103,10 @@ export async function deleteVisitorToken(visitorToken: string) {
             return { error: "Visitor token is required", success: false as const };
         }
         await dbConnect();
-        await Visitors.deleteOne({ visitorToken: hashToken(visitorToken) });
+        const result = await Visitors.deleteOne({ visitorToken: hashToken(visitorToken) });
+        if (result.deletedCount === 0) {
+            return { error: "Visitor token not found", success: false as const };
+        }
         await refreshVisitorData();
         return { success: true as const };
     } catch (error) {
