@@ -4,12 +4,13 @@ import { randomUUID } from "crypto";
 import dbConnect from "../dbConnect";
 import Visitors from "@/models/visitors";
 import { stamp, text } from "../helper";
-
-interface Visitor {
+import { refreshVisitorData } from "../query/visitorQuery";
+export interface VisitorData {
     visitorToken: string;
     visitorUrl: string;
     expiresAt: string;
     usedAt: string | null;
+    remarks: string | null;
 }
 
 function visitorOf(doc: {
@@ -18,25 +19,35 @@ function visitorOf(doc: {
     visitorUrl: unknown;
     expiresAt: unknown;
     usedAt: unknown;
-}): Visitor | null {
+    remarks: unknown;
+}): VisitorData | null {
     if (typeof doc !== "object" || doc === null) return null;
     return {
         visitorToken: text(doc.visitorToken),
         visitorUrl: text(doc.visitorUrl),
         expiresAt: stamp(doc.expiresAt),
-        usedAt: stamp(doc.usedAt)
+        usedAt: stamp(doc.usedAt),
+        remarks: text(doc.remarks)
     }
 }
 
-export async function generateVisitorTokenUrl(origin: string) {
+export async function generateVisitorTokenUrl(origin: string, remarks: string | null = null) {
     const visitorToken = await randomUUID();
     try {
         if (!origin) return { error: "Origin is required" }
 
         await dbConnect();
         const visitorUrl = `${origin}/portfolio?visitorToken=${visitorToken}`;
-        await Visitors.create({ visitorToken, visitorUrl });
-        return { visitorUrl, visitorToken };
+        const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString();
+        await Visitors.create({ visitorToken, visitorUrl, remarks, expiresAt });
+        await refreshVisitorData();
+        return {
+            visitorToken,
+            visitorUrl,
+            expiresAt,
+            usedAt: null,
+            remarks,
+        } satisfies VisitorData;
     } catch (error) {
         console.error({ error, visitorToken });
         return { error: "Failed to generate visitor token URL" };
@@ -67,6 +78,7 @@ export async function validateVisitorToken(visitorToken: string) {
         await Visitors.updateOne({ visitorToken }, { $set: { usedAt } });
 
         // Cookie must be set on the Route Handler's NextResponse, not here.
+        await refreshVisitorData();
         return {
             visitorToken,
             visitorUrl: visitorData.visitorUrl,

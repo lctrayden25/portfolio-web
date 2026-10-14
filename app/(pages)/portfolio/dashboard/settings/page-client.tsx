@@ -13,6 +13,8 @@ import {
 } from "@/lib/frontend/helper/navbarLinks";
 import { useState, type ReactNode } from "react";
 import Visitor from "@/components/settings/Visitor";
+import { VisitorData } from "@/lib/backend/mutation/visitorAction";
+
 
 type StorageFile = { name: string; url: string };
 
@@ -23,10 +25,12 @@ const SettingsPageClient = ({
 	initialSection,
 	initialFiles,
 	initialPageToken,
+	initialVisitorData,
 }: {
 	initialSection?: string;
 	initialFiles: StorageFile[];
 	initialPageToken: string | null;
+	initialVisitorData: VisitorData[] | null;
 }) => {
 	const settingsSections: {
 		id: string;
@@ -48,7 +52,7 @@ const SettingsPageClient = ({
 			{
 				id: "visitor",
 				label: "Visitor",
-				panel: <Visitor />
+				panel: <Visitor initialVisitorData={initialVisitorData} />
 			}
 		];
 	const initial =

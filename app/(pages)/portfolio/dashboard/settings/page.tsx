@@ -1,5 +1,7 @@
 import { listImages } from "@/lib/backend/firebaseStorage";
 import SettingsPageClient from "./page-client";
+import { VisitorData } from "@/lib/backend/mutation/visitorAction";
+import { readCachedVisitorData } from "@/lib/backend/query/visitorQuery";
 
 export default async function SettingsPage(
 	props: {
@@ -9,6 +11,7 @@ export default async function SettingsPage(
 	const searchParams = await props.searchParams;
 	let files: { name: string; url: string }[] = [];
 	let nextPageToken: string | null = null;
+	let visitorData: VisitorData[] | null = null;
 
 	try {
 		const page = await listImages();
@@ -18,11 +21,18 @@ export default async function SettingsPage(
 		console.log(error);
 	}
 
+	try {
+		visitorData = await readCachedVisitorData();
+	} catch (error) {
+		console.log(error);
+	}
+
 	return (
 		<SettingsPageClient
 			initialSection={searchParams.section}
 			initialFiles={files}
 			initialPageToken={nextPageToken}
+			initialVisitorData={visitorData}
 		/>
 	);
 }
