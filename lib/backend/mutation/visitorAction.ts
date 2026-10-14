@@ -95,3 +95,18 @@ export async function validateVisitorToken(visitorToken: string) {
         return { error: "Failed to validate visitor token. The token may have expired or been used already.", success: false as const };
     }
 }
+
+export async function deleteVisitorToken(visitorToken: string) {
+    try {
+        if (!visitorToken) {
+            return { error: "Visitor token is required", success: false as const };
+        }
+        await dbConnect();
+        await Visitors.deleteOne({ visitorToken: hashToken(visitorToken) });
+        await refreshVisitorData();
+        return { success: true as const };
+    } catch (error) {
+        console.error(error);
+        return { error: "Failed to delete visitor token", success: false as const };
+    }
+}

@@ -1,19 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import React, { useCallback, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import Image from "next/image";
-import { ProjectStatus } from "@/utils/constant";
+import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
 import {
 	dashboardLink,
 	dashboardPageLinks,
 	portfolioLink,
 } from "@/lib/frontend/helper/navbarLinks";
-// import { useApiDomain } from "@/lib/frontend/hooks/useApiDomain";
-import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
+import { ProjectStatus } from "@/utils/constant";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useCallback, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 export type DashboardProject = {
 	createdAt: string;
@@ -26,39 +26,33 @@ export type DashboardProject = {
 	_id: string;
 };
 
-const textButtonClass =
-	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100";
-
 const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => {
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const [listing, setListing] = useState<DashboardProject[]>(projects);
-	const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
-	const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-	// const { domain } = useApiDomain();
+	const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
 	useEffect(() => {
 		setListing(projects);
 	}, [projects]);
 
-	const onDelete = useCallback(
-		async (id: string) => {
-			try {
-				const res = await fetch(`/api/project/${id}`, {
-					method: "DELETE",
-					cache: "no-store",
-					credentials: "include",
-				});
-				const data = await res?.json();
-				if (data?.message) {
-					setListing((current) => current.filter((list) => list?._id !== id));
-					setConfirmDeleteId(null);
-				}
-			} catch (error) {
-				console.log(error);
+	const onDelete = useCallback(async (id: string) => {
+		try {
+			const res = await fetch(`/api/project/${id}`, {
+				method: "DELETE",
+				cache: "no-store",
+				credentials: "include",
+			});
+			const data = await res?.json();
+			if (data?.message) {
+				setListing((current) => current.filter((list) => list?._id !== id));
+				return;
 			}
-		},
-		[]
-	);
+			return { error: "Could not delete project" };
+		} catch (error) {
+			console.log(error);
+			return { error: "Could not delete project" };
+		}
+	}, []);
 
 	const onDeleteAll = useCallback(async () => {
 		try {
@@ -70,11 +64,12 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 			const data = await res?.json();
 			if (data?.acknowledged) {
 				setListing([]);
-				setConfirmDeleteAll(false);
-				setConfirmDeleteId(null);
+				return;
 			}
+			return { error: "Could not delete projects" };
 		} catch (error) {
 			console.log(error);
+			return { error: "Could not delete projects" };
 		}
 	}, []);
 
@@ -102,47 +97,33 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 									: "Manage published and draft work."}
 							</p>
 						</div>
-						{confirmDeleteAll ? (
-							<div className="flex flex-col items-start gap-3 md:items-end">
-								<p className="text-sm text-zinc-400">Delete every project?</p>
-								<div className="flex items-center gap-6">
-									<button
-										type="button"
-										onClick={() => setConfirmDeleteAll(false)}
-										className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
+						{listing.length > 0 ? (
+							<DeleteConfirmButton
+								message="Delete every project?"
+								label="Delete all"
+								size="sm"
+								align="end"
+								confirming={confirmDelete === "all"}
+								onConfirmingChange={(open) =>
+									setConfirmDelete(open ? "all" : null)
+								}
+								idleActions={
+									<Link
+										href="/portfolio/dashboard/create-project"
+										className="text-sm uppercase tracking-[0.18em] text-[#8b7cff]"
 									>
-										Cancel
-									</button>
-									<button
-										type="button"
-										onClick={onDeleteAll}
-										className={`${textButtonClass} text-red-400 hover:text-red-100`}
-									>
-										Confirm delete
-									</button>
-								</div>
-							</div>
+										Add project
+									</Link>
+								}
+								onConfirm={onDeleteAll}
+							/>
 						) : (
-							<div className="flex items-center gap-6">
-								<Link
-									href="/portfolio/dashboard/create-project"
-									className="text-sm uppercase tracking-[0.18em] text-[#8b7cff]"
-								>
-									Add project
-								</Link>
-								{listing.length > 0 ? (
-									<button
-										type="button"
-										onClick={() => {
-											setConfirmDeleteId(null);
-											setConfirmDeleteAll(true);
-										}}
-										className={`${textButtonClass} text-red-400 hover:text-red-100`}
-									>
-										Delete all
-									</button>
-								) : null}
-							</div>
+							<Link
+								href="/portfolio/dashboard/create-project"
+								className="text-sm uppercase tracking-[0.18em] text-[#8b7cff]"
+							>
+								Add project
+							</Link>
 						)}
 					</div>
 
@@ -176,48 +157,23 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 												{published ? "Published" : "Draft"}
 											</span>
 										</div>
-										{confirmDeleteId === list?._id ? (
-											<div className="mt-3">
-												<p className="text-xs text-zinc-400">
-													Delete this project?
-												</p>
-												<div className="mt-2 flex items-center gap-5">
-													<button
-														type="button"
-														onClick={() => setConfirmDeleteId(null)}
-														className={`${textButtonClass} text-xs text-zinc-400 hover:text-zinc-100`}
-													>
-														Cancel
-													</button>
-													<button
-														type="button"
-														onClick={() => onDelete(list._id)}
-														className={`${textButtonClass} text-xs text-red-400 hover:text-red-100`}
-													>
-														Confirm delete
-													</button>
-												</div>
-											</div>
-										) : (
-											<div className="mt-3 flex items-center gap-5">
+										<DeleteConfirmButton
+											className="mt-3"
+											message="Delete this project?"
+											confirming={confirmDelete === list?._id}
+											onConfirmingChange={(open) =>
+												setConfirmDelete(open ? list._id : null)
+											}
+											idleActions={
 												<Link
 													href={`/portfolio/dashboard/create-project/${list?._id}`}
 													className="text-xs uppercase tracking-[0.18em] text-zinc-400 hover:text-[#8b7cff]"
 												>
 													Edit
 												</Link>
-												<button
-													type="button"
-													onClick={() => {
-														setConfirmDeleteAll(false);
-														setConfirmDeleteId(list._id);
-													}}
-													className={`${textButtonClass} text-xs text-red-400 hover:text-red-100`}
-												>
-													Delete
-												</button>
-											</div>
-										)}
+											}
+											onConfirm={() => onDelete(list._id)}
+										/>
 									</li>
 								);
 							})}

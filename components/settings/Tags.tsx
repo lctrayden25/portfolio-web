@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import FieldInput from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
 import { cn } from "@/lib/frontend/helper";
@@ -24,7 +25,6 @@ const Tags = () => {
 	const [saving, setSaving] = useState(false);
 	const [editingId, setEditingId] = useState<string | null>(null);
 	const [editName, setEditName] = useState("");
-	const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 	const [rowError, setRowError] = useState<string | null>(null);
 
 	const loadTags = useCallback(async () => {
@@ -121,14 +121,12 @@ const Tags = () => {
 			});
 			const data = await res.json();
 			if (!res.ok) {
-				setRowError(data?.error ?? "Could not delete tag");
-				return;
+				return { error: data?.error ?? "Could not delete tag" };
 			}
 			setTags((current) => current.filter((tag) => tag.id !== id));
-			setConfirmDeleteId(null);
 		} catch (deleteError) {
 			console.log(deleteError);
-			setRowError("Could not delete tag");
+			return { error: "Could not delete tag" };
 		} finally {
 			setSaving(false);
 		}
@@ -168,29 +166,7 @@ const Tags = () => {
 							key={tag.id}
 							className="border-b border-zinc-800 py-4 text-zinc-100"
 						>
-							{confirmDeleteId === tag.id ? (
-								<div className="flex flex-col items-start gap-3">
-									<p className="text-sm text-zinc-400">Delete this tag?</p>
-									<div className="flex items-center gap-6">
-										<button
-											type="button"
-											disabled={saving}
-											onClick={() => setConfirmDeleteId(null)}
-											className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
-										>
-											Cancel
-										</button>
-										<button
-											type="button"
-											disabled={saving}
-											onClick={() => onDelete(tag.id)}
-											className={`${textButtonClass} text-red-400 hover:text-red-100`}
-										>
-											Confirm delete
-										</button>
-									</div>
-								</div>
-							) : editingId === tag.id ? (
+							{editingId === tag.id ? (
 								<form
 									onSubmit={(event) => {
 										event.preventDefault();
@@ -229,35 +205,32 @@ const Tags = () => {
 							) : (
 								<div className="flex flex-col items-start gap-3 sm:flex-row sm:items-baseline sm:justify-between">
 									<span className="break-all">{tag.name}</span>
-									<div className="flex items-center gap-6">
-										<button
-											type="button"
-											onClick={() => {
-												setEditingId(tag.id);
-												setEditName(tag.name);
-												setConfirmDeleteId(null);
-												setRowError(null);
-											}}
-											className={`${textButtonClass} text-[#8b7cff]`}
-										>
-											Edit
-										</button>
-										<button
-											type="button"
-											onClick={() => {
-												setConfirmDeleteId(tag.id);
-												setEditingId(null);
-												setRowError(null);
-											}}
-											className={`${textButtonClass} text-red-400 hover:text-red-100`}
-										>
-											Delete
-										</button>
-									</div>
+									<DeleteConfirmButton
+										message="Delete this tag?"
+										size="sm"
+										disabled={saving}
+										onBeginConfirm={() => {
+											setEditingId(null);
+											setRowError(null);
+										}}
+										idleActions={
+											<button
+												type="button"
+												onClick={() => {
+													setEditingId(tag.id);
+													setEditName(tag.name);
+													setRowError(null);
+												}}
+												className={`${textButtonClass} text-[#8b7cff]`}
+											>
+												Edit
+											</button>
+										}
+										onConfirm={() => onDelete(tag.id)}
+									/>
 								</div>
 							)}
-							{rowError &&
-							(editingId === tag.id || confirmDeleteId === tag.id) ? (
+							{rowError && editingId === tag.id ? (
 								<p className="mt-3 text-sm text-red-400">{rowError}</p>
 							) : null}
 						</li>

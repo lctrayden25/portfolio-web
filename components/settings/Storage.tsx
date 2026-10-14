@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
 import Image from "next/image";
 import { useCallback, useState } from "react";
@@ -66,7 +67,7 @@ const Storage = ({
 
 	const handleImageDelete = useCallback(async (name: string) => {
 		try {
-			if (!name) return;
+			if (!name) return { error: "Image name is required" };
 
 			const res = await fetch("/api/storage", {
 				method: "DELETE",
@@ -77,12 +78,13 @@ const Storage = ({
 			const data = await res.json();
 			if (!res.ok) {
 				console.log("delete failure: ", data);
-				return;
+				return { error: "Could not delete image" };
 			}
 
 			setImageFiles((current) => current.filter((file) => file?.name !== name));
 		} catch (error) {
 			console.log(error);
+			return { error: "Could not delete image" };
 		}
 	}, []);
 
@@ -126,13 +128,12 @@ const Storage = ({
 								<h3 className="truncate text-base font-medium tracking-normal text-zinc-100">
 									{file.name}
 								</h3>
-								<button
-									type="button"
-									onClick={() => handleImageDelete(file.name)}
-									className={`${textButtonClass} shrink-0 text-xs text-red-400 hover:text-red-100`}
-								>
-									Delete
-								</button>
+								<DeleteConfirmButton
+									className="shrink-0"
+									message="Delete this image?"
+									disabled={isLoading}
+									onConfirm={() => handleImageDelete(file.name)}
+								/>
 							</div>
 						</li>
 					))}

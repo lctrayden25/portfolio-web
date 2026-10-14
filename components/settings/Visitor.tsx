@@ -1,8 +1,10 @@
 "use client";
 
+import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import { FieldTextarea } from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
 import {
+    deleteVisitorToken,
     generateVisitorTokenUrl,
     type VisitorData,
 } from "@/lib/backend/mutation/visitorAction";
@@ -96,6 +98,25 @@ const Visitor = ({
         }
     };
 
+    const onDeleteVisitorToken = async (visitor: VisitorData) => {
+        if (!visitor.visitorToken) return { error: "Visitor token is required" };
+        setSaving(true);
+        setError(null);
+        try {
+            const result = await deleteVisitorToken(visitor.visitorToken);
+            if ("error" in result && result.error) {
+                return { error: result.error };
+            }
+            setVisitors((current) =>
+                current.filter((v) => v.visitorToken !== visitor.visitorToken)
+            );
+        } catch {
+            return { error: "Could not delete the visitor token." };
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return (
         <section className="min-w-0 flex-1">
             <h3 className="text-xl font-medium tracking-normal text-zinc-100">
@@ -172,17 +193,23 @@ const Visitor = ({
                                             </dd>
                                         </div>
                                     </dl>
-                                    <div className="mt-4">
-                                        <button
-                                            type="button"
-                                            className={`${textButtonClass} text-[#8b7cff]`}
-                                            onClick={() => onCopyUrl(visitor)}
-                                        >
-                                            {copiedToken === visitor.visitorToken
-                                                ? "Copied"
-                                                : "Copy URL"}
-                                        </button>
-                                    </div>
+                                    <DeleteConfirmButton
+                                        className="mt-4"
+                                        message="Delete this visitor link?"
+                                        disabled={saving}
+                                        idleActions={
+                                            <button
+                                                type="button"
+                                                className={`${textButtonClass} text-[#8b7cff]`}
+                                                onClick={() => onCopyUrl(visitor)}
+                                            >
+                                                {copiedToken === visitor.visitorToken
+                                                    ? "Copied"
+                                                    : "Copy URL"}
+                                            </button>
+                                        }
+                                        onConfirm={() => onDeleteVisitorToken(visitor)}
+                                    />
                                 </li>
                             );
                         })}
