@@ -22,7 +22,6 @@ export async function GET(request: NextRequest) {
         //     { status: 400 }
         // );
         redirect("/invalid");
-        return;
     }
 
     const response = NextResponse.redirect(new URL("/portfolio", request.url));

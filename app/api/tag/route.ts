@@ -15,7 +15,7 @@ function tagName(value: unknown) {
 }
 
 export async function GET() {
-	if (!hasSession()) return unauthorized();
+	if (!await hasSession()) return unauthorized();
 
 	try {
 		await dbConnect();

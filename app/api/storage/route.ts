@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 const MAX_BYTES = 8 * 1024 * 1024;
 
 export async function GET(req: NextRequest) {
-	if (!hasSession()) return unauthorized();
+	if (!await hasSession()) return unauthorized();
 
 	try {
 		const pageToken = req.nextUrl.searchParams.get("pageToken") || undefined;

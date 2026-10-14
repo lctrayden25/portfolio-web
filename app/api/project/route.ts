@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { hasSession, unauthorized } from "@/lib/backend/helper";
 import { projectTagNames } from "@/lib/backend/helper/projectTags";
 import { refreshProjects } from "@/lib/backend/query/projectQuery";
 import { ProjectStatus } from "@/lib/backend/type/enum";
@@ -8,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const GET = async (req: NextRequest) => {
 	try {
+		if (!await hasSession()) return unauthorized();
 
 		const { searchParams } = new URL(req?.url);
 		const statusParams = searchParams?.get("status");
