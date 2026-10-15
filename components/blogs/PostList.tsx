@@ -47,7 +47,7 @@ export default function PostList({
 			) : (
 				<ul className="mt-8 divide-y divide-zinc-800">
 					{posts.map((post) => {
-						const date = postDate(post.createdAt);
+						const date = post.publishedAt ? postDate(post.publishedAt) : postDate(post.createdAt);
 						return (
 							<li key={post.slug} className="py-8">
 								<div className="flex items-start justify-between gap-x-8 gap-y-3">

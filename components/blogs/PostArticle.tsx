@@ -15,7 +15,7 @@ function postDate(value: string) {
 }
 
 export default function PostArticle({ post }: { post: Post }) {
-	const date = postDate(post.createdAt);
+	const date = post.publishedAt ? postDate(post.publishedAt) : postDate(post.createdAt);
 	return (
 		<article className="mx-auto min-w-0 max-w-[50rem] overflow-x-clip">
 			<BackButton href={blogsLink.href} />

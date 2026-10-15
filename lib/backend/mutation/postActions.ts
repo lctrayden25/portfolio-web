@@ -66,7 +66,7 @@ export async function savePost(draft: PostDraft) {
 
 	try {
 		await dbConnect();
-		const docs = await Posts.find().select("_id title slug tags author").lean();
+		const docs = await Posts.find().select("_id title slug tags author publishedAt unpublishedAt").lean();
 		const current = draft.slug
 			? docs.find((doc) => storedSlug(doc) === draft.slug)
 			: undefined;
@@ -87,7 +87,15 @@ export async function savePost(draft: PostDraft) {
 		if (current) {
 			await Posts.updateOne(
 				{ _id: current._id },
-				{ title, content, tags, status, slug: storedSlug(current) }
+				{
+					title,
+					content,
+					tags,
+					status,
+					slug: storedSlug(current),
+					publishedAt: status === PostStatus.PUBLISHED ? new Date() : current.publishedAt,
+					unpublishedAt: status === PostStatus.DRAFT ? new Date() : current.unpublishedAt,
+				}
 			);
 			await refreshPosts();
 			return { slug: storedSlug(current) };
@@ -106,7 +114,16 @@ export async function savePost(draft: PostDraft) {
 			admin && !Array.isArray(admin) ? text(admin.email) : "";
 		if (!author) return { error: "Sign in to save a post." };
 
-		await Posts.create({ title, content, tags, status, slug, author });
+		await Posts.create({
+			title,
+			content,
+			tags,
+			status,
+			slug,
+			author,
+			publishedAt: status === PostStatus.PUBLISHED ? new Date() : null,
+			unpublishedAt: status === PostStatus.DRAFT ? new Date() : null
+		});
 		await refreshPosts();
 		return { slug };
 	} catch (error) {

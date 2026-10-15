@@ -12,6 +12,8 @@ export type PostSummary = {
 	tags: string[];
 	status: PostStatus;
 	createdAt: string;
+	publishedAt: string | null;
+	unpublishedAt: string | null;
 };
 
 export type PostArticle = PostSummary & {
@@ -19,7 +21,7 @@ export type PostArticle = PostSummary & {
 };
 
 const POST_TAG = "posts";
-const POST_SELECT = "title content tags slug status createdAt";
+const POST_SELECT = "title content tags slug status createdAt publishedAt unpublishedAt";
 
 export function slugify(title: string) {
 	const slug = title
@@ -69,6 +71,8 @@ function articleOf(
 		slug?: unknown;
 		status?: unknown;
 		createdAt?: unknown;
+		publishedAt?: unknown;
+		unpublishedAt?: unknown;
 	},
 	slug: string
 ): PostArticle {
@@ -81,6 +85,8 @@ function articleOf(
 		tags: tagsOf(doc.tags),
 		status: statusOf(doc.status),
 		createdAt: stamp(doc.createdAt),
+		publishedAt: stamp(doc.publishedAt),
+		unpublishedAt: stamp(doc.unpublishedAt),
 	};
 }
 
@@ -93,6 +99,8 @@ function articlesFromDocs(
 		slug?: unknown;
 		status?: unknown;
 		createdAt?: unknown;
+		publishedAt?: unknown;
+		unpublishedAt?: unknown;
 	}[]
 ): PostArticle[] {
 	const seen = new Map<string, number>();
@@ -166,13 +174,15 @@ function cachedPostBySlug(slug: string, includeUnpublished: boolean) {
 
 export async function getPosts(includeUnpublished = false): Promise<PostSummary[]> {
 	const list = await posts(includeUnpublished);
-	return list.map(({ slug, title, excerpt, tags, status, createdAt }) => ({
+	return list.map(({ slug, title, excerpt, tags, status, createdAt, publishedAt, unpublishedAt }) => ({
 		slug,
 		title,
 		excerpt,
 		tags,
 		status,
 		createdAt,
+		publishedAt,
+		unpublishedAt,
 	}));
 }
 
