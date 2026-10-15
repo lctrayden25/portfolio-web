@@ -5,17 +5,7 @@ import { PostStatus } from "@/lib/backend/type/enum";
 import { PostSummary } from "@/lib/backend/query/postQuery";
 import { portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 import { AiOutlinePlus } from "react-icons/ai";
-
-function postDate(value: string) {
-	const date = new Date(value);
-	if (Number.isNaN(date.getTime())) return "";
-	return new Intl.DateTimeFormat("en-GB", {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-		timeZone: "UTC",
-	}).format(date);
-}
+import { postDate } from "@/lib/shared";
 
 const newPostClass =
 	"inline-flex items-center gap-2 border border-[#8b7cff]/40 px-3 py-2 text-sm uppercase tracking-[0.18em] text-[#8b7cff] transition-colors duration-300 hover:border-[#8b7cff] hover:bg-[#8b7cff]/10 hover:text-[#c4b5fd]";
