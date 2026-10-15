@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 const title = "Writing";
 const description =
-	"Articles and notes from Rayden Li on Next.js, TypeScript, React, and building software.";
+	"Articles and notes on software engineering, web development, and building software.";
 
 export const metadata: Metadata = {
 	title,

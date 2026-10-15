@@ -7,12 +7,11 @@ import { hasSession, hasVisitorToken } from "@/lib/backend/helper";
 import { getPublishedProjects } from "@/lib/backend/query/projectQuery";
 import { getPublicProfile } from "@/lib/backend/query/publicProfileQuery";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
 	const profile = await getPublicProfile();
 	const title = profile.heading
-		? `${profile.heading} — ${profile.jobTitle || "Portfolio"}`
+		? `Portfolio`
 		: "Portfolio";
 	const description =
 		profile.description ||
@@ -36,19 +35,11 @@ export async function generateMetadata(): Promise<Metadata> {
 	};
 }
 
-export default async function Portfolio({ searchParams }: { searchParams: Promise<{ visitorToken: string }> }) {
+export default async function Portfolio() {
 	const projects = await getPublishedProjects();
 	const publicProfile = await getPublicProfile();
 	const loggedIn = await hasSession();
 	const isVisitor = await hasVisitorToken();
-
-	const { visitorToken } = await searchParams;
-
-	// Cookie can only be set in the route handler — send the browser there.
-	if (visitorToken) {
-		redirect(`/api/visitor?visitorToken=${encodeURIComponent(visitorToken)}`);
-	}
-
 
 	return (
 		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">
