@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { jwtSecret, tokenVerify } from "./lib/backend/jwtAuth";
 
 export const proxy = async (req: NextRequest) => {
 	const response = NextResponse.next();
@@ -20,6 +21,11 @@ export const proxy = async (req: NextRequest) => {
 
 	if (!token) {
 		// Redirect to home page if user is not authenticated
+		return NextResponse.redirect(`${req.nextUrl.origin}`);
+	}
+
+	const verify = await tokenVerify(token, jwtSecret);
+	if (!verify.jti) {
 		return NextResponse.redirect(`${req.nextUrl.origin}`);
 	}
 	return response;
