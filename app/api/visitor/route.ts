@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     response.cookies.set("visitorToken", visitor.visitorToken, {
         httpOnly: process.env.NODE_ENV === "production",
         secure: process.env.NODE_ENV === "production",
-        maxAge: 10 * 60, // seconds
+        maxAge: 10 * 60, // 10 minutes * 60 seconds
         path: "/",
         sameSite: "lax",
     });

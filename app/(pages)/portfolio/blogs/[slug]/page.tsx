@@ -49,12 +49,13 @@ export default async function PostPage({
 	params: Promise<{ slug: string }>;
 }) {
 	const { slug } = await params;
-	const post = await getPost(slug, await hasSession());
+	const loggedIn = await hasSession();
+	const post = await getPost(slug, loggedIn);
 	if (!post) notFound();
 
 	return (
 		<BlogFrame>
-			<PostArticle post={post} />
+			<PostArticle post={post} loggedIn={loggedIn} />
 		</BlogFrame>
 	);
 }
