@@ -9,7 +9,7 @@ import { cookies } from "next/headers";
 export interface VisitorData {
     visitorToken: string;
     visitorUrl: string;
-    expiresAt: string;
+    expiresAt: string | null;
     usedAt: string | null;
     remarks: string | null;
     createdAt: string;
@@ -48,14 +48,18 @@ export async function generateVisitorTokenUrl(origin: string, remarks: string | 
 
         await dbConnect();
         const visitorUrl = `${origin}/portfolio?visitorToken=${visitorTokenPlain}`;
-        const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString();
-        const visitor = await Visitors.create({ visitorToken: visitorTokenHashed, visitorUrl, remarks, expiresAt }).then(doc => doc.toObject());
+        // const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString();
+        const visitor = await Visitors.create({
+            visitorToken: visitorTokenHashed,
+            visitorUrl,
+            remarks,
+        }).then(doc => doc.toObject());
         await refreshVisitorData();
         // List/delete use the hashed token (same as DB). Plain token lives only in visitorUrl.
         return {
             visitorToken: visitorTokenHashed,
             visitorUrl,
-            expiresAt,
+            expiresAt: null,
             usedAt: null,
             remarks,
             createdAt: stamp(visitor.createdAt),
@@ -89,7 +93,8 @@ export async function validateVisitorToken(visitorToken: string) {
         if (visitorData?.expiresAt && new Date(visitorData.expiresAt) < new Date()) throw new Error("Visitor token has expired")
 
         const usedAt = new Date().toISOString();
-        await Visitors.updateOne({ visitorToken: visitorTokenHashed }, { $set: { usedAt } });
+        const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 3).toISOString();
+        await Visitors.updateOne({ visitorToken: visitorTokenHashed }, { $set: { usedAt, expiresAt } });
 
         // Cookie must be set on the Route Handler's NextResponse, not here.
         await refreshVisitorData();
