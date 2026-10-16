@@ -2,22 +2,10 @@
 
 import SiteModal, { siteModalCloseClass } from "@/components/layout/SiteModal";
 import type { VisitorSession } from "@/lib/backend/mutation/visitorAction";
+import { formatDateTime } from "@/lib/shared";
 import { useEffect, useRef, useState } from "react";
 
 const DISMISS_KEY = "visitor-session-modal-dismissed";
-
-function formatDate(value: string | null | undefined) {
-	if (!value) return "—";
-	const date = new Date(value);
-	if (Number.isNaN(date.getTime())) return "—";
-	return new Intl.DateTimeFormat("en-GB", {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-		hour: "2-digit",
-		minute: "2-digit",
-	}).format(date);
-}
 
 function sessionKey(session: VisitorSession) {
 	return session.usedAt || session.expiresAt;
@@ -127,13 +115,13 @@ export default function VisitorSessionModal({
 				<div>
 					<dt className="text-zinc-600">Access started</dt>
 					<dd className="mt-1 normal-case tracking-normal text-zinc-300">
-						{formatDate(session.usedAt)}
+						{formatDateTime(session.usedAt)}
 					</dd>
 				</div>
 				<div>
 					<dt className="text-zinc-600">Link expires</dt>
 					<dd className="mt-1 normal-case tracking-normal text-zinc-300">
-						{formatDate(session.expiresAt)}
+						{formatDateTime(session.expiresAt)}
 					</dd>
 				</div>
 			</dl>

@@ -8,6 +8,7 @@ import {
     generateVisitorTokenUrl,
     type VisitorData,
 } from "@/lib/backend/mutation/visitorAction";
+import { formatDateTime } from "@/lib/shared";
 import { useState } from "react";
 import { AiOutlineLink } from "react-icons/ai";
 
@@ -19,19 +20,6 @@ const fieldClass =
 
 const textButtonClass =
     "rounded-none bg-transparent bg-none p-0 text-xs uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
-
-function formatDate(value: string | null) {
-    if (!value) return "—";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "—";
-    return new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
-}
 
 function visitorStatus(visitor: VisitorData) {
     if (visitor.usedAt) return { label: "Used", tone: "text-zinc-500" as const };
@@ -184,19 +172,19 @@ const Visitor = ({
                                         <div>
                                             <dt className="text-zinc-600">Created</dt>
                                             <dd className="mt-1 normal-case tracking-normal text-zinc-400">
-                                                {formatDate(visitor.createdAt)}
+                                                {formatDateTime(visitor.createdAt)}
                                             </dd>
                                         </div>
                                         <div>
                                             <dt className="text-zinc-600">Expires</dt>
                                             <dd className="mt-1 normal-case tracking-normal text-zinc-400">
-                                                {formatDate(visitor.expiresAt)}
+                                                {formatDateTime(visitor.expiresAt)}
                                             </dd>
                                         </div>
                                         <div>
                                             <dt className="text-zinc-600">Used</dt>
                                             <dd className="mt-1 normal-case tracking-normal text-zinc-400">
-                                                {formatDate(visitor.usedAt)}
+                                                {formatDateTime(visitor.usedAt)}
                                             </dd>
                                         </div>
                                     </dl>
