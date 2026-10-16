@@ -193,11 +193,12 @@ const Tags = ({ initialTags = [] }: { initialTags?: Tag[] }) => {
 									<div
 										className={[
 											"shrink-0 transition-opacity duration-200",
-											// Touch: keep actions visible. Hover devices: reveal on row hover/focus.
-											"[@media(hover:hover)]:opacity-0",
-											"[@media(hover:hover)]:group-hover:opacity-100",
-											"[@media(hover:hover)]:group-focus-within:opacity-100",
-											"[@media(hover:hover)]:has-[[data-confirming]]:opacity-100",
+											// Touch / coarse pointers: keep actions visible.
+											// Mouse (hover + fine pointer): reveal on row hover/focus.
+											"[@media(hover:hover)_and_(pointer:fine)]:opacity-0",
+											"[@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100",
+											"[@media(hover:hover)_and_(pointer:fine)]:group-focus-within:opacity-100",
+											"[@media(hover:hover)_and_(pointer:fine)]:has-[[data-confirming]]:opacity-100",
 										].join(" ")}
 									>
 										<DeleteConfirmButton
