@@ -26,7 +26,7 @@ export function dismissVisitorSession(session: VisitorSession) {
 	try {
 		localStorage.setItem(
 			VISITOR_SESSION_DISMISS_KEY,
-			visitorSessionKey(session)
+			visitorSessionKey(session) || ""
 		);
 	} catch {
 		// ignore
