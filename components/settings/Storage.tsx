@@ -2,10 +2,9 @@
 
 import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
+import { StorageFile } from "@/lib/frontend/helper/settingsSections";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-
-type StorageFile = { name: string; url: string };
 
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
