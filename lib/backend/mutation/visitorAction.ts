@@ -168,3 +168,25 @@ export async function getVisitorSession(): Promise<VisitorSession | null> {
         return null;
     }
 }
+
+// stop the visitor session from being used again
+export async function dismissVisitorSession(visitorToken: string) {
+    try {
+        if (!visitorToken) {
+            return { error: "Visitor token is required", success: false as const };
+        }
+        await dbConnect();
+        const now = new Date().toISOString();
+        await Visitors.updateOne({ visitorToken }, {
+            $set: {
+                usedAt: now,
+                expiresAt: now
+            }
+        });
+        await refreshVisitorData();
+        return { success: true as const };
+    } catch (error) {
+        console.error(error);
+        return { error: "Failed to dismiss visitor session", success: false as const };
+    }
+}
