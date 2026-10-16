@@ -11,10 +11,10 @@ import {
 	settingsLink,
 	settingsPageLinks,
 } from "@/lib/frontend/helper/navbarLinks";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import Visitor from "@/components/settings/Visitor";
 import { VisitorData } from "@/lib/backend/mutation/visitorAction";
-
+import type { TagItem } from "@/lib/backend/query/tagQuery";
 
 type StorageFile = { name: string; url: string };
 
@@ -26,41 +26,44 @@ const SettingsPageClient = ({
 	initialFiles,
 	initialPageToken,
 	initialVisitorData,
+	initialTags,
 }: {
 	initialSection?: string;
 	initialFiles: StorageFile[];
 	initialPageToken: string | null;
 	initialVisitorData: VisitorData[] | null;
+	initialTags: TagItem[];
 }) => {
-	const settingsSections: {
-		id: string;
-		label: string;
-		panel: ReactNode;
-	}[] = [
-			{ id: "account", label: "Account", panel: <Account /> },
-			{ id: "tags", label: "Tags", panel: <Tags /> },
-			{
-				id: "storage",
-				label: "Storage",
-				panel: (
-					<Storage
-						initialFiles={initialFiles}
-						initialPageToken={initialPageToken}
-					/>
-				),
-			},
-			{
-				id: "visitor",
-				label: "Visitor",
-				panel: <Visitor initialVisitorData={initialVisitorData} />
-			}
-		];
+	const settingsSections = useMemo(
+		() => [
+			{ id: "account", label: "Account" },
+			{ id: "tags", label: "Tags" },
+			{ id: "storage", label: "Storage" },
+			{ id: "visitor", label: "Visitor" },
+		],
+		[]
+	);
+
+	// Keep panel instances stable so tab switches don't remount and flash.
+	const panels = useMemo(
+		() => ({
+			account: <Account />,
+			tags: <Tags initialTags={initialTags} />,
+			storage: (
+				<Storage
+					initialFiles={initialFiles}
+					initialPageToken={initialPageToken}
+				/>
+			),
+			visitor: <Visitor initialVisitorData={initialVisitorData} />,
+		}),
+		[initialFiles, initialPageToken, initialVisitorData, initialTags]
+	);
+
 	const initial =
 		settingsSections.find((item) => item.id === initialSection)?.id ??
 		settingsSections[0].id;
 	const [section, setSection] = useState(initial);
-	const active =
-		settingsSections.find((item) => item.id === section) ?? settingsSections[0];
 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
@@ -105,7 +108,15 @@ const SettingsPageClient = ({
 							})}
 						</nav>
 
-						{active.panel}
+						{settingsSections.map((item) => (
+							<div
+								key={item.id}
+								hidden={section !== item.id}
+								className="min-w-0 flex-1"
+							>
+								{panels[item.id as keyof typeof panels]}
+							</div>
+						))}
 					</div>
 				</div>
 			</main>

@@ -4,7 +4,7 @@ import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import FieldInput from "@/components/form/FieldInput";
 import InputWrapper from "@/components/form/InputWrapper";
 import { cn } from "@/lib/frontend/helper";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 
 type Tag = { id: string; name: string };
@@ -17,8 +17,8 @@ const fieldClass =
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
-const Tags = () => {
-	const [tags, setTags] = useState<Tag[]>([]);
+const Tags = ({ initialTags = [] }: { initialTags?: Tag[] }) => {
+	const [tags, setTags] = useState<Tag[]>(initialTags);
 	const [error, setError] = useState<string | null>(null);
 	const [created, setCreated] = useState(false);
 	const { handleSubmit, register, reset } = useForm<TagForm>();
@@ -26,21 +26,6 @@ const Tags = () => {
 	const [editingId, setEditingId] = useState<string | null>(null);
 	const [editName, setEditName] = useState("");
 	const [rowError, setRowError] = useState<string | null>(null);
-
-	const loadTags = useCallback(async () => {
-		try {
-			const res = await fetch("/api/tag", { credentials: "include" });
-			const data = await res.json();
-			if (!res.ok || !Array.isArray(data?.tags)) return;
-			setTags(data.tags);
-		} catch (loadError) {
-			console.log(loadError);
-		}
-	}, []);
-
-	useEffect(() => {
-		loadTags();
-	}, [loadTags]);
 
 	const onCreate = useCallback(
 		async (form: TagForm) => {
