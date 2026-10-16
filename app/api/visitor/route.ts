@@ -15,7 +15,6 @@ export async function GET(request: NextRequest) {
 
     const visitor = await validateVisitorToken(visitorToken);
 
-
     if (!visitor.success) {
         // return NextResponse.json(
         //     { error: visitor.error ?? "Failed to validate visitor token" },

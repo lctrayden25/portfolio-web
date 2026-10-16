@@ -9,10 +9,12 @@ import {
 	type ReactNode,
 } from "react";
 import PublicNav from "@/components/portfolio/PublicNav";
+import VisitorSessionModal from "@/components/portfolio/VisitorSessionModal";
 import {
 	PortfolioSectionProvider,
 	type PortfolioSection,
 } from "@/provider/SectionContext";
+import type { VisitorSession } from "@/lib/backend/mutation/visitorAction";
 
 type PortfolioStageProps = {
 	about: ReactNode;
@@ -20,7 +22,8 @@ type PortfolioStageProps = {
 	projects: ReactNode;
 	footer: ReactNode;
 	loggedIn: boolean;
-	isVisitor: boolean
+	isVisitor: boolean;
+	visitorSession: VisitorSession | null;
 };
 
 function readSection(): PortfolioSection {
@@ -43,7 +46,8 @@ export default function PortfolioStage({
 	projects,
 	footer,
 	loggedIn,
-	isVisitor
+	isVisitor,
+	visitorSession,
 }: PortfolioStageProps) {
 	const [section, setSection] = useState<PortfolioSection>("about");
 	const [leaving, setLeaving] = useState<PortfolioSection | null>(null);
@@ -164,6 +168,9 @@ export default function PortfolioStage({
 	return (
 		<PortfolioSectionProvider value={section}>
 			<div className="flex flex-1 flex-col">
+				{isVisitor && visitorSession ? (
+					<VisitorSessionModal session={visitorSession} />
+				) : null}
 				<PublicNav
 					active={section}
 					loggedIn={loggedIn}

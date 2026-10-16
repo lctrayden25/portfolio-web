@@ -5,6 +5,7 @@ import Visitors from "@/models/visitors";
 import { stamp, text } from "../helper";
 import { refreshVisitorData } from "../query/visitorQuery";
 import { generateRandomToken, hashToken } from "@/lib/shared";
+import { cookies } from "next/headers";
 export interface VisitorData {
     visitorToken: string;
     visitorUrl: string;
@@ -14,6 +15,7 @@ export interface VisitorData {
     createdAt: string;
 }
 
+export type VisitorSession = Pick<VisitorData, "expiresAt" | "usedAt">
 
 function visitorOf(doc: {
     _id: unknown;
@@ -124,5 +126,29 @@ export async function deleteVisitorToken(visitorToken: string) {
     } catch (error) {
         console.error(error);
         return { error: "Failed to delete visitor token", success: false as const };
+    }
+}
+
+export async function getVisitorSession(): Promise<VisitorSession | null> {
+    try {
+        const cookieStore = await cookies();
+        const visitorToken = cookieStore.get("visitorToken")?.value;
+        if (!visitorToken) return null;
+
+        await dbConnect();
+        const visitor = await Visitors.findOne({
+            visitorToken: hashToken(visitorToken),
+        })
+            .select("expiresAt usedAt")
+            .lean();
+        if (!visitor) return null;
+
+        return {
+            expiresAt: stamp(visitor.expiresAt),
+            usedAt: stamp(visitor.usedAt) || null,
+        };
+    } catch (error) {
+        console.error(error);
+        return null;
     }
 }

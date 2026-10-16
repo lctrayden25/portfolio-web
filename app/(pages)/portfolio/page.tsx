@@ -4,6 +4,7 @@ import PortfolioStage from "@/components/portfolio/PortfolioStage";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import { hasSession, hasVisitorToken } from "@/lib/backend/helper";
+import { getVisitorSession } from "@/lib/backend/mutation/visitorAction";
 import { getPublishedProjects } from "@/lib/backend/query/projectQuery";
 import { getPublicProfile } from "@/lib/backend/query/publicProfileQuery";
 import type { Metadata } from "next";
@@ -40,6 +41,7 @@ export default async function Portfolio() {
 	const publicProfile = await getPublicProfile();
 	const loggedIn = await hasSession();
 	const isVisitor = await hasVisitorToken();
+	const visitorSession = isVisitor ? await getVisitorSession() : null;
 
 	return (
 		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">
@@ -50,6 +52,7 @@ export default async function Portfolio() {
 				footer={<Footer />}
 				loggedIn={loggedIn}
 				isVisitor={isVisitor}
+				visitorSession={visitorSession}
 			/>
 		</div>
 	);
