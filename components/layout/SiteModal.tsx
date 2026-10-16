@@ -27,23 +27,21 @@ export default function SiteModal({
 
 	return createPortal(
 		<div
-			className={`fixed inset-0 z-40 flex items-center justify-center px-4 transition-opacity duration-200 motion-reduce:transition-none ${
-				shown ? "opacity-100" : "pointer-events-none opacity-0"
-			}`}
+			className={`fixed inset-0 z-40 flex items-center justify-center px-4 transition-opacity duration-200 motion-reduce:transition-none ${shown ? "opacity-100" : "pointer-events-none opacity-0"
+				}`}
 		>
 			<button
 				type="button"
 				aria-label="Close dialog"
 				onClick={onClose}
-				className="absolute inset-0 bg-black/75"
+				className="absolute inset-0 bg-black/80"
 			/>
 			<div
 				role="dialog"
 				aria-modal="true"
 				aria-labelledby={labelledBy}
-				className={`relative z-10 w-full overflow-hidden bg-[#0a0b12] p-8 shadow-[0_0_80px_rgba(139,124,255,0.12)] transition duration-200 motion-reduce:transition-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff] before:to-transparent ${panelClassName} ${
-					shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-				}`}
+				className={`relative z-10 w-full overflow-hidden border border-zinc-800 bg-[#161822] p-8 shadow-[0_0_80px_rgba(139,124,255,0.16)] transition duration-200 motion-reduce:transition-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff] before:to-transparent ${panelClassName} ${shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+					}`}
 			>
 				{children}
 			</div>

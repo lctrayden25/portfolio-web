@@ -140,7 +140,7 @@ export async function getVisitorSession(): Promise<VisitorSession | null> {
             visitorToken: hashToken(visitorToken),
         })
             .select("expiresAt usedAt")
-            .lean();
+            .lean<{ expiresAt?: unknown; usedAt?: unknown } | null>();
         if (!visitor) return null;
 
         return {
