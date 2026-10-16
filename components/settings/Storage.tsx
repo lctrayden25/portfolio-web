@@ -3,7 +3,7 @@
 import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
 import Image from "next/image";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type StorageFile = { name: string; url: string };
 
@@ -13,11 +13,13 @@ const textButtonClass =
 const Storage = ({
 	initialFiles,
 	initialPageToken,
+	serverPrefetched = true,
 }: {
 	initialFiles: StorageFile[];
 	initialPageToken: string | null;
+	serverPrefetched?: boolean;
 }) => {
-	const [isLoading, setIsLoading] = useState(false);
+	const [isLoading, setIsLoading] = useState(!serverPrefetched);
 	const [imageFiles, setImageFiles] = useState<StorageFile[]>(initialFiles);
 	const [pageToken, setPageToken] = useState<string | null>(initialPageToken);
 
@@ -50,6 +52,11 @@ const Storage = ({
 			setIsLoading(false);
 		}
 	}, [fetchPage]);
+
+	useEffect(() => {
+		if (serverPrefetched) return;
+		void refresh();
+	}, [serverPrefetched, refresh]);
 
 	const loadMore = useCallback(async () => {
 		if (!pageToken) return;
@@ -140,7 +147,7 @@ const Storage = ({
 				</ul>
 			) : (
 				<p className="mt-10 border-t border-zinc-800 py-6 text-zinc-400">
-					No images yet.
+					{isLoading ? "Loading images…" : "No images yet."}
 				</p>
 			)}
 			{pageToken ? (

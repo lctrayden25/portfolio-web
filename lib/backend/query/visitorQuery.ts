@@ -42,6 +42,5 @@ export async function readCachedVisitorData() {
 }
 
 export async function refreshVisitorData() {
-    console.log("refresh visitor data list");
     revalidateTag(VISITOR_TAG, { expire: 0 });
 }

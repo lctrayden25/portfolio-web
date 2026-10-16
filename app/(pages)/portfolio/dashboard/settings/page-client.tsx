@@ -11,58 +11,54 @@ import {
 	settingsLink,
 	settingsPageLinks,
 } from "@/lib/frontend/helper/navbarLinks";
+import {
+	defaultSettingsSection,
+	resolveSettingsSection,
+	settingsSections,
+	settingsSectionUrl,
+	StorageFile,
+	type SettingsSectionId,
+} from "@/lib/frontend/helper/settingsSections";
 import { useMemo, useState } from "react";
 import Visitor from "@/components/settings/Visitor";
 import { VisitorData } from "@/lib/backend/mutation/visitorAction";
 import type { TagItem } from "@/lib/backend/query/tagQuery";
 
-type StorageFile = { name: string; url: string };
-
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
-const settingsSections = [
-	{ id: "account", label: "Account" },
-	{ id: "tags", label: "Tags" },
-	{ id: "storage", label: "Storage" },
-	{ id: "visitor", label: "Visitor" },
-] as const;
-
-type SectionId = (typeof settingsSections)[number]["id"];
-
-function resolveSection(value: string | null | undefined): SectionId {
-	return (
-		settingsSections.find((item) => item.id === value)?.id ??
-		settingsSections[0].id
-	);
-}
-
-function sectionUrl(id: SectionId) {
-	const url = new URL(window.location.href);
-	if (id === settingsSections[0].id) {
-		url.searchParams.delete("section");
-	} else {
-		url.searchParams.set("section", id);
-	}
-	return `${url.pathname}${url.search}`;
-}
 
 const SettingsPageClient = ({
 	initialSection,
 	initialFiles,
 	initialPageToken,
+	storagePrefetched,
 	initialVisitorData,
 	initialTags,
 }: {
 	initialSection?: string;
 	initialFiles: StorageFile[];
 	initialPageToken: string | null;
+	storagePrefetched: boolean;
 	initialVisitorData: VisitorData[] | null;
 	initialTags: TagItem[];
 }) => {
-	const [section, setSection] = useState(() => resolveSection(initialSection));
+	const [section, setSection] = useState(() =>
+		resolveSettingsSection(initialSection)
+	);
+	// Mount a panel the first time it's opened; keep it mounted afterward.
+	const [mounted, setMounted] = useState<Record<SettingsSectionId, boolean>>(
+		() => {
+			const active = resolveSettingsSection(initialSection);
+			return {
+				account: active === "account",
+				tags: active === "tags",
+				storage: active === "storage",
+				visitor: active === "visitor",
+			};
+		}
+	);
 
-	// Keep panel instances stable so tab switches don't remount and flash.
 	const panels = useMemo(
 		() => ({
 			account: <Account />,
@@ -71,18 +67,27 @@ const SettingsPageClient = ({
 				<Storage
 					initialFiles={initialFiles}
 					initialPageToken={initialPageToken}
+					serverPrefetched={storagePrefetched}
 				/>
 			),
 			visitor: <Visitor initialVisitorData={initialVisitorData} />,
 		}),
-		[initialFiles, initialPageToken, initialVisitorData, initialTags]
+		[
+			initialFiles,
+			initialPageToken,
+			storagePrefetched,
+			initialVisitorData,
+			initialTags,
+		]
 	);
 
-	const selectSection = (id: SectionId) => {
+	const selectSection = (id: SettingsSectionId) => {
 		if (id === section) return;
 		setSection(id);
-		// Update the URL without a Next.js navigation / RSC refetch.
-		window.history.replaceState(window.history.state, "", sectionUrl(id));
+		setMounted((current) =>
+			current[id] ? current : { ...current, [id]: true }
+		);
+		window.history.replaceState(window.history.state, "", settingsSectionUrl(id));
 	};
 
 	return (
@@ -128,15 +133,17 @@ const SettingsPageClient = ({
 							})}
 						</nav>
 
-						{settingsSections.map((item) => (
-							<div
-								key={item.id}
-								hidden={section !== item.id}
-								className="min-w-0 flex-1"
-							>
-								{panels[item.id]}
-							</div>
-						))}
+						{settingsSections.map((item) =>
+							mounted[item.id] ? (
+								<div
+									key={item.id}
+									hidden={section !== item.id}
+									className="min-w-0 flex-1"
+								>
+									{panels[item.id]}
+								</div>
+							) : null
+						)}
 					</div>
 				</div>
 			</main>

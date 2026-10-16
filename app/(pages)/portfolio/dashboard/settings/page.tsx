@@ -3,6 +3,7 @@ import SettingsPageClient from "./page-client";
 import { VisitorData } from "@/lib/backend/mutation/visitorAction";
 import { readCachedVisitorData } from "@/lib/backend/query/visitorQuery";
 import { listTags, type TagItem } from "@/lib/backend/query/tagQuery";
+import { resolveSettingsSection } from "@/lib/frontend/helper/settingsSections";
 
 export default async function SettingsPage(
 	props: {
@@ -10,36 +11,35 @@ export default async function SettingsPage(
 	}
 ) {
 	const searchParams = await props.searchParams;
-	let files: { name: string; url: string }[] = [];
-	let nextPageToken: string | null = null;
-	let visitorData: VisitorData[] | null = null;
-	let tags: TagItem[] = [];
+	const section = resolveSettingsSection(searchParams.section);
 
-	try {
-		const page = await listImages();
-		files = page.files;
-		nextPageToken = page.nextPageToken;
-	} catch (error) {
-		console.log(error);
-	}
-
-	try {
-		visitorData = await readCachedVisitorData();
-	} catch (error) {
-		console.log(error);
-	}
-
-	try {
-		tags = await listTags();
-	} catch (error) {
-		console.log(error);
-	}
+	// Firebase listing is the slow part — only block first paint when Storage is open.
+	const [storagePage, visitorData, tags] = await Promise.all([
+		section === "storage"
+			? listImages().catch((error) => {
+				console.log(error);
+				return { files: [] as { name: string; url: string }[], nextPageToken: null };
+			})
+			: Promise.resolve({
+				files: [] as { name: string; url: string }[],
+				nextPageToken: null,
+			}),
+		readCachedVisitorData().catch((error) => {
+			console.log(error);
+			return null as VisitorData[] | null;
+		}),
+		listTags().catch((error) => {
+			console.log(error);
+			return [] as TagItem[];
+		}),
+	]);
 
 	return (
 		<SettingsPageClient
-			initialSection={searchParams.section}
-			initialFiles={files}
-			initialPageToken={nextPageToken}
+			initialSection={section}
+			initialFiles={storagePage.files}
+			initialPageToken={storagePage.nextPageToken}
+			storagePrefetched={section === "storage"}
 			initialVisitorData={visitorData}
 			initialTags={tags}
 		/>

@@ -8,7 +8,6 @@ import {
     generateVisitorTokenUrl,
     type VisitorData,
 } from "@/lib/backend/mutation/visitorAction";
-import { refreshVisitorData } from "@/lib/backend/query/visitorQuery";
 import { useState } from "react";
 import { AiOutlineLink } from "react-icons/ai";
 
@@ -95,7 +94,6 @@ const Visitor = ({
                     current === visitor.visitorToken ? null : current
                 );
             }, 1600);
-            await refreshVisitorData()
         } catch {
             setError("Could not copy the visitor URL.");
         }
