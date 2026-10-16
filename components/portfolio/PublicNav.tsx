@@ -122,15 +122,15 @@ export default function PublicNav({
 							)}
 							{loggedIn
 								? accountMenuLinks.map((link) => (
-										<Link
-											key={link.href}
-											href={link.href}
-											onClick={close}
-											className={`${routeLinkClass} block py-3`}
-										>
-											{link.label}
-										</Link>
-									))
+									<Link
+										key={link.href}
+										href={link.href}
+										onClick={close}
+										className={`${routeLinkClass} block py-3`}
+									>
+										{link.label}
+									</Link>
+								))
 								: null}
 							{loggedIn ? (
 								<LogoutButton className="block py-3 text-left" />
@@ -140,7 +140,12 @@ export default function PublicNav({
 				</div>
 			}
 		>
-			<HomeLink onClick={(event) => select(event, "about")} />
+			<div className="flex items-center gap-3">
+				<HomeLink onClick={(event) => select(event, "about")} />
+				<div className="hidden md:block">
+					{renderVisitorSessionButton()}
+				</div>
+			</div>
 			<nav className="hidden items-center gap-8 md:flex">
 				{portfolioSectionLinks.map((link) => (
 					<a
@@ -160,7 +165,7 @@ export default function PublicNav({
 				<Link href={blogsLink.href} className={routeLinkClass}>
 					{blogsLink.label}
 				</Link>
-				{renderVisitorSessionButton()}
+				{/* {renderVisitorSessionButton()} */}
 				{loggedIn ? (
 					<AccountMenu />
 				) : (
