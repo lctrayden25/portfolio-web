@@ -52,10 +52,29 @@ const Storage = ({
 		}
 	}, [fetchPage]);
 
+	// Client-load when the server skipped Firebase prefetch. Avoid calling
+	// refresh() here — it setStates synchronously before the first await.
 	useEffect(() => {
 		if (serverPrefetched) return;
-		void refresh();
-	}, [serverPrefetched, refresh]);
+
+		let cancelled = false;
+		(async () => {
+			try {
+				const page = await fetchPage();
+				if (cancelled) return;
+				setImageFiles(page.files);
+				setPageToken(page.nextPageToken);
+			} catch (error) {
+				console.log(error);
+			} finally {
+				if (!cancelled) setIsLoading(false);
+			}
+		})();
+
+		return () => {
+			cancelled = true;
+		};
+	}, [serverPrefetched, fetchPage]);
 
 	const loadMore = useCallback(async () => {
 		if (!pageToken) return;
