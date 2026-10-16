@@ -18,9 +18,10 @@ function withSecurityHeaders(response: NextResponse) {
 
 export const proxy = async (req: NextRequest) => {
 	const { pathname, searchParams } = req.nextUrl;
+	const token = req.cookies.get("token")?.value;
 
 	// Early handoff only — cookie + DB validation stay in /api/visitor.
-	if (pathname === "/portfolio") {
+	if (pathname === "/portfolio" && !token) {
 		// validate the visitor token for visitor access the project list
 		const visitorToken = searchParams.get("visitorToken");
 		if (visitorToken) {
@@ -32,7 +33,7 @@ export const proxy = async (req: NextRequest) => {
 	}
 
 	const response = withSecurityHeaders(NextResponse.next());
-	const token = req.cookies.get("token")?.value;
+
 
 	if (!token) {
 		return NextResponse.redirect(`${req.nextUrl.origin}`);

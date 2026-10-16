@@ -83,6 +83,7 @@ export async function generateVisitorTokenUrl(
 
 export async function validateVisitorToken(visitorToken: string) {
     try {
+        console.log("access and validate visitor token")
         if (!visitorToken) {
             return { error: "Visitor token is required", success: false as const };
         }
@@ -169,24 +170,37 @@ export async function getVisitorSession(): Promise<VisitorSession | null> {
     }
 }
 
-// stop the visitor session from being used again
-export async function dismissVisitorSession(visitorToken: string) {
+/** Invalidate a visitor link so it can no longer be used. */
+export async function dismissVisitorToken(visitorToken: string) {
     try {
         if (!visitorToken) {
             return { error: "Visitor token is required", success: false as const };
         }
         await dbConnect();
         const now = new Date().toISOString();
-        await Visitors.updateOne({ visitorToken }, {
-            $set: {
-                usedAt: now,
-                expiresAt: now
-            }
-        });
+        const result = await Visitors.updateOne(
+            { visitorToken },
+            { $set: { usedAt: now, expiresAt: now } }
+        );
+        if (result.matchedCount === 0) {
+            return { error: "Visitor token not found", success: false as const };
+        }
         await refreshVisitorData();
+        return { success: true as const, usedAt: now, expiresAt: now };
+    } catch (error) {
+        console.error(error);
+        return { error: "Failed to dismiss visitor token", success: false as const };
+    }
+}
+
+
+export async function clearVisitorTokenCookies() {
+    try {
+        const cookieStore = await cookies();
+        cookieStore.delete("visitorToken");
         return { success: true as const };
     } catch (error) {
         console.error(error);
-        return { error: "Failed to dismiss visitor session", success: false as const };
+        return { error: "Failed to clear visitor session cookie", success: false as const };
     }
 }

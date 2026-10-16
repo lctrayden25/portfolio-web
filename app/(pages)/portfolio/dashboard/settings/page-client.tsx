@@ -1,6 +1,7 @@
 "use client";
 
 import Account from "@/components/settings/Account";
+import Dev from "@/components/settings/Dev";
 import Storage from "@/components/settings/Storage";
 import Tags from "@/components/settings/Tags";
 import BackButton from "@/components/layout/BackButton";
@@ -12,7 +13,6 @@ import {
 	settingsPageLinks,
 } from "@/lib/frontend/helper/navbarLinks";
 import {
-	defaultSettingsSection,
 	resolveSettingsSection,
 	settingsSections,
 	settingsSectionUrl,
@@ -55,6 +55,7 @@ const SettingsPageClient = ({
 				tags: active === "tags",
 				storage: active === "storage",
 				visitor: active === "visitor",
+				dev: active === "dev",
 			};
 		}
 	);
@@ -71,6 +72,7 @@ const SettingsPageClient = ({
 				/>
 			),
 			visitor: <Visitor initialVisitorData={initialVisitorData} />,
+			dev: <Dev />,
 		}),
 		[
 			initialFiles,

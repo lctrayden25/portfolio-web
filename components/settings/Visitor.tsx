@@ -8,6 +8,7 @@ import FieldSelect, {
 import InputWrapper from "@/components/form/InputWrapper";
 import {
     deleteVisitorToken,
+    dismissVisitorToken,
     generateVisitorTokenUrl,
     type VisitorData,
 } from "@/lib/backend/mutation/visitorAction";
@@ -42,6 +43,12 @@ function visitorStatus(visitor: VisitorData) {
         return { label: "Expired", tone: "text-red-400" as const };
     }
     return { label: "Active", tone: "text-[#8b7cff]" as const };
+}
+
+function isVisitorDismissed(visitor: VisitorData) {
+    if (visitor.usedAt) return true;
+    if (visitor.expiresAt && new Date(visitor.expiresAt) < new Date()) return true;
+    return false;
 }
 
 const Visitor = ({
@@ -106,6 +113,36 @@ const Visitor = ({
             }, 1600);
         } catch {
             setError("Could not copy the visitor URL.");
+        }
+    };
+
+    const onDismissVisitorToken = async (visitor: VisitorData) => {
+        if (!visitor.visitorToken) return;
+        if (isVisitorDismissed(visitor) || saving) return;
+        setSaving(true);
+        setError(null);
+        try {
+            const result = await dismissVisitorToken(visitor.visitorToken);
+            if ("error" in result && result.error) {
+                setError(result.error);
+                return;
+            }
+            if (!("usedAt" in result) || !result.usedAt) return;
+            setVisitors((current) =>
+                current.map((item) =>
+                    item.visitorToken === visitor.visitorToken
+                        ? {
+                            ...item,
+                            usedAt: result.usedAt,
+                            expiresAt: result.expiresAt,
+                        }
+                        : item
+                )
+            );
+        } catch {
+            setError("Could not dismiss the visitor link.");
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -234,15 +271,29 @@ const Visitor = ({
                                         message="Delete this visitor link?"
                                         disabled={saving}
                                         idleActions={
-                                            <button
-                                                type="button"
-                                                className={`${textButtonClass} text-[#8b7cff]`}
-                                                onClick={() => onCopyUrl(visitor)}
-                                            >
-                                                {copiedToken === visitor.visitorToken
-                                                    ? "Copied"
-                                                    : "Copy URL"}
-                                            </button>
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    className={`${textButtonClass} text-[#8b7cff]`}
+                                                    onClick={() => onCopyUrl(visitor)}
+                                                >
+                                                    {copiedToken === visitor.visitorToken
+                                                        ? "Copied"
+                                                        : "Copy URL"}
+                                                </button>
+                                                {!isVisitorDismissed(visitor) ? (
+                                                    <button
+                                                        type="button"
+                                                        className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
+                                                        disabled={saving}
+                                                        onClick={() =>
+                                                            onDismissVisitorToken(visitor)
+                                                        }
+                                                    >
+                                                        Dismiss
+                                                    </button>
+                                                ) : null}
+                                            </>
                                         }
                                         onConfirm={() => onDeleteVisitorToken(visitor)}
                                     />

@@ -17,7 +17,7 @@ const visitorsSchema = new Schema({
     },
     expiresAt: {
         type: Date,
-        default: () => new Date(Date.now() + 1000 * 60 * 60 * 24 * 2) // 2 days
+        default: null
     },
     remarks: {
         type: String,
