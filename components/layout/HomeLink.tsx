@@ -3,7 +3,7 @@ import { AiOutlineHome } from "react-icons/ai";
 import type { MouseEvent } from "react";
 
 const HomeLink = ({
-	href = "/",
+	href = "/portfolio#about",
 	onClick,
 }: {
 	href?: string;

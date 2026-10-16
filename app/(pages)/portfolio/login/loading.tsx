@@ -8,7 +8,7 @@ export default function Loading() {
 		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
 			<header className="border-b border-zinc-800 bg-[#07080d]">
 				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center px-5 md:px-0">
-					<HomeLink href="/portfolio" />
+					<HomeLink />
 				</div>
 				<div className={`${shimmer} h-0.5 w-full bg-zinc-900`} />
 			</header>

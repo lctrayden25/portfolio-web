@@ -9,7 +9,10 @@ import {
 	type ReactNode,
 } from "react";
 import PublicNav from "@/components/portfolio/PublicNav";
-import VisitorSessionModal from "@/components/portfolio/VisitorSessionModal";
+import VisitorSessionModal, {
+	dismissVisitorSession,
+	wasVisitorSessionDismissed,
+} from "@/components/portfolio/VisitorSessionModal";
 import {
 	PortfolioSectionProvider,
 	type PortfolioSection,
@@ -63,6 +66,60 @@ export default function PortfolioStage({
 		{}
 	);
 	const timerRef = useRef<number | null>(null);
+	const visitorCloseTimer = useRef<number | null>(null);
+	const [visitorModalOpen, setVisitorModalOpen] = useState(false);
+	const [visitorModalShown, setVisitorModalShown] = useState(false);
+
+	const openVisitorModal = useCallback(() => {
+		if (visitorCloseTimer.current) {
+			window.clearTimeout(visitorCloseTimer.current);
+			visitorCloseTimer.current = null;
+		}
+		setVisitorModalOpen(true);
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)"
+		).matches;
+		if (reduceMotion) {
+			setVisitorModalShown(true);
+			return;
+		}
+		setVisitorModalShown(false);
+		window.requestAnimationFrame(() => {
+			window.requestAnimationFrame(() => setVisitorModalShown(true));
+		});
+	}, []);
+
+	const closeVisitorModal = useCallback(() => {
+		if (visitorSession) dismissVisitorSession(visitorSession);
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)"
+		).matches;
+		setVisitorModalShown(false);
+		if (visitorCloseTimer.current) {
+			window.clearTimeout(visitorCloseTimer.current);
+		}
+		visitorCloseTimer.current = window.setTimeout(
+			() => {
+				setVisitorModalOpen(false);
+				visitorCloseTimer.current = null;
+			},
+			reduceMotion ? 0 : 200
+		);
+	}, [visitorSession]);
+
+	useEffect(() => {
+		if (!isVisitor || !visitorSession) return;
+		if (wasVisitorSessionDismissed(visitorSession)) return;
+		openVisitorModal();
+	}, [isVisitor, visitorSession, openVisitorModal]);
+
+	useEffect(() => {
+		return () => {
+			if (visitorCloseTimer.current) {
+				window.clearTimeout(visitorCloseTimer.current);
+			}
+		};
+	}, []);
 
 	const keep = useCallback((keys: PortfolioSection[]) => {
 		includedRef.current = new Set(keys);
@@ -169,12 +226,19 @@ export default function PortfolioStage({
 		<PortfolioSectionProvider value={section}>
 			<div className="flex flex-1 flex-col">
 				{isVisitor && visitorSession ? (
-					<VisitorSessionModal session={visitorSession} />
+					<VisitorSessionModal
+						session={visitorSession}
+						open={visitorModalOpen}
+						shown={visitorModalShown}
+						onClose={closeVisitorModal}
+					/>
 				) : null}
 				<PublicNav
 					active={section}
 					loggedIn={loggedIn}
 					onSelect={(key) => go(key, true)}
+					showVisitorSession={Boolean(isVisitor && visitorSession)}
+					onVisitorSessionClick={openVisitorModal}
 				/>
 				<main className="flex flex-1 flex-col">
 					<div

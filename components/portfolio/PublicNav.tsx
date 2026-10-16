@@ -2,7 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
+import { AiOutlineBell, AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 import AccountMenu from "@/components/layout/AccountMenu";
 import HomeLink from "@/components/layout/HomeLink";
 import LogoutButton from "@/components/layout/LogoutButton";
@@ -19,7 +19,12 @@ type PublicNavProps = {
 	active: PortfolioSection;
 	onSelect: (key: PortfolioSection) => void;
 	loggedIn: boolean;
+	showVisitorSession?: boolean;
+	onVisitorSessionClick?: () => void;
 };
+
+const iconButtonClass =
+	"rounded-none bg-transparent bg-none p-3 text-zinc-100 shadow-none transition-colors hover:border-[#8b7cff]/50 hover:text-[#8b7cff]";
 
 const routeLinkClass =
 	"text-sm uppercase tracking-[0.18em] text-zinc-300 transition-colors duration-300 hover:text-[#8b7cff]";
@@ -28,10 +33,28 @@ export default function PublicNav({
 	active,
 	onSelect,
 	loggedIn,
+	showVisitorSession = false,
+	onVisitorSessionClick,
 }: PublicNavProps) {
 	const [open, setOpen] = useState(false);
 
 	const close = () => setOpen(false);
+
+	const renderVisitorSessionButton = () =>
+		showVisitorSession ? (
+			<button
+				type="button"
+				aria-label="View visitor session"
+				title="Visitor session"
+				onClick={() => {
+					onVisitorSessionClick?.();
+					close();
+				}}
+				className={iconButtonClass}
+			>
+				<AiOutlineBell size={20} aria-hidden />
+			</button>
+		) : null;
 
 	const select = (
 		event: MouseEvent<HTMLAnchorElement>,
@@ -55,43 +78,51 @@ export default function PublicNav({
 		<header className="fixed inset-x-0 top-0 z-20 border-b border-zinc-800 bg-[#07080d]">
 			<div className="px-5">
 				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between">
-				<HomeLink href="/" onClick={(event) => select(event, "about")} />
-				<nav className="hidden items-center gap-8 md:flex">
-					{portfolioSectionLinks.map((link) => (
-						<a
-							key={link.key}
-							href={link.href}
-							aria-current={active === link.key ? "page" : undefined}
-							onClick={(event) => select(event, link.key)}
-							className={`text-sm uppercase tracking-[0.18em] transition-colors duration-300 ${active === link.key
-								? "text-[#8b7cff]"
-								: "text-zinc-300 hover:text-[#8b7cff]"
-								}`}
-						>
-							{link.label}
-						</a>
-					))}
-					<Separator />
-					<Link href={blogsLink.href} className={routeLinkClass}>
-						{blogsLink.label}
-					</Link>
-					{loggedIn ? (
-						<AccountMenu />
-					) : (
-						<Link href={loginLink.href} className={routeLinkClass}>
-							{loginLink.label}
+					<div className="flex items-center gap-3">
+						<HomeLink onClick={(event) => select(event, "about")} />
+						<div className="hidden md:block">
+							{renderVisitorSessionButton()}
+						</div>
+					</div>
+					<nav className="hidden items-center gap-8 md:flex">
+						{portfolioSectionLinks.map((link) => (
+							<a
+								key={link.key}
+								href={link.href}
+								aria-current={active === link.key ? "page" : undefined}
+								onClick={(event) => select(event, link.key)}
+								className={`text-sm uppercase tracking-[0.18em] transition-colors duration-300 ${active === link.key
+									? "text-[#8b7cff]"
+									: "text-zinc-300 hover:text-[#8b7cff]"
+									}`}
+							>
+								{link.label}
+							</a>
+						))}
+						<Separator />
+						<Link href={blogsLink.href} className={routeLinkClass}>
+							{blogsLink.label}
 						</Link>
-					)}
-				</nav>
-				<button
-					type="button"
-					className="border border-zinc-700 bg-transparent bg-none rounded-none p-3 text-zinc-100 shadow-none md:hidden"
-					aria-expanded={open}
-					aria-label={open ? "Close menu" : "Open menu"}
-					onClick={() => setOpen((value) => !value)}
-				>
-					{open ? <AiOutlineClose size={22} /> : <AiOutlineMenu size={22} />}
-				</button>
+						{loggedIn ? (
+							<AccountMenu />
+						) : (
+							<Link href={loginLink.href} className={routeLinkClass}>
+								{loginLink.label}
+							</Link>
+						)}
+					</nav>
+					<div className="flex items-center gap-3 md:hidden">
+						{renderVisitorSessionButton()}
+						<button
+							type="button"
+							className={iconButtonClass}
+							aria-expanded={open}
+							aria-label={open ? "Close menu" : "Open menu"}
+							onClick={() => setOpen((value) => !value)}
+						>
+							{open ? <AiOutlineClose size={22} /> : <AiOutlineMenu size={22} />}
+						</button>
+					</div>
 				</div>
 			</div>
 			<div
@@ -138,15 +169,15 @@ export default function PublicNav({
 						)}
 						{loggedIn
 							? accountMenuLinks.map((link) => (
-									<Link
-										key={link.href}
-										href={link.href}
-										onClick={close}
-										className={`${routeLinkClass} block py-3`}
-									>
-										{link.label}
-									</Link>
-								))
+								<Link
+									key={link.href}
+									href={link.href}
+									onClick={close}
+									className={`${routeLinkClass} block py-3`}
+								>
+									{link.label}
+								</Link>
+							))
 							: null}
 						{loggedIn ? (
 							<LogoutButton className="block py-3 text-left" />
