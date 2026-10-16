@@ -1,4 +1,5 @@
 import HomeLink from "@/components/layout/HomeLink";
+import SiteHeaderShell from "@/components/layout/SiteHeaderShell";
 
 const shimmer =
 	"relative overflow-hidden before:absolute before:inset-0 before:animate-[loading-shimmer_1.8s_ease-in-out_infinite] before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff]/35 before:to-transparent motion-reduce:before:animate-none";
@@ -6,12 +7,9 @@ const shimmer =
 export default function Loading() {
 	return (
 		<div className="dark min-h-screen bg-[#07080d] text-zinc-100">
-			<header className="border-b border-zinc-800 bg-[#07080d]">
-				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center px-5 md:px-0">
-					<HomeLink />
-				</div>
-				<div className={`${shimmer} h-0.5 w-full bg-zinc-900`} />
-			</header>
+			<SiteHeaderShell>
+				<HomeLink />
+			</SiteHeaderShell>
 			<main className="px-5 py-16 md:py-24">
 				<div className="mx-auto max-w-[50rem]">
 					<div className={`${shimmer} h-4 w-20 bg-zinc-900`} />

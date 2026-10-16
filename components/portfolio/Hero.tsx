@@ -11,7 +11,7 @@ export default function Hero({ publicProfile }: { publicProfile: PublicProfile }
 	);
 
 	return (
-		<section id="about" className="px-5 pb-16 pt-28 md:min-h-screen">
+		<section id="about" className="px-5 pb-16 pt-16 md:min-h-screen md:pt-24">
 			<div className="mx-auto grid w-full max-w-[1120px] items-center gap-12 md:grid-cols-2">
 				<div>
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">

@@ -1,4 +1,5 @@
 import HomeLink from "@/components/layout/HomeLink";
+import SiteHeaderShell from "@/components/layout/SiteHeaderShell";
 
 const shimmer =
 	"relative overflow-hidden before:absolute before:inset-0 before:animate-[loading-shimmer_1.8s_ease-in-out_infinite] before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff]/35 before:to-transparent motion-reduce:before:animate-none";
@@ -6,21 +7,18 @@ const shimmer =
 export default function Loading() {
 	return (
 		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">
-			<header className="sticky top-0 z-20 border-b border-zinc-800 bg-[#07080d]">
-				<div className="mx-auto flex h-20 w-full max-w-[1120px] items-center justify-between px-5">
-					<HomeLink />
-					<div className="hidden items-center gap-8 md:flex">
-						<div className={`${shimmer} h-3 w-14 bg-zinc-900`} />
-						<div className={`${shimmer} h-3 w-14 bg-zinc-900`} />
-						<div className={`${shimmer} h-3 w-16 bg-zinc-900`} />
-						<div className={`${shimmer} h-3 w-12 bg-zinc-900`} />
-					</div>
+			<SiteHeaderShell>
+				<HomeLink />
+				<div className="hidden items-center gap-8 md:flex">
+					<div className={`${shimmer} h-3 w-14 bg-zinc-900`} />
+					<div className={`${shimmer} h-3 w-14 bg-zinc-900`} />
+					<div className={`${shimmer} h-3 w-16 bg-zinc-900`} />
+					<div className={`${shimmer} h-3 w-12 bg-zinc-900`} />
 				</div>
-				<div className={`${shimmer} h-0.5 w-full bg-zinc-900`} />
-			</header>
+			</SiteHeaderShell>
 
 			<main className="flex-1">
-				<section className="px-5 pb-16 pt-28 md:min-h-[calc(100vh-5rem)]">
+				<section className="px-5 pb-16 pt-16 md:min-h-[calc(100vh-5rem)] md:pt-24">
 					<div className="mx-auto grid w-full max-w-[1120px] items-center gap-12 md:grid-cols-2">
 						<div>
 							<div className={`${shimmer} h-3 w-28 bg-zinc-900`} />

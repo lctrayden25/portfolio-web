@@ -5,10 +5,9 @@ import MarkdownEditor from "@/components/blogs/MarkdownEditor";
 import DeletePostButton from "@/components/blogs/DeletePostButton";
 import InputWrapper from "@/components/form/InputWrapper";
 import BackButton from "@/components/layout/BackButton";
-import SiteHeader from "@/components/layout/SiteHeader";
 import { savePost } from "@/lib/backend/mutation/postActions";
 import { PostStatus } from "@/lib/backend/type/enum";
-import { blogsLink, blogsPageLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
+import { blogsLink } from "@/lib/frontend/helper/navbarLinks";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -131,79 +130,71 @@ export default function PostEditor({
 	}
 
 	return (
-		<div className="min-h-screen bg-[#07080d] text-zinc-100">
-			<SiteHeader
-				brandHref={portfolioLink.href}
-				currentHref={blogsLink.href}
-				loggedIn
-				links={blogsPageLinks}
-			/>
-			<main className="px-5 py-16 md:py-24">
-				<div className="mx-auto max-w-[50rem]">
-					<BackButton href={blogsLink.href} />
-					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">Writing</p>
-					<h2 className="py-4 text-zinc-100">{post ? "Edit post" : "New post"}</h2>
-					<form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-8">
-						<InputWrapper label="Title">
-							<FieldInput className={fieldClass} {...register("title", { required: true })} />
-						</InputWrapper>
-						<InputWrapper label="Status">
-							<Controller
-								control={control}
-								name="status"
-								rules={{ required: true }}
-								render={({ field }) => (
-									<Select
-										options={statusOptions}
-										value={statusOptions.find((option) => option.value === field.value)}
-										onChange={(selected: StatusOption | null) =>
-											field.onChange(selected?.value ?? PostStatus.DRAFT)
-										}
-										isSearchable={false}
-										placeholder=""
-										styles={selectStyles as StylesConfig<StatusOption, false>}
-									/>
-								)}
-							/>
-						</InputWrapper>
-						<InputWrapper label="Tags">
-							<Controller
-								control={control}
-								name="tags"
-								render={({ field }) => (
-									<Select
-										isMulti
-										options={options}
-										value={options.filter((option) => field.value.includes(option.value))}
-										onChange={(selected: readonly TagOption[]) =>
-											field.onChange(selected.map((option) => option.value))
-										}
-										placeholder=""
-										styles={selectStyles as StylesConfig<TagOption, true>}
-									/>
-								)}
-							/>
-						</InputWrapper>
-						<InputWrapper label="Content">
-							<Controller
-								control={control}
-								name="content"
-								rules={{ required: true }}
-								render={({ field }) => (
-									<MarkdownEditor value={field.value} onChange={field.onChange} />
-								)}
-							/>
-						</InputWrapper>
-						{error ? <p className="text-sm text-zinc-400">{error}</p> : null}
-						<div className="flex min-w-0 items-start justify-between gap-x-6 gap-y-3">
-							<button type="submit" disabled={pending} className={`${textButtonClass} shrink-0 text-[#8b7cff]`}>
-								{pending ? "Saving" : "Save"}
-							</button>
-							{post ? <DeletePostButton slug={post.slug} /> : null}
-						</div>
-					</form>
-				</div>
-			</main>
-		</div>
+		<main className="px-5 py-16 md:py-24">
+			<div className="mx-auto max-w-[50rem]">
+				<BackButton href={blogsLink.href} />
+				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">Writing</p>
+				<h2 className="py-4 text-zinc-100">{post ? "Edit post" : "New post"}</h2>
+				<form onSubmit={handleSubmit(onSubmit)} className="mt-8 flex flex-col gap-8">
+					<InputWrapper label="Title">
+						<FieldInput className={fieldClass} {...register("title", { required: true })} />
+					</InputWrapper>
+					<InputWrapper label="Status">
+						<Controller
+							control={control}
+							name="status"
+							rules={{ required: true }}
+							render={({ field }) => (
+								<Select
+									options={statusOptions}
+									value={statusOptions.find((option) => option.value === field.value)}
+									onChange={(selected: StatusOption | null) =>
+										field.onChange(selected?.value ?? PostStatus.DRAFT)
+									}
+									isSearchable={false}
+									placeholder=""
+									styles={selectStyles as StylesConfig<StatusOption, false>}
+								/>
+							)}
+						/>
+					</InputWrapper>
+					<InputWrapper label="Tags">
+						<Controller
+							control={control}
+							name="tags"
+							render={({ field }) => (
+								<Select
+									isMulti
+									options={options}
+									value={options.filter((option) => field.value.includes(option.value))}
+									onChange={(selected: readonly TagOption[]) =>
+										field.onChange(selected.map((option) => option.value))
+									}
+									placeholder=""
+									styles={selectStyles as StylesConfig<TagOption, true>}
+								/>
+							)}
+						/>
+					</InputWrapper>
+					<InputWrapper label="Content">
+						<Controller
+							control={control}
+							name="content"
+							rules={{ required: true }}
+							render={({ field }) => (
+								<MarkdownEditor value={field.value} onChange={field.onChange} />
+							)}
+						/>
+					</InputWrapper>
+					{error ? <p className="text-sm text-zinc-400">{error}</p> : null}
+					<div className="flex min-w-0 items-start justify-between gap-x-6 gap-y-3">
+						<button type="submit" disabled={pending} className={`${textButtonClass} shrink-0 text-[#8b7cff]`}>
+							{pending ? "Saving" : "Save"}
+						</button>
+						{post ? <DeletePostButton slug={post.slug} /> : null}
+					</div>
+				</form>
+			</div>
+		</main>
 	);
 }
