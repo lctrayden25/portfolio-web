@@ -21,6 +21,32 @@ type StorageFile = { name: string; url: string };
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
+const settingsSections = [
+	{ id: "account", label: "Account" },
+	{ id: "tags", label: "Tags" },
+	{ id: "storage", label: "Storage" },
+	{ id: "visitor", label: "Visitor" },
+] as const;
+
+type SectionId = (typeof settingsSections)[number]["id"];
+
+function resolveSection(value: string | null | undefined): SectionId {
+	return (
+		settingsSections.find((item) => item.id === value)?.id ??
+		settingsSections[0].id
+	);
+}
+
+function sectionUrl(id: SectionId) {
+	const url = new URL(window.location.href);
+	if (id === settingsSections[0].id) {
+		url.searchParams.delete("section");
+	} else {
+		url.searchParams.set("section", id);
+	}
+	return `${url.pathname}${url.search}`;
+}
+
 const SettingsPageClient = ({
 	initialSection,
 	initialFiles,
@@ -34,15 +60,7 @@ const SettingsPageClient = ({
 	initialVisitorData: VisitorData[] | null;
 	initialTags: TagItem[];
 }) => {
-	const settingsSections = useMemo(
-		() => [
-			{ id: "account", label: "Account" },
-			{ id: "tags", label: "Tags" },
-			{ id: "storage", label: "Storage" },
-			{ id: "visitor", label: "Visitor" },
-		],
-		[]
-	);
+	const [section, setSection] = useState(() => resolveSection(initialSection));
 
 	// Keep panel instances stable so tab switches don't remount and flash.
 	const panels = useMemo(
@@ -60,10 +78,12 @@ const SettingsPageClient = ({
 		[initialFiles, initialPageToken, initialVisitorData, initialTags]
 	);
 
-	const initial =
-		settingsSections.find((item) => item.id === initialSection)?.id ??
-		settingsSections[0].id;
-	const [section, setSection] = useState(initial);
+	const selectSection = (id: SectionId) => {
+		if (id === section) return;
+		setSection(id);
+		// Update the URL without a Next.js navigation / RSC refetch.
+		window.history.replaceState(window.history.state, "", sectionUrl(id));
+	};
 
 	return (
 		<div className="min-h-screen bg-[#07080d] text-zinc-100">
@@ -99,7 +119,7 @@ const SettingsPageClient = ({
 										key={item.id}
 										type="button"
 										aria-current={current ? "true" : undefined}
-										onClick={() => setSection(item.id)}
+										onClick={() => selectSection(item.id)}
 										className={`${textButtonClass} py-2 text-left ${current ? "text-[#8b7cff]" : "text-zinc-400 hover:text-zinc-100"}`}
 									>
 										{item.label}
@@ -114,7 +134,7 @@ const SettingsPageClient = ({
 								hidden={section !== item.id}
 								className="min-w-0 flex-1"
 							>
-								{panels[item.id as keyof typeof panels]}
+								{panels[item.id]}
 							</div>
 						))}
 					</div>
