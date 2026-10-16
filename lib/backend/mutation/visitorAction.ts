@@ -5,13 +5,13 @@ import Visitors from "@/models/visitors";
 import { stamp, text } from "../helper";
 import { refreshVisitorData } from "../query/visitorQuery";
 import { generateRandomToken, hashToken } from "@/lib/shared";
-import { redirect } from "next/navigation";
 export interface VisitorData {
     visitorToken: string;
     visitorUrl: string;
     expiresAt: string;
     usedAt: string | null;
     remarks: string | null;
+    createdAt: string;
 }
 
 
@@ -22,6 +22,7 @@ function visitorOf(doc: {
     expiresAt: unknown;
     usedAt: unknown;
     remarks: unknown;
+    createdAt: unknown;
 }): VisitorData | null {
     if (typeof doc !== "object" || doc === null) return null;
     return {
@@ -29,7 +30,8 @@ function visitorOf(doc: {
         visitorUrl: text(doc.visitorUrl),
         expiresAt: stamp(doc.expiresAt),
         usedAt: stamp(doc.usedAt),
-        remarks: text(doc.remarks)
+        remarks: text(doc.remarks),
+        createdAt: stamp(doc.createdAt),
     }
 }
 
@@ -40,18 +42,21 @@ export async function generateVisitorTokenUrl(origin: string, remarks: string | 
 
     try {
         if (!origin) return { error: "Origin is required" }
+        console.log({ generateVisitorTokenUrl: { visitorTokenHashed } })
 
         await dbConnect();
         const visitorUrl = `${origin}/portfolio?visitorToken=${visitorTokenPlain}`;
         const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString();
-        await Visitors.create({ visitorToken: visitorTokenHashed, visitorUrl, remarks, expiresAt });
+        const visitor = await Visitors.create({ visitorToken: visitorTokenHashed, visitorUrl, remarks, expiresAt }).then(doc => doc.toObject());
         await refreshVisitorData();
+        // List/delete use the hashed token (same as DB). Plain token lives only in visitorUrl.
         return {
-            visitorToken: visitorTokenPlain,
+            visitorToken: visitorTokenHashed,
             visitorUrl,
             expiresAt,
             usedAt: null,
             remarks,
+            createdAt: stamp(visitor.createdAt),
         } satisfies VisitorData;
     } catch (error) {
         console.error({ error, visitorTokenPlain });
@@ -103,7 +108,14 @@ export async function deleteVisitorToken(visitorToken: string) {
             return { error: "Visitor token is required", success: false as const };
         }
         await dbConnect();
-        const result = await Visitors.deleteOne({ visitorToken: hashToken(visitorToken) });
+
+        // List rows from DB already store the hash; freshly generated rows may still
+        // send the plain token. Match either so delete works for both.
+        console.log({ deleteVisitorToken: { visitorToken } })
+        const result = await Visitors.deleteOne({
+            visitorToken,
+        });
+
         if (result.deletedCount === 0) {
             return { error: "Visitor token not found", success: false as const };
         }

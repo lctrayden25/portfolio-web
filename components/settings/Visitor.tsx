@@ -74,6 +74,7 @@ const Visitor = ({
                         expiresAt: result.expiresAt,
                         usedAt: result.usedAt,
                         remarks: result.remarks,
+                        createdAt: result.createdAt,
                     },
                     ...current,
                 ]);
@@ -179,7 +180,13 @@ const Visitor = ({
                                             {status.label}
                                         </span>
                                     </div>
-                                    <dl className="mt-4 grid gap-2 text-xs uppercase tracking-[0.18em] text-zinc-500 sm:grid-cols-2">
+                                    <dl className="mt-4 grid gap-2 text-xs uppercase tracking-[0.18em] text-zinc-500 sm:grid-cols-3">
+                                        <div>
+                                            <dt className="text-zinc-600">Created</dt>
+                                            <dd className="mt-1 normal-case tracking-normal text-zinc-400">
+                                                {formatDate(visitor.createdAt)}
+                                            </dd>
+                                        </div>
                                         <div>
                                             <dt className="text-zinc-600">Expires</dt>
                                             <dd className="mt-1 normal-case tracking-normal text-zinc-400">
