@@ -4,6 +4,7 @@ import dbConnect from "../dbConnect"
 import { revalidateTag, unstable_cache } from "next/cache";
 import { stamp, text } from "../helper";
 import { VisitorData } from "../mutation/visitorAction";
+import { isVisitorType, VisitorType } from "../type/enum";
 
 const VISITOR_TAG = "visitors";
 
@@ -11,7 +12,7 @@ export async function getVisitorData() {
     try {
         await dbConnect();
         const visitors = await Visitors.find()
-            .select("visitorToken visitorUrl expiresAt usedAt remarks createdAt")
+            .select("visitorToken visitorUrl expiresAt usedAt remarks type createdAt")
             .sort({ createdAt: -1 })
             .lean();
 
@@ -22,6 +23,7 @@ export async function getVisitorData() {
                 expiresAt: stamp(visitor.expiresAt),
                 usedAt: stamp(visitor.usedAt) || null,
                 remarks: text(visitor.remarks) || null,
+                type: isVisitorType(visitor.type) ? visitor.type : VisitorType.TESTER,
                 createdAt: stamp(visitor.createdAt),
             } as VisitorData;
         });

@@ -1,3 +1,4 @@
+import { VisitorType } from "@/lib/backend/type/enum";
 import { Schema, model, models } from "mongoose";
 
 const visitorsSchema = new Schema({
@@ -22,6 +23,13 @@ const visitorsSchema = new Schema({
         type: String,
         required: false,
         default: null
+    },
+    type: {
+        type: String,
+        required: false,
+        nullable: true,
+        enum: Object.values(VisitorType),
+        default: VisitorType.TESTER
     }
 }, {
     timestamps: true,

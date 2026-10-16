@@ -2,12 +2,16 @@
 
 import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import { FieldTextarea } from "@/components/form/FieldInput";
+import FieldSelect, {
+    type FieldSelectOption,
+} from "@/components/form/FieldSelect";
 import InputWrapper from "@/components/form/InputWrapper";
 import {
     deleteVisitorToken,
     generateVisitorTokenUrl,
     type VisitorData,
 } from "@/lib/backend/mutation/visitorAction";
+import { VisitorType } from "@/lib/backend/type/enum";
 import { formatDateTime } from "@/lib/shared";
 import { useState } from "react";
 import { AiOutlineLink } from "react-icons/ai";
@@ -20,6 +24,17 @@ const fieldClass =
 
 const textButtonClass =
     "rounded-none bg-transparent bg-none p-0 text-xs uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
+
+type VisitorTypeOption = FieldSelectOption<VisitorType>;
+
+const visitorTypeOptions: VisitorTypeOption[] = [
+    { value: VisitorType.TESTER, label: "Tester" },
+    { value: VisitorType.VISITOR, label: "Visitor" },
+];
+
+function visitorTypeLabel(type: VisitorType) {
+    return visitorTypeOptions.find((option) => option.value === type)?.label ?? type;
+}
 
 function visitorStatus(visitor: VisitorData) {
     if (visitor.usedAt) return { label: "Used", tone: "text-zinc-500" as const };
@@ -35,6 +50,7 @@ const Visitor = ({
     initialVisitorData: VisitorData[] | null;
 }) => {
     const [remarks, setRemarks] = useState("");
+    const [type, setType] = useState<VisitorType | null>(VisitorType.TESTER);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [visitors, setVisitors] = useState<VisitorData[]>(
@@ -49,7 +65,11 @@ const Visitor = ({
         try {
             const origin = window.location.origin;
             const trimmed = remarks.trim();
-            const result = await generateVisitorTokenUrl(origin, trimmed || null);
+            const result = await generateVisitorTokenUrl(
+                origin,
+                trimmed || null,
+                type || undefined
+            );
             if ("error" in result && result.error) {
                 setError(result.error);
                 return;
@@ -62,11 +82,13 @@ const Visitor = ({
                         expiresAt: result.expiresAt,
                         usedAt: result.usedAt,
                         remarks: result.remarks,
+                        type: result.type,
                         createdAt: result.createdAt,
                     },
                     ...current,
                 ]);
                 setRemarks("");
+                setType(null);
             }
         } finally {
             setSaving(false);
@@ -115,6 +137,19 @@ const Visitor = ({
                 The visitor settings for projects page.
             </p>
             <div className="mt-8 flex flex-col gap-6">
+                <InputWrapper label="Type">
+                    <FieldSelect
+                        options={visitorTypeOptions}
+                        value={visitorTypeOptions.find(
+                            (option) => option.value === type
+                        )}
+                        onChange={(selected: VisitorTypeOption | null) =>
+                            setType(selected?.value ?? VisitorType.TESTER)
+                        }
+                        isDisabled={saving}
+                        isSearchable={false}
+                    />
+                </InputWrapper>
                 <InputWrapper label="Remark">
                     <FieldTextarea
                         className={fieldClass}
@@ -168,7 +203,13 @@ const Visitor = ({
                                             {status.label}
                                         </span>
                                     </div>
-                                    <dl className="mt-4 grid gap-2 text-xs uppercase tracking-[0.18em] text-zinc-500 sm:grid-cols-3">
+                                    <dl className="mt-4 grid gap-2 text-xs uppercase tracking-[0.18em] text-zinc-500 sm:grid-cols-2 lg:grid-cols-4">
+                                        <div>
+                                            <dt className="text-zinc-600">Type</dt>
+                                            <dd className="mt-1 normal-case tracking-normal text-zinc-400">
+                                                {visitorTypeLabel(visitor.type)}
+                                            </dd>
+                                        </div>
                                         <div>
                                             <dt className="text-zinc-600">Created</dt>
                                             <dd className="mt-1 normal-case tracking-normal text-zinc-400">

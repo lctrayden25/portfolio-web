@@ -5,6 +5,7 @@ import Visitors from "@/models/visitors";
 import { stamp, text } from "../helper";
 import { refreshVisitorData } from "../query/visitorQuery";
 import { generateRandomToken, hashToken } from "@/lib/shared";
+import { isVisitorType, VisitorType } from "@/lib/backend/type/enum";
 import { cookies } from "next/headers";
 export interface VisitorData {
     visitorToken: string;
@@ -12,6 +13,7 @@ export interface VisitorData {
     expiresAt: string | null;
     usedAt: string | null;
     remarks: string | null;
+    type: VisitorType;
     createdAt: string;
 }
 
@@ -24,6 +26,7 @@ function visitorOf(doc: {
     expiresAt: unknown;
     usedAt: unknown;
     remarks: unknown;
+    type: unknown;
     createdAt: unknown;
 }): VisitorData | null {
     if (typeof doc !== "object" || doc === null) return null;
@@ -33,17 +36,23 @@ function visitorOf(doc: {
         expiresAt: stamp(doc.expiresAt),
         usedAt: stamp(doc.usedAt),
         remarks: text(doc.remarks),
+        type: isVisitorType(doc.type) ? doc.type : VisitorType.TESTER,
         createdAt: stamp(doc.createdAt),
     }
 }
 
-export async function generateVisitorTokenUrl(origin: string, remarks: string | null = null) {
+export async function generateVisitorTokenUrl(
+    origin: string,
+    remarks: string | null = null,
+    type: VisitorType = VisitorType.TESTER,
+) {
 
     const visitorTokenPlain = generateRandomToken()
     const visitorTokenHashed = hashToken(visitorTokenPlain);
 
     try {
         if (!origin) return { error: "Origin is required" }
+        if (type && !isVisitorType(type)) return { error: "Visitor type is invalid" }
         console.log({ generateVisitorTokenUrl: { visitorTokenHashed } })
 
         await dbConnect();
@@ -53,6 +62,7 @@ export async function generateVisitorTokenUrl(origin: string, remarks: string | 
             visitorToken: visitorTokenHashed,
             visitorUrl,
             remarks,
+            type,
         }).then(doc => doc.toObject());
         await refreshVisitorData();
         // List/delete use the hashed token (same as DB). Plain token lives only in visitorUrl.
@@ -62,6 +72,7 @@ export async function generateVisitorTokenUrl(origin: string, remarks: string | 
             expiresAt: null,
             usedAt: null,
             remarks,
+            type,
             createdAt: stamp(visitor.createdAt),
         } satisfies VisitorData;
     } catch (error) {

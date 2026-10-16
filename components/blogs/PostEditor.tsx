@@ -1,6 +1,9 @@
 "use client";
 
 import FieldInput from "@/components/form/FieldInput";
+import FieldSelect, {
+	type FieldSelectOption,
+} from "@/components/form/FieldSelect";
 import MarkdownEditor from "@/components/blogs/MarkdownEditor";
 import DeletePostButton from "@/components/blogs/DeletePostButton";
 import InputWrapper from "@/components/form/InputWrapper";
@@ -11,7 +14,6 @@ import { blogsLink } from "@/lib/frontend/helper/navbarLinks";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import Select, { type StylesConfig } from "react-select";
 
 const fieldClass =
 	"dark-field rounded-none border-zinc-800 bg-[#0e1016] text-zinc-100 shadow-none outline-none ring-0 placeholder:text-zinc-500 focus:border-[#8b7cff]";
@@ -19,64 +21,8 @@ const fieldClass =
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
-type TagOption = { value: string; label: string };
-
-const selectStyles = {
-	control: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		backgroundColor: "#0e1016",
-		border: "1px solid #27272a",
-		borderRadius: 0,
-		boxShadow: "none",
-		minHeight: "48px",
-	}),
-	input: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		color: "#f4f4f5",
-	}),
-	menu: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		backgroundColor: "#0e1016",
-		border: "1px solid #27272a",
-		borderRadius: 0,
-	}),
-	option: (
-		baseStyles: Record<string, unknown>,
-		state: { isFocused: boolean }
-	) => ({
-		...baseStyles,
-		backgroundColor: state.isFocused ? "#18181b" : "#0e1016",
-		color: "#f4f4f5",
-	}),
-	placeholder: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		color: "#71717a",
-	}),
-	multiValue: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		backgroundColor: "#27272a",
-		borderRadius: 0,
-	}),
-	multiValueLabel: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		color: "#f4f4f5",
-	}),
-	multiValueRemove: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		color: "#a1a1aa",
-	}),
-	singleValue: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		color: "#f4f4f5",
-	}),
-	indicatorSeparator: () => ({ display: "none" }),
-	dropdownIndicator: (baseStyles: Record<string, unknown>) => ({
-		...baseStyles,
-		color: "#a1a1aa",
-	}),
-};
-
-type StatusOption = { value: PostStatus; label: string };
+type TagOption = FieldSelectOption;
+type StatusOption = FieldSelectOption<PostStatus>;
 
 const statusOptions: StatusOption[] = [
 	{ value: PostStatus.DRAFT, label: "Draft" },
@@ -95,7 +41,13 @@ export default function PostEditor({
 	post,
 	tagOptions,
 }: {
-	post?: { slug: string; title: string; content: string; tags: string[]; status: PostStatus };
+	post?: {
+		slug: string;
+		title: string;
+		content: string;
+		tags: string[];
+		status: PostStatus;
+	};
 	tagOptions: string[];
 }) {
 	const router = useRouter();
@@ -145,15 +97,13 @@ export default function PostEditor({
 							name="status"
 							rules={{ required: true }}
 							render={({ field }) => (
-								<Select
+								<FieldSelect
 									options={statusOptions}
 									value={statusOptions.find((option) => option.value === field.value)}
 									onChange={(selected: StatusOption | null) =>
 										field.onChange(selected?.value ?? PostStatus.DRAFT)
 									}
 									isSearchable={false}
-									placeholder=""
-									styles={selectStyles as StylesConfig<StatusOption, false>}
 								/>
 							)}
 						/>
@@ -163,15 +113,13 @@ export default function PostEditor({
 							control={control}
 							name="tags"
 							render={({ field }) => (
-								<Select
+								<FieldSelect
 									isMulti
 									options={options}
 									value={options.filter((option) => field.value.includes(option.value))}
 									onChange={(selected: readonly TagOption[]) =>
 										field.onChange(selected.map((option) => option.value))
 									}
-									placeholder=""
-									styles={selectStyles as StylesConfig<TagOption, true>}
 								/>
 							)}
 						/>
