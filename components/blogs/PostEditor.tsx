@@ -8,6 +8,7 @@ import MarkdownEditor from "@/components/blogs/MarkdownEditor";
 import DeletePostButton from "@/components/blogs/DeletePostButton";
 import InputWrapper from "@/components/form/InputWrapper";
 import BackButton from "@/components/layout/BackButton";
+import { sitePageMainClass } from "@/components/layout/SiteHeaderShell";
 import { savePost } from "@/lib/backend/mutation/postActions";
 import { PostStatus } from "@/lib/backend/type/enum";
 import { blogsLink } from "@/lib/frontend/helper/navbarLinks";
@@ -82,7 +83,7 @@ export default function PostEditor({
 	}
 
 	return (
-		<main className="px-5 py-16 md:py-24">
+		<main className={sitePageMainClass}>
 			<div className="mx-auto max-w-[50rem]">
 				<BackButton href={blogsLink.href} />
 				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">Writing</p>

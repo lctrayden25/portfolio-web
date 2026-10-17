@@ -1,9 +1,11 @@
+import { sitePageMainClass } from "@/components/layout/SiteHeaderShell";
+
 const shimmer =
 	"relative overflow-hidden before:absolute before:inset-0 before:animate-[loading-shimmer_1.8s_ease-in-out_infinite] before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff]/35 before:to-transparent motion-reduce:before:animate-none";
 
 export default function PostArticleLoading() {
 	return (
-		<main className="px-5 py-16 md:py-24">
+		<main className={sitePageMainClass}>
 			<article className="mx-auto min-w-0 max-w-[50rem]">
 				<div className={`${shimmer} h-4 w-20 bg-zinc-900`} />
 				<div className={`${shimmer} mt-8 h-3 w-28 bg-zinc-900`} />

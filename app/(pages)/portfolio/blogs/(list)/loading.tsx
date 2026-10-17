@@ -1,9 +1,11 @@
+import { sitePageMainClass } from "@/components/layout/SiteHeaderShell";
+
 const shimmer =
 	"relative overflow-hidden before:absolute before:inset-0 before:animate-[loading-shimmer_1.8s_ease-in-out_infinite] before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff]/35 before:to-transparent motion-reduce:before:animate-none";
 
 export default function Loading() {
 	return (
-		<main className="px-5 py-16 md:py-24">
+		<main className={sitePageMainClass}>
 			<div className="mx-auto max-w-[1120px]">
 				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 					Writing

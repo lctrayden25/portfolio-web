@@ -1,5 +1,6 @@
 import AccessNotice from "@/components/layout/AccessNotice";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { sitePageMainClass } from "@/components/layout/SiteHeaderShell";
 import { hasSession } from "@/lib/backend/helper";
 import { notFoundLinks, portfolioLink } from "@/lib/frontend/helper/navbarLinks";
 
@@ -11,7 +12,7 @@ export default async function InvalidPage() {
 				loggedIn={await hasSession()}
 				links={notFoundLinks}
 			/>
-			<main className="px-5 py-16 md:py-24">
+			<main className={sitePageMainClass}>
 				<div className="mx-auto max-w-[1120px]">
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 						Visitor link

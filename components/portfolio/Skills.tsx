@@ -1,4 +1,5 @@
-import { FaJava, FaNodeJs, FaReact } from "react-icons/fa";
+import { sitePortfolioSectionClass } from "@/components/layout/SiteHeaderShell";
+import { FaNodeJs, FaReact } from "react-icons/fa";
 import {
 	SiAmazonaws,
 	SiApollographql,
@@ -42,7 +43,7 @@ const skills = [
 
 export default function Skills() {
 	return (
-		<section id="skills" className="px-5 pb-16 pt-36 md:pb-24 md:pt-44">
+		<section id="skills" className={sitePortfolioSectionClass}>
 			<div className="mx-auto max-w-[1120px]">
 				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 					Skills

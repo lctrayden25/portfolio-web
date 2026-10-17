@@ -1,4 +1,5 @@
 import AccessNotice from "@/components/layout/AccessNotice";
+import { sitePortfolioSectionClass } from "@/components/layout/SiteHeaderShell";
 import ProjectDialog from "@/components/portfolio/ProjectDialog";
 import { toPublicProjects } from "@/lib/frontend/helper/publicProject";
 
@@ -13,7 +14,7 @@ export default function Projects({ projects, isVisitor, loggedIn }: ProjectsProp
 	const canAccess = isVisitor || loggedIn;
 
 	return (
-		<section id="projects" className="px-5 pb-16 pt-36 md:pb-24 md:pt-44">
+		<section id="projects" className={sitePortfolioSectionClass}>
 			<div className="mx-auto max-w-[1120px]">
 				<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 					Projects

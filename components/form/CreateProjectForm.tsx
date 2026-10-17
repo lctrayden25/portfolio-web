@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import InputWrapper from "./InputWrapper";
 import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { sitePageMainClass } from "@/components/layout/SiteHeaderShell";
 import {
 	createProjectLinks,
 	dashboardLink,
@@ -272,7 +273,7 @@ const CreateProjectForm = ({
 				showLogout
 				links={createProjectLinks}
 			/>
-			<main className="px-5 py-16 md:py-24">
+			<main className={sitePageMainClass}>
 				<div className="mx-auto min-w-0 max-w-[50rem] overflow-x-clip">
 					<BackButton href={dashboardLink.href} />
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">

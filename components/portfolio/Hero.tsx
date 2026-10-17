@@ -1,3 +1,4 @@
+import { sitePortfolioSectionClass } from "@/components/layout/SiteHeaderShell";
 import HeroContacts from "@/components/portfolio/HeroContacts";
 import HeroStage from "@/components/portfolio/HeroStage";
 import { PublicProfile } from "@/lib/backend/query/publicProfileQuery";
@@ -11,7 +12,7 @@ export default function Hero({ publicProfile }: { publicProfile: PublicProfile }
 	);
 
 	return (
-		<section id="about" className="px-5 pb-16 pt-16 md:min-h-screen md:pt-24">
+		<section id="about" className={`${sitePortfolioSectionClass} md:min-h-screen`}>
 			<div className="mx-auto grid w-full max-w-[1120px] items-center gap-12 md:grid-cols-2">
 				<div>
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">

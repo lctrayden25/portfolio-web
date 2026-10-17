@@ -1,5 +1,7 @@
 import HomeLink from "@/components/layout/HomeLink";
-import SiteHeaderShell from "@/components/layout/SiteHeaderShell";
+import SiteHeaderShell, {
+	sitePortfolioSectionClass,
+} from "@/components/layout/SiteHeaderShell";
 
 const shimmer =
 	"relative overflow-hidden before:absolute before:inset-0 before:animate-[loading-shimmer_1.8s_ease-in-out_infinite] before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff]/35 before:to-transparent motion-reduce:before:animate-none";
@@ -18,7 +20,7 @@ export default function Loading() {
 			</SiteHeaderShell>
 
 			<main className="flex-1">
-				<section className="px-5 pb-16 pt-16 md:min-h-[calc(100vh-5rem)] md:pt-24">
+				<section className={`${sitePortfolioSectionClass} md:min-h-[calc(100vh-5rem)]`}>
 					<div className="mx-auto grid w-full max-w-[1120px] items-center gap-12 md:grid-cols-2">
 						<div>
 							<div className={`${shimmer} h-3 w-28 bg-zinc-900`} />
@@ -40,7 +42,7 @@ export default function Loading() {
 					</div>
 				</section>
 
-				<section className="px-5 pb-16 pt-20 md:pb-24 md:pt-28">
+				<section className={sitePortfolioSectionClass}>
 					<div className="mx-auto max-w-[1120px]">
 						<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 							Skills
@@ -60,7 +62,7 @@ export default function Loading() {
 					</div>
 				</section>
 
-				<section className="px-5 pb-16 pt-20 md:pb-24 md:pt-28">
+				<section className={sitePortfolioSectionClass}>
 					<div className="mx-auto max-w-[1120px]">
 						<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
 							Projects

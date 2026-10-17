@@ -3,6 +3,7 @@
 import DeleteConfirmButton from "@/components/DeleteConfirmButton";
 import BackButton from "@/components/layout/BackButton";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { sitePageMainClass } from "@/components/layout/SiteHeaderShell";
 import { isRenderableImageSrc } from "@/lib/frontend/helper/publicProject";
 import {
 	dashboardLink,
@@ -82,7 +83,7 @@ const DashboardPageClient = ({ projects }: { projects: DashboardProject[] }) => 
 				links={dashboardPageLinks}
 			/>
 
-			<main className="px-5 py-16 md:py-24">
+			<main className={sitePageMainClass}>
 				<div className="mx-auto max-w-[1120px]">
 					<BackButton href={portfolioLink.href} />
 					<p className="text-xs uppercase tracking-[0.3em] text-[#8b7cff]">
