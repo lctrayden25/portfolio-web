@@ -110,7 +110,11 @@ export default function PortfolioStage({
 	useEffect(() => {
 		if (!isVisitor || !visitorSession) return;
 		if (wasVisitorSessionDismissed(visitorSession)) return;
-		openVisitorModal();
+		// Defer open so setState is not synchronous inside the effect body.
+		const id = window.setTimeout(() => {
+			openVisitorModal();
+		}, 0);
+		return () => window.clearTimeout(id);
 	}, [isVisitor, visitorSession, openVisitorModal]);
 
 	useEffect(() => {
@@ -198,12 +202,15 @@ export default function PortfolioStage({
 
 	useLayoutEffect(() => {
 		const initial = readSection();
-		if (initial !== "about") {
-			sectionRef.current = initial;
+		resetScroll();
+		if (initial === "about") return;
+		sectionRef.current = initial;
+		// Defer setState so it is not synchronous inside the layout effect.
+		const id = window.setTimeout(() => {
 			setSection(initial);
 			keep([initial]);
-		}
-		resetScroll();
+		}, 0);
+		return () => window.clearTimeout(id);
 	}, [keep]);
 
 	useEffect(() => {

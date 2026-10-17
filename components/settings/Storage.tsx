@@ -133,7 +133,7 @@ const Storage = ({
 			</div>
 
 			{imageFiles.length > 0 ? (
-				<ul className="project-grid mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+				<ul className="project-grid mt-10 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 xl:grid-cols-4">
 					{imageFiles.map((file) => (
 						<li key={file.name}>
 							<div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
