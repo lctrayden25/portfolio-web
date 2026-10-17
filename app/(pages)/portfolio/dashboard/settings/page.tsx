@@ -1,6 +1,7 @@
 import { listImages } from "@/lib/backend/firebaseStorage";
 import SettingsPageClient from "./page-client";
 import { VisitorData } from "@/lib/backend/mutation/visitorAction";
+import { listIcons, type IconItem } from "@/lib/backend/query/iconQuery";
 import { readCachedVisitorData } from "@/lib/backend/query/visitorQuery";
 import { listTags, type TagItem } from "@/lib/backend/query/tagQuery";
 import { resolveSettingsSection } from "@/lib/frontend/helper/settingsSections";
@@ -14,7 +15,7 @@ export default async function SettingsPage(
 	const section = resolveSettingsSection(searchParams.section);
 
 	// Firebase listing is the slow part — only block first paint when Storage is open.
-	const [storagePage, visitorData, tags] = await Promise.all([
+	const [storagePage, visitorData, tags, icons] = await Promise.all([
 		section === "storage"
 			? listImages().catch((error) => {
 				console.log(error);
@@ -32,6 +33,10 @@ export default async function SettingsPage(
 			console.log(error);
 			return [] as TagItem[];
 		}),
+		listIcons().catch((error) => {
+			console.log(error);
+			return [] as IconItem[];
+		}),
 	]);
 
 	return (
@@ -42,6 +47,7 @@ export default async function SettingsPage(
 			storagePrefetched={section === "storage"}
 			initialVisitorData={visitorData}
 			initialTags={tags}
+			initialIcons={icons}
 		/>
 	);
 }

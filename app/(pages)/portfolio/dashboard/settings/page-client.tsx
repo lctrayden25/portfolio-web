@@ -23,7 +23,9 @@ import {
 import { useMemo, useState } from "react";
 import Visitor from "@/components/settings/Visitor";
 import { VisitorData } from "@/lib/backend/mutation/visitorAction";
+import type { IconItem } from "@/lib/backend/query/iconQuery";
 import type { TagItem } from "@/lib/backend/query/tagQuery";
+import Icons from "@/components/settings/Icons";
 
 const textButtonClass =
 	"rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
@@ -36,6 +38,7 @@ const SettingsPageClient = ({
 	storagePrefetched,
 	initialVisitorData,
 	initialTags,
+	initialIcons,
 }: {
 	initialSection?: string;
 	initialFiles: StorageFile[];
@@ -43,6 +46,7 @@ const SettingsPageClient = ({
 	storagePrefetched: boolean;
 	initialVisitorData: VisitorData[] | null;
 	initialTags: TagItem[];
+	initialIcons: IconItem[];
 }) => {
 	const [section, setSection] = useState(() =>
 		resolveSettingsSection(initialSection)
@@ -57,6 +61,7 @@ const SettingsPageClient = ({
 				storage: active === "storage",
 				visitor: active === "visitor",
 				dev: active === "dev",
+				icons: active === "icons",
 			};
 		}
 	);
@@ -76,6 +81,7 @@ const SettingsPageClient = ({
 			),
 			visitor: <Visitor initialVisitorData={initialVisitorData} />,
 			dev: <Dev />,
+			icons: <Icons initialIcons={initialIcons} />,
 		}),
 		[
 			initialFiles,
@@ -83,6 +89,7 @@ const SettingsPageClient = ({
 			storagePrefetched,
 			initialVisitorData,
 			initialTags,
+			initialIcons,
 		]
 	);
 
