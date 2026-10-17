@@ -11,7 +11,7 @@ const iconKey = {
 } as const;
 
 const iconButtonClass =
-	"rounded-full border border-zinc-700 p-3 text-zinc-100 transition-colors hover:border-[#8b7cff]";
+	"group rounded-full border border-zinc-700 p-3 text-zinc-100 transition-colors hover:border-[#8b7cff]";
 
 type ContactItem = { link: string; slug: string };
 
