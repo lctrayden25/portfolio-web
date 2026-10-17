@@ -20,7 +20,7 @@ import {
 	StorageFile,
 	type SettingsSectionId,
 } from "@/lib/frontend/helper/settingsSections";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Visitor from "@/components/settings/Visitor";
 import { VisitorData } from "@/lib/backend/mutation/visitorAction";
 import type { IconItem } from "@/lib/backend/query/iconQuery";
@@ -81,7 +81,11 @@ const SettingsPageClient = ({
 			),
 			visitor: <Visitor initialVisitorData={initialVisitorData} />,
 			dev: <Dev />,
-			icons: <Icons initialIcons={initialIcons} />,
+			icons: (
+				<Suspense fallback={<p className="text-zinc-400">Loading icons</p>}>
+					<Icons initialIcons={initialIcons} />
+				</Suspense>
+			),
 		}),
 		[
 			initialFiles,

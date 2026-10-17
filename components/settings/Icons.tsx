@@ -7,9 +7,10 @@ import FieldSelect, {
 } from "@/components/form/FieldSelect";
 import InputWrapper from "@/components/form/InputWrapper";
 import {
-    getIconComponent,
+    hasIcon,
     IconPreview,
     searchPackIcons,
+    useIconPack,
     type IconPackId,
 } from "@/lib/frontend/helper/iconPacks";
 import { cn } from "@/lib/frontend/helper";
@@ -64,6 +65,8 @@ const Icons = ({ initialIcons = [] }: { initialIcons?: IconItem[] }) => {
     const pack = watch("pack");
     const icon = watch("icon");
     const browserQuery = watch("query");
+    useIconPack(pack);
+    useIconPack(editor?.form.pack ?? pack);
     const browserIcons = useMemo(
         () => (isIconPackId(pack) ? searchPackIcons(pack, browserQuery) : []),
         [pack, browserQuery]
@@ -79,7 +82,7 @@ const Icons = ({ initialIcons = [] }: { initialIcons?: IconItem[] }) => {
     const onCreate = useCallback(
         async (form: CreateForm) => {
             setStatus({ busy: true, error: null, created: false });
-            if (!getIconComponent(form.pack, form.icon)) {
+            if (!(await hasIcon(form.pack, form.icon))) {
                 setStatus({
                     busy: false,
                     error: "That icon was not found in the selected pack",
@@ -140,7 +143,7 @@ const Icons = ({ initialIcons = [] }: { initialIcons?: IconItem[] }) => {
             const form = editor.form;
             setStatus((current) => ({ ...current, busy: true }));
             setEditor((current) => (current ? { ...current, error: null } : current));
-            if (!getIconComponent(form.pack, form.icon)) {
+            if (!(await hasIcon(form.pack, form.icon))) {
                 setEditor((current) =>
                     current
                         ? {

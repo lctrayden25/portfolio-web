@@ -1,32 +1,49 @@
 "use client";
 
-import { createElement } from "react";
+import { createElement, use } from "react";
 import type { IconType } from "react-icons";
-import * as AiIcons from "react-icons/ai";
-import * as BsIcons from "react-icons/bs";
-import * as FaIcons from "react-icons/fa";
-import * as SiIcons from "react-icons/si";
-import * as TbIcons from "react-icons/tb";
 import {
 	ICON_PACKS,
 	type IconPackId,
 	isIconPackId,
 } from "@/lib/shared/iconPacks";
 
-const packs: Record<IconPackId, Record<string, IconType>> = {
-	ai: AiIcons as Record<string, IconType>,
-	fa: FaIcons as Record<string, IconType>,
-	si: SiIcons as Record<string, IconType>,
-	tb: TbIcons as Record<string, IconType>,
-	bs: BsIcons as Record<string, IconType>,
+function packModule(imported: Promise<unknown>) {
+	return imported as Promise<Record<string, IconType>>;
+}
+
+const loaders: Record<IconPackId, () => Promise<Record<string, IconType>>> = {
+	ai: () => packModule(import("react-icons/ai")),
+	fa: () => packModule(import("react-icons/fa")),
+	si: () => packModule(import("react-icons/si")),
+	tb: () => packModule(import("react-icons/tb")),
+	bs: () => packModule(import("react-icons/bs")),
 };
 
+const packCache = new Map<IconPackId, Promise<Record<string, IconType>>>();
+const resolvedPacks = new Map<IconPackId, Record<string, IconType>>();
 const nameCache = new Map<IconPackId, string[]>();
+const emptyPack = Promise.resolve({} as Record<string, IconType>);
 
-export function getIconComponent(pack: string, icon: string): IconType | null {
-	if (!isIconPackId(pack)) return null;
-	const Component = packs[pack][icon];
-	return typeof Component === "function" ? Component : null;
+function loadPack(pack: IconPackId) {
+	const cached = packCache.get(pack);
+	if (cached) return cached;
+	const pending = loaders[pack]().then((icons) => {
+		resolvedPacks.set(pack, icons);
+		return icons;
+	});
+	packCache.set(pack, pending);
+	return pending;
+}
+
+export function useIconPack(pack: string) {
+	return use(isIconPackId(pack) ? loadPack(pack) : emptyPack);
+}
+
+export async function hasIcon(pack: string, icon: string) {
+	if (!isIconPackId(pack)) return false;
+	const icons = await loadPack(pack);
+	return typeof icons[icon] === "function";
 }
 
 export function IconPreview({
@@ -38,22 +55,25 @@ export function IconPreview({
 	icon: string;
 	className?: string;
 }) {
-	const iconComponent = getIconComponent(pack, icon);
-	if (!iconComponent) {
+	const icons = use(isIconPackId(pack) ? loadPack(pack) : emptyPack);
+	const Icon = icons[icon];
+	if (typeof Icon !== "function") {
 		return (
 			<span className="inline-flex h-5 w-5 items-center justify-center text-xs text-zinc-600">
 				—
 			</span>
 		);
 	}
-	return createElement(iconComponent as IconType, { className });
+	return createElement(Icon, { className });
 }
 
-export function listPackIconNames(pack: IconPackId) {
+function listPackIconNames(pack: IconPackId) {
 	const cached = nameCache.get(pack);
 	if (cached) return cached;
-	const names = Object.keys(packs[pack])
-		.filter((name) => /^[A-Z]/.test(name) && typeof packs[pack][name] === "function")
+	const icons = resolvedPacks.get(pack);
+	if (!icons) return [];
+	const names = Object.keys(icons)
+		.filter((name) => /^[A-Z]/.test(name) && typeof icons[name] === "function")
 		.sort((a, b) => a.localeCompare(b));
 	nameCache.set(pack, names);
 	return names;
