@@ -7,6 +7,7 @@ import { hasSession, hasVisitorToken } from "@/lib/backend/helper";
 import { getVisitorSession } from "@/lib/backend/mutation/visitorAction";
 import { getPublishedProjects } from "@/lib/backend/query/projectQuery";
 import { getPublicProfile } from "@/lib/backend/query/publicProfileQuery";
+import { getSkills } from "@/lib/backend/query/skillQuery";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,6 +43,7 @@ export default async function Portfolio() {
 	const loggedIn = await hasSession();
 	const isVisitor = await hasVisitorToken();
 	const visitorSession = isVisitor ? await getVisitorSession() : null;
+	// const skills = await getSkills();
 
 	return (
 		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">
