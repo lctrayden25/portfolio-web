@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 
 export default function Index() {
 	// const referer = headers().get("referer");
@@ -18,5 +18,5 @@ export default function Index() {
 	// 	}
 	// }
 
-	redirect("/portfolio");
+	redirect("/portfolio", RedirectType.replace);
 }

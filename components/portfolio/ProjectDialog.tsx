@@ -100,11 +100,10 @@ export default function ProjectDialog({ projects }: ProjectDialogProps) {
 										width={560}
 										height={350}
 										sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-										className="h-full w-full object-cover grayscale brightness-[0.6] transition duration-300 group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
+										className="h-full w-full object-cover grayscale brightness-75 transition-[filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-100 group-hover:grayscale-0 group-focus-visible:brightness-100 group-focus-visible:grayscale-0 motion-reduce:transition-none"
 									/>
 								) : null}
-								<div className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(139,124,255,0.45),rgba(0,0,0,0.22)_42%,rgba(0,0,0,0.5))] transition duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none" />
-								<div className="pointer-events-none absolute inset-0 bg-black/25 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none" />
+								<div className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(139,124,255,0.28),rgba(139,124,255,0.1)_46%,rgba(0,0,0,0.22))] transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-40 group-focus-visible:opacity-40 motion-reduce:transition-none" />
 							</div>
 							<span className="mt-4 flex items-baseline justify-between gap-4">
 								<h3 className="text-base font-medium tracking-normal text-zinc-100">
