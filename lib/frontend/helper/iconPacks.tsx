@@ -28,6 +28,18 @@ export function getIconComponent(pack: string, icon: string): IconType | null {
 	return typeof Component === "function" ? Component : null;
 }
 
+export function IconPreview({ pack, icon }: { pack: string; icon: string }) {
+	const Component = getIconComponent(pack, icon);
+	if (!Component) {
+		return (
+			<span className="inline-flex h-5 w-5 items-center justify-center text-xs text-zinc-600">
+				—
+			</span>
+		);
+	}
+	return <Component className="h-6 w-6 shrink-0 text-white" />;
+}
+
 export function listPackIconNames(pack: IconPackId) {
 	const cached = nameCache.get(pack);
 	if (cached) return cached;

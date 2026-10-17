@@ -8,6 +8,7 @@ import FieldSelect, {
 import InputWrapper from "@/components/form/InputWrapper";
 import {
     getIconComponent,
+    IconPreview,
     searchPackIcons,
     type IconPackId,
 } from "@/lib/frontend/helper/iconPacks";
@@ -45,18 +46,6 @@ const textButtonClass =
     "rounded-none bg-transparent bg-none p-0 text-sm uppercase tracking-[0.18em] shadow-none hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-40";
 
 const packOptions: FieldSelectOption<IconPackId>[] = iconPackOptions;
-
-function IconPreview({ pack, icon }: { pack: string; icon: string }) {
-    const Component = getIconComponent(pack, icon);
-    if (!Component) {
-        return (
-            <span className="inline-flex h-5 w-5 items-center justify-center text-xs text-zinc-600">
-                —
-            </span>
-        );
-    }
-    return <Component className="h-5 w-5 shrink-0 text-zinc-300" />;
-}
 
 const Icons = ({ initialIcons = [] }: { initialIcons?: IconItem[] }) => {
     const [icons, setIcons] = useState<IconItem[]>(initialIcons);

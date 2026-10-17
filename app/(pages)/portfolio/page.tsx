@@ -5,6 +5,7 @@ import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import { hasSession, hasVisitorToken } from "@/lib/backend/helper";
 import { getVisitorSession } from "@/lib/backend/mutation/visitorAction";
+import { listIcons } from "@/lib/backend/query/iconQuery";
 import { getPublishedProjects } from "@/lib/backend/query/projectQuery";
 import { getPublicProfile } from "@/lib/backend/query/publicProfileQuery";
 import { getSkills } from "@/lib/backend/query/skillQuery";
@@ -43,13 +44,14 @@ export default async function Portfolio() {
 	const loggedIn = await hasSession();
 	const isVisitor = await hasVisitorToken();
 	const visitorSession = isVisitor ? await getVisitorSession() : null;
-	// const skills = await getSkills();
+	const skills = await getSkills();
+	const icons = await listIcons();
 
 	return (
 		<div className="dark flex min-h-screen flex-col bg-[#07080d] text-zinc-100">
 			<PortfolioStage
 				about={<Hero publicProfile={publicProfile} />}
-				skills={<Skills />}
+				skills={<Skills skills={skills} icons={icons} />}
 				projects={<Projects projects={projects} isVisitor={isVisitor} loggedIn={loggedIn} />}
 				footer={<Footer />}
 				loggedIn={loggedIn}
