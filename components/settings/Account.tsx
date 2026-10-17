@@ -1,11 +1,14 @@
 "use client";
 
 import FieldInput, { FieldTextarea } from "@/components/form/FieldInput";
+import FieldSelect, {
+	type FieldSelectOption,
+} from "@/components/form/FieldSelect";
 import InputWrapper from "@/components/form/InputWrapper";
 import { loginSuccess } from "@/redux/admin/adminSlice";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 
 type AccountProfile = {
@@ -15,6 +18,7 @@ type AccountProfile = {
 	subheading: string;
 	description: string;
 	jobTitle: string;
+	skills: string[];
 	image: string;
 	github: string;
 	linkedin: string;
@@ -48,12 +52,13 @@ const emptyProfile: AccountProfile = {
 	description: "",
 	image: "",
 	jobTitle: "",
+	skills: [],
 	github: "",
 	linkedin: "",
 	contactEmail: "",
 };
 
-const Account = () => {
+const Account = ({ tagOptions }: { tagOptions: string[] }) => {
 	const dispatch = useDispatch();
 	const { currentUser } = useSelector((state: any) => state.admin);
 	const currentUserRef = useRef(currentUser);
@@ -65,6 +70,7 @@ const Account = () => {
 		handleSubmit: submitProfile,
 		reset: resetProfile,
 		setValue: setProfileValue,
+		control,
 		watch,
 	} = useForm<AccountProfile>({ defaultValues: emptyProfile });
 	const {
@@ -95,6 +101,7 @@ const Account = () => {
 					subheading: data.subheading ?? "",
 					description: data.description ?? "",
 					jobTitle: data.jobTitle ?? "",
+					skills: Array.isArray(data.skills) ? data.skills : [],
 					image: data.image ?? "",
 					github: data.github ?? "",
 					linkedin: data.linkedin ?? "",
@@ -166,6 +173,7 @@ const Account = () => {
 						description: form.description,
 						image: form.image,
 						jobTitle: form.jobTitle,
+						skills: form.skills,
 						github: form.github,
 						linkedin: form.linkedin,
 						contactEmail: form.contactEmail,
@@ -190,6 +198,7 @@ const Account = () => {
 					description: data.description ?? "",
 					image: data.image ?? "",
 					jobTitle: data.jobTitle ?? "",
+					skills: Array.isArray(data.skills) ? data.skills : [],
 					github: data.github ?? "",
 					linkedin: data.linkedin ?? "",
 					contactEmail: data.contactEmail ?? "",
@@ -295,6 +304,35 @@ const Account = () => {
 						className={fieldClass}
 						maxLength={80}
 						{...registerProfile("jobTitle", { onChange: clearProfileNotice })}
+					/>
+				</InputWrapper>
+				<InputWrapper label="Skills">
+					<Controller
+						control={control}
+						name="skills"
+						render={({ field }) => {
+							const selected = field.value ?? [];
+							const names = [...tagOptions];
+							for (const name of selected) {
+								if (!names.includes(name)) names.push(name);
+							}
+							const options: FieldSelectOption[] = names.map((name) => ({
+								value: name,
+								label: name,
+							}));
+							return (
+								<FieldSelect
+									isMulti
+									options={options}
+									value={selected}
+									onChange={(next: readonly FieldSelectOption[]) => {
+										clearProfileNotice();
+										field.onChange(next.map((option) => option.value));
+									}}
+									isDisabled={profileStatus.busy !== "idle"}
+								/>
+							);
+						}}
 					/>
 				</InputWrapper>
 

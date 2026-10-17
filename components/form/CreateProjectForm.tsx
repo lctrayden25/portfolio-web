@@ -421,9 +421,7 @@ const CreateProjectForm = ({
 											<FieldSelect
 												isMulti
 												options={options}
-												value={options.filter((option) =>
-													selected.includes(option.value)
-												)}
+												value={selected}
 												onChange={(next: readonly TagOption[]) =>
 													field.onChange(next.map((option) => option.value))
 												}

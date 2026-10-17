@@ -117,7 +117,7 @@ export default function PostEditor({
 								<FieldSelect
 									isMulti
 									options={options}
-									value={options.filter((option) => field.value.includes(option.value))}
+									value={field.value}
 									onChange={(selected: readonly TagOption[]) =>
 										field.onChange(selected.map((option) => option.value))
 									}

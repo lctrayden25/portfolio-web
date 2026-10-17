@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { projectTagNames } from "@/lib/backend/helper/projectTags";
 import { ACCOUNT_DATA_LIMIT, imageField, sessionAdminId, textField, unauthorized } from "@/lib/backend/helper";
 import { refreshPublicProfile } from "@/lib/backend/query/publicProfileQuery";
 import Admins from "@/models/admins";
@@ -18,7 +19,7 @@ function contactLink(value: unknown) {
 async function readAdmin(id: string) {
 	await dbConnect();
 	const admin = await Admins.findById(id)
-		.select("email heading subheading description image jobTitle contacts")
+		.select("email heading subheading description image jobTitle contacts skills")
 		.lean();
 	if (!admin || Array.isArray(admin)) return null;
 	return {
@@ -29,6 +30,7 @@ async function readAdmin(id: string) {
 		subheading: admin.subheading ?? "",
 		description: admin.description ?? "",
 		image: admin.image ?? "",
+		skills: projectTagNames(admin.skills),
 		github: contactLink(admin.contacts?.github),
 		linkedin: contactLink(admin.contacts?.linkedin),
 		contactEmail: contactLink(admin.contacts?.contactEmail),
@@ -60,6 +62,7 @@ export async function PATCH(req: NextRequest) {
 		const description = textField(body?.description, ACCOUNT_DATA_LIMIT.description);
 		const image = imageField(body?.image);
 		const jobTitle = textField(body?.jobTitle, ACCOUNT_DATA_LIMIT.jobTitle);
+		const skills = projectTagNames(body?.skills);
 		const github = textField(body?.github, ACCOUNT_DATA_LIMIT.github);
 		const linkedin = textField(body?.linkedin, ACCOUNT_DATA_LIMIT.linkedin);
 		const contactEmail = textField(
@@ -91,6 +94,7 @@ export async function PATCH(req: NextRequest) {
 				description,
 				image,
 				jobTitle,
+				skills,
 				contacts: {
 					github: { link: github, slug: "github" },
 					linkedin: { link: linkedin, slug: "linkedin" },
@@ -99,7 +103,7 @@ export async function PATCH(req: NextRequest) {
 			},
 			{ new: true }
 		)
-			.select("email heading subheading description image jobTitle contacts")
+			.select("email heading subheading description image jobTitle contacts skills")
 			.lean();
 		if (!updated || Array.isArray(updated)) return unauthorized();
 
@@ -108,6 +112,7 @@ export async function PATCH(req: NextRequest) {
 			_id: String(updated._id),
 			email: updated.email,
 			jobTitle: updated.jobTitle ?? "",
+			skills: projectTagNames(updated.skills),
 			heading: updated.heading ?? "",
 			subheading: updated.subheading ?? "",
 			description: updated.description ?? "",

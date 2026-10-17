@@ -24,7 +24,8 @@ interface AdminsType extends DocumentResult<AdminsType> {
 			slug?: string;
 		} | null;
 		image?: string;
-	}
+	},
+	skills?: string[]
 }
 
 const adminsSchema = new Schema(
@@ -53,6 +54,10 @@ const adminsSchema = new Schema(
 		description: {
 			type: String,
 			required: false,
+		},
+		skills: {
+			type: [String],
+			default: [],
 		},
 		image: {
 			type: String,

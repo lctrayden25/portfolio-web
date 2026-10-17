@@ -63,7 +63,9 @@ const SettingsPageClient = ({
 
 	const panels = useMemo(
 		() => ({
-			account: <Account />,
+			account: (
+				<Account tagOptions={initialTags.map((tag) => tag.name)} />
+			),
 			tags: <Tags initialTags={initialTags} />,
 			storage: (
 				<Storage
