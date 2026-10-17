@@ -1,5 +1,6 @@
 "use client";
 
+import { createElement } from "react";
 import type { IconType } from "react-icons";
 import * as AiIcons from "react-icons/ai";
 import * as BsIcons from "react-icons/bs";
@@ -29,15 +30,17 @@ export function getIconComponent(pack: string, icon: string): IconType | null {
 }
 
 export function IconPreview({ pack, icon }: { pack: string; icon: string }) {
-	const Component = getIconComponent(pack, icon);
-	if (!Component) {
+	const iconComponent = getIconComponent(pack, icon);
+	if (!iconComponent) {
 		return (
 			<span className="inline-flex h-5 w-5 items-center justify-center text-xs text-zinc-600">
 				—
 			</span>
 		);
 	}
-	return <Component className="h-6 w-6 shrink-0 text-white" />;
+	return createElement(iconComponent as IconType, {
+		className: "h-6 w-6 shrink-0 text-white",
+	});
 }
 
 export function listPackIconNames(pack: IconPackId) {
