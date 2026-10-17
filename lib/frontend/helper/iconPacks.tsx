@@ -29,7 +29,15 @@ export function getIconComponent(pack: string, icon: string): IconType | null {
 	return typeof Component === "function" ? Component : null;
 }
 
-export function IconPreview({ pack, icon }: { pack: string; icon: string }) {
+export function IconPreview({
+	pack,
+	icon,
+	className = "h-6 w-6 shrink-0 text-white",
+}: {
+	pack: string;
+	icon: string;
+	className?: string;
+}) {
 	const iconComponent = getIconComponent(pack, icon);
 	if (!iconComponent) {
 		return (
@@ -38,9 +46,7 @@ export function IconPreview({ pack, icon }: { pack: string; icon: string }) {
 			</span>
 		);
 	}
-	return createElement(iconComponent as IconType, {
-		className: "h-6 w-6 shrink-0 text-white",
-	});
+	return createElement(iconComponent as IconType, { className });
 }
 
 export function listPackIconNames(pack: IconPackId) {
