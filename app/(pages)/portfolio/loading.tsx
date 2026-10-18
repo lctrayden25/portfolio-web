@@ -72,7 +72,7 @@ export default function Loading() {
 							{[0, 1, 2].map((item) => (
 								<li key={item}>
 									<div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
-										<div className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(139,124,255,0.45),rgba(0,0,0,0.22)_42%,rgba(0,0,0,0.5))]" />
+										<div className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(139,124,255,0.28),rgba(139,124,255,0.1)_46%,rgba(0,0,0,0.22))]" />
 										<div className={`${shimmer} absolute inset-0`} />
 									</div>
 									<div className={`${shimmer} mt-4 h-4 w-2/3 bg-zinc-900`} />
