@@ -5,6 +5,7 @@ import FieldSelect, {
 	type FieldSelectOption,
 } from "@/components/form/FieldSelect";
 import InputWrapper from "@/components/form/InputWrapper";
+import { refreshSkills } from "@/lib/backend/query/skillQuery";
 import { loginSuccess } from "@/redux/admin/adminSlice";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -204,6 +205,7 @@ const Account = ({ tagOptions }: { tagOptions: string[] }) => {
 					contactEmail: data.contactEmail ?? "",
 				});
 				dispatch(loginSuccess({ ...currentUserRef.current, ...data }));
+				await refreshSkills()
 				setProfileStatus({
 					busy: "idle",
 					notice: { tone: "success", text: "Profile saved." },
