@@ -34,7 +34,7 @@ export default function Skills({
 					Skills
 				</p>
 				<h2 className="py-4 text-zinc-100">What I Use</h2>
-				<ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+				<ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
 					{skills.map((skill) => {
 						const icon = iconByName.get(skill);
 						return (
