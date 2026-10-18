@@ -1,4 +1,4 @@
-import { iconExportName, isIconPackId } from "@/lib/shared/iconPacks";
+import { iconExportName, isIconPackId } from "@/lib/frontend/helper/iconPacks";
 
 const MAX_NAME_LENGTH = 80;
 

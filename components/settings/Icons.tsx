@@ -8,13 +8,14 @@ import FieldSelect, {
 import InputWrapper from "@/components/form/InputWrapper";
 import {
     hasIcon,
+    iconPackOptions,
     IconPreview,
+    isIconPackId,
     searchPackIcons,
     useIconPack,
     type IconPackId,
 } from "@/lib/frontend/helper/iconPacks";
 import { cn } from "@/lib/frontend/helper";
-import { iconPackOptions, isIconPackId } from "@/lib/shared/iconPacks";
 import type { IconItem } from "@/lib/backend/query/iconQuery";
 import { useCallback, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
