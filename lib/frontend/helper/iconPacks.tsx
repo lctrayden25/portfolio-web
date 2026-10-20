@@ -1,5 +1,6 @@
 "use client";
 
+import { isIconPackId } from "@/lib/shared/iconPacks";
 import { createElement, use } from "react";
 import type { IconType } from "react-icons";
 
@@ -15,21 +16,6 @@ export const iconPackOptions = ICON_PACKS.map((pack) => ({
 // import the pack module dynamically
 function packModule(imported: Promise<unknown>) {
 	return imported as Promise<Record<string, IconType>>;
-}
-
-// check if the value is a valid icon pack id
-// e.g. "ai", "fa", "si", "tb", "bs"
-function isIconPackId(value: unknown): value is IconPackId {
-	return typeof value === "string" && ICON_PACKS.includes(value as IconPackId);
-}
-
-// check if the value is a valid icon export name
-// e.g. "AiFillHome", "FaFacebook", "SiTwitter", "TbBrandTwitter", "BsFillHouseFill"
-function iconExportName(value: unknown) {
-	if (typeof value !== "string") return null;
-	const name = value.trim();
-	if (!/^[A-Za-z][A-Za-z0-9]*$/.test(name) || name.length > 80) return null;
-	return name;
 }
 
 
@@ -117,5 +103,5 @@ export function searchPackIcons(pack: IconPackId, query: string, limit = 80) {
 	return names.filter((name) => name.toLowerCase().includes(needle)).slice(0, limit);
 }
 
-export { ICON_PACKS, isIconPackId, iconExportName };
+export { ICON_PACKS, isIconPackId };
 export type { IconPackId };
