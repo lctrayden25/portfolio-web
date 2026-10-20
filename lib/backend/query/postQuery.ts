@@ -120,7 +120,7 @@ async function readPosts(includeUnpublished: boolean): Promise<PostArticle[]> {
 	await dbConnect();
 	const docs = await Posts.find(statusQuery(includeUnpublished))
 		.select(POST_SELECT)
-		.sort({ createdAt: -1 })
+		.sort({ publishedAt: -1, createdAt: -1 })
 		.lean();
 	return articlesFromDocs(docs);
 }

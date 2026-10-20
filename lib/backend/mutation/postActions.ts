@@ -93,8 +93,8 @@ export async function savePost(draft: PostDraft) {
 					tags,
 					status,
 					slug: storedSlug(current),
-					publishedAt: status === PostStatus.PUBLISHED ? new Date() : current.publishedAt,
-					unpublishedAt: status === PostStatus.DRAFT ? new Date() : current.unpublishedAt,
+					publishedAt: status === PostStatus.PUBLISHED && current.publishedAt ? current.publishedAt : new Date(),
+					unpublishedAt: current.unpublishedAt ?? null,
 				}
 			);
 			await refreshPosts();
