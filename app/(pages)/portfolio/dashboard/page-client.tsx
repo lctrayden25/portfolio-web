@@ -1,5 +1,6 @@
 "use client";
 
+import JobExperience from "@/components/dashboard/JobExperience";
 import Projects, {
 	type DashboardProject,
 } from "@/components/dashboard/Projects";
@@ -100,7 +101,9 @@ const DashboardPageClient = ({
 						<div
 							hidden={section !== "job-experience"}
 							className="min-w-0 flex-1"
-						/>
+						>
+							<JobExperience />
+						</div>
 					</div>
 				</div>
 			</main>
