@@ -1,6 +1,15 @@
 import { Schema, model, models } from "mongoose";
+import { DocumentResult } from "./base";
 
-const emailsSchema = new Schema(
+interface EmailsType extends DocumentResult<EmailsType> {
+    subject: string;
+    fromEmail: string;
+    toEmail: string;
+    body: string;
+    messageId: string;
+}
+
+const emailsSchema = new Schema<EmailsType>(
     {
         subject: { type: String, required: true },
         fromEmail: { type: String, required: true },
@@ -16,5 +25,5 @@ const emailsSchema = new Schema(
     }
 );
 
-const Emails = models.Emails || model("Emails", emailsSchema);
+const Emails = models.Emails || model<EmailsType>("Emails", emailsSchema);
 export default Emails;

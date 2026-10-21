@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { DocumentResult } from "./base";
+import { model, models } from "mongoose";
 
 interface JobExperiencesType extends DocumentResult<JobExperiencesType> {
     company: string;
@@ -9,7 +10,7 @@ interface JobExperiencesType extends DocumentResult<JobExperiencesType> {
     startDate: Date;
     endDate: Date;
     isCurrent: boolean;
-    adminUserId: mongoose.Schema.Types.ObjectId;
+    adminId: mongoose.Schema.Types.ObjectId;
 }
 
 const jobExperiencesSchema = new mongoose.Schema<JobExperiencesType>({
@@ -20,11 +21,13 @@ const jobExperiencesSchema = new mongoose.Schema<JobExperiencesType>({
     startDate: { type: Date, required: false, default: null },
     endDate: { type: Date, required: false, default: null },
     isCurrent: { type: Boolean, required: true, default: false },
-    adminUserId: {
-        type: mongoose.Schema.Types.ObjectId, ref: "Admins", required: true
+    adminId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Admins",
+        required: true
     },
 });
 
-const JobExperiences = mongoose.model<JobExperiencesType>("JobExperiences", jobExperiencesSchema);
+const JobExperiences = models.JobExperiences || model<JobExperiencesType>("JobExperiences", jobExperiencesSchema);
 
 export default JobExperiences;
