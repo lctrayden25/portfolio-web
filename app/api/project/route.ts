@@ -1,5 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
-import { hasSession, unauthorized } from "@/lib/backend/helper";
+import { hasSession, sessionAdminId, unauthorized } from "@/lib/backend/helper";
 import { projectTagNames } from "@/lib/backend/helper/projectTags";
 import { refreshProjects } from "@/lib/backend/query/projectQuery";
 import { ProjectStatus } from "@/lib/backend/type/enum";
@@ -26,7 +26,8 @@ export const GET = async (req: NextRequest) => {
 
 export const POST = async (req: NextRequest) => {
 	try {
-
+		if (!await hasSession()) return unauthorized();
+		const adminId = await sessionAdminId();
 		const {
 			name,
 			imageSrc,
@@ -49,6 +50,7 @@ export const POST = async (req: NextRequest) => {
 			status: status ?? ProjectStatus.Draft,
 			developedIn,
 			projectUrl,
+			adminId,
 		});
 
 		refreshProjects();

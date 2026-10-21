@@ -3,7 +3,17 @@ import mongoose, { Mongoose } from "mongoose";
 import { DocumentResult } from "./base";
 const { Schema } = mongoose as Mongoose;
 
-interface ProjectsType extends DocumentResult<ProjectsType> { }
+interface ProjectsType extends DocumentResult<ProjectsType> {
+	name: string;
+	imageSrc: string;
+	tags: string[];
+	status: ProjectStatus;
+	descriptions: string;
+	developedAt: Date;
+	developedIn: string;
+	projectUrl: string;
+	adminId: mongoose.Types.ObjectId;
+}
 
 const projectsSchema = new Schema(
 	{
@@ -35,6 +45,11 @@ const projectsSchema = new Schema(
 		projectUrl: {
 			type: String,
 		},
+		adminId: {
+			type: mongoose.Schema.Types.ObjectId,
+			ref: "Admins",
+			required: true,
+		}
 	},
 	{
 		timestamps: true,

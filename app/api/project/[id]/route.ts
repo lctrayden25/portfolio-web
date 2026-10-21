@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/backend/dbConnect";
+import { hasSession, sessionAdminId, unauthorized } from "@/lib/backend/helper";
 import { projectTagNames } from "@/lib/backend/helper/projectTags";
 import { refreshProjects } from "@/lib/backend/query/projectQuery";
 import { ProjectStatus } from "@/lib/backend/type/enum";
@@ -8,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 export const DELETE = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
+	if (!await hasSession()) return unauthorized();
 	const params = await props.params;
 	try {
 		await dbConnect();
@@ -28,6 +30,7 @@ export const DELETE = async (req: NextRequest, props: { params: Promise<{ id: st
 };
 
 export const GET = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
+	if (!await hasSession()) return unauthorized();
 	const params = await props.params;
 	try {
 		const listing = await Projects.findById({ _id: params?.id });
@@ -38,6 +41,8 @@ export const GET = async (req: NextRequest, props: { params: Promise<{ id: strin
 };
 
 export const POST = async (req: NextRequest, props: { params: Promise<{ id: string }> }) => {
+	if (!await hasSession()) return unauthorized();
+	const adminId = await sessionAdminId();
 	const params = await props.params;
 	try {
 		const { id } = params ?? {};
@@ -68,6 +73,7 @@ export const POST = async (req: NextRequest, props: { params: Promise<{ id: stri
 					status: status ?? ProjectStatus.Draft,
 					developedIn,
 					projectUrl,
+					adminId,
 				},
 			},
 			{
