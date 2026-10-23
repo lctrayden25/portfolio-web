@@ -1,9 +1,36 @@
 "use server";
+import dbConnect from "@/lib/backend/dbConnect";
 import Emails from "@/models/emails";
 import nodemailer from "nodemailer";
 
-export const sendEmail = async (fromEmail: string, toEmail: string, subject: string, message: string) => {
+const EMAIL_LIMIT = 140;
+const SUBJECT_LIMIT = 140;
+const MESSAGE_LIMIT = 2000;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validEmail(value: unknown) {
+    if (typeof value !== "string") return null;
+    const text = value.trim();
+    if (!text || text.length > EMAIL_LIMIT || !emailPattern.test(text)) return null;
+    return text;
+}
+
+function validText(value: unknown, limit: number) {
+    if (typeof value !== "string") return null;
+    const text = value.trim();
+    if (!text || text.length > limit) return null;
+    return text;
+}
+
+export const sendEmail = async (fromEmail: string, subject: string, message: string) => {
+    const from = validEmail(fromEmail);
+    const to = validEmail(process.env.GMAIL_SMTP_USER);
+    const subjectText = validText(subject, SUBJECT_LIMIT);
+    const body = validText(message, MESSAGE_LIMIT);
+    if (!from || !to || !subjectText || !body) return false;
+
     try {
+        await dbConnect();
         const transporter = nodemailer.createTransport({
             service: "gmail",
             secure: true,
@@ -20,10 +47,10 @@ export const sendEmail = async (fromEmail: string, toEmail: string, subject: str
 
         const mailOptions = {
             from: `"Rayden Li" <${process.env.GMAIL_SMTP_USER}>`,
-            to: toEmail,
-            subject: subject,
-            html: `${message}`,
-            replyTo: fromEmail,
+            to,
+            subject: subjectText,
+            html: body,
+            replyTo: from,
             maxRecipients: 1,
         };
 
@@ -31,14 +58,13 @@ export const sendEmail = async (fromEmail: string, toEmail: string, subject: str
         console.log(info);
 
         await Emails.create({
-            fromEmail,
-            toEmail,
-            subject,
-            body: message,
+            fromEmail: from,
+            toEmail: to,
+            subject: subjectText,
+            body,
             messageId: info.messageId,
         });
 
-        // return NextResponse.json({ ok: true, info });
         return true
     } catch (error) {
         console.log(error);

@@ -21,7 +21,7 @@ export default function HeroContacts({
 	contacts: [string, ContactItem][];
 }) {
 	const [mailOpen, setMailOpen] = useState(false);
-	const mail = contacts.find(([key]) => key === "contactEmail")?.[1];
+	// const mail = contacts.find(([key]) => key === "contactEmail")?.[1];
 
 	return (
 		<>
@@ -60,7 +60,7 @@ export default function HeroContacts({
 			<ContactEmailTemplate
 				open={mailOpen}
 				onClose={() => setMailOpen(false)}
-				toEmail={mail?.link}
+			// toEmail={mail?.link}
 			/>
 		</>
 	);

@@ -2,6 +2,7 @@
 
 import FieldInput, { FieldTextarea } from "@/components/form/FieldInput";
 import SiteModal, { siteModalCloseClass } from "@/components/layout/SiteModal";
+import { sendEmail } from "@/lib/backend/mutation/emailAction";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -29,7 +30,7 @@ type ContactEmailTemplateProps = {
 export default function ContactEmailTemplate({
     open,
     onClose,
-    toEmail,
+    // toEmail,
 }: ContactEmailTemplateProps) {
     const [notice, setNotice] = useState<string | null>(null);
     const [shown, setShown] = useState(false);
@@ -96,25 +97,26 @@ export default function ContactEmailTemplate({
 
     const onSubmit = async (values: ContactForm) => {
         setNotice(null);
+        // if (!toEmail) {
+        //     setNotice("Could not send the message. Try again.");
+        //     return;
+        // }
         try {
-            const res = await fetch("/api/email", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    fromEmail: values.fromEmail.trim(),
-                    subject: values.subject.trim(),
-                    message: values.message.trim(),
-                    toEmail,
-                }),
-            });
-            if (!res.ok) {
+            const sent = await sendEmail(
+                values.fromEmail.trim(),
+                // toEmail,
+                values.subject.trim(),
+                values.message.trim(),
+            );
+            if (!sent) {
                 setNotice("Could not send the message. Try again.");
                 return;
             }
             setNotice("Message sent.");
             reset();
-        } catch {
-            setNotice("Could not send the message. Try again.");
+        } catch (error) {
+            console.error(error);
+            setNotice(error instanceof Error ? error.message : "Could not send the message. Try again.");
         }
     };
 
@@ -231,11 +233,10 @@ export default function ContactEmailTemplate({
 
                 {fieldError || notice ? (
                     <p
-                        className={`text-sm ${
-                            notice === "Message sent."
-                                ? "text-[#8b7cff]"
-                                : "text-red-400"
-                        }`}
+                        className={`text-sm ${notice === "Message sent."
+                            ? "text-[#8b7cff]"
+                            : "text-red-400"
+                            }`}
                     >
                         {fieldError || notice}
                     </p>
