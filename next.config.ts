@@ -3,6 +3,9 @@ import { NextConfig } from 'next';
 
 /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
+	experimental: {
+		agentUpgrade: "security",
+	},
 	images: {
 		minimumCacheTTL: 60 * 60 * 24,
 		remotePatterns: [
