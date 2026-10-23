@@ -33,6 +33,7 @@ export default function ContactEmailTemplate({
     // toEmail,
 }: ContactEmailTemplateProps) {
     const [notice, setNotice] = useState<string | null>(null);
+    const [sent, setSent] = useState(false);
     const [shown, setShown] = useState(false);
     const closeTimer = useRef<number | null>(null);
     const {
@@ -50,6 +51,7 @@ export default function ContactEmailTemplate({
             return;
         }
         setNotice(null);
+        setSent(false);
         const reduceMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches;
@@ -88,6 +90,7 @@ export default function ContactEmailTemplate({
             () => {
                 reset();
                 setNotice(null);
+                setSent(false);
                 onClose();
                 closeTimer.current = null;
             },
@@ -112,7 +115,7 @@ export default function ContactEmailTemplate({
                 setNotice("Could not send the message. Try again.");
                 return;
             }
-            setNotice("Message sent.");
+            setSent(true);
             reset();
         } catch (error) {
             console.error(error);
@@ -143,7 +146,9 @@ export default function ContactEmailTemplate({
                         Send a message
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-zinc-500">
-                        Leave your email and a short note. I will get back to you.
+                        {sent
+                            ? "Your note is on its way."
+                            : "Leave your email and a short note. I will get back to you."}
                     </p>
                 </div>
                 <button type="button" className={siteModalCloseClass} onClick={close}>
@@ -151,105 +156,121 @@ export default function ContactEmailTemplate({
                 </button>
             </div>
 
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="mt-10 flex flex-col gap-8"
-            >
-                <label className="flex flex-col gap-2">
-                    <span className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80">
-                        Your email
-                    </span>
-                    <FieldInput
-                        type="email"
-                        className={inputClass}
-                        maxLength={140}
-                        autoComplete="email"
-                        placeholder="you@example.com"
-                        disabled={isSubmitting}
-                        {...register("fromEmail", {
-                            required: "Enter a valid email address.",
-                            maxLength: {
-                                value: 140,
-                                message: "Enter a valid email address.",
-                            },
-                            pattern: {
-                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                                message: "Enter a valid email address.",
-                            },
-                            onChange: () => {
-                                if (notice) setNotice(null);
-                            },
-                        })}
-                    />
-                </label>
-                <label className="flex flex-col gap-2">
-                    <span className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80">
-                        Subject
-                    </span>
-                    <FieldInput
-                        type="text"
-                        className={inputClass}
-                        maxLength={140}
-                        placeholder="What is this about?"
-                        disabled={isSubmitting}
-                        {...register("subject", {
-                            required: "Add a subject.",
-                            maxLength: {
-                                value: 140,
-                                message: "That subject is too long.",
-                            },
-                            validate: (value) =>
-                                value.trim().length > 0 || "Add a subject.",
-                            onChange: () => {
-                                if (notice) setNotice(null);
-                            },
-                        })}
-                    />
-                </label>
-                <label className="flex flex-col gap-2">
-                    <span className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80">
-                        Message
-                    </span>
-                    <FieldTextarea
-                        className={fieldClass}
-                        rows={6}
-                        maxLength={2000}
-                        placeholder="Write your message here..."
-                        disabled={isSubmitting}
-                        {...register("message", {
-                            required: "Write a short message first.",
-                            maxLength: {
-                                value: 2000,
-                                message: "That message is too long.",
-                            },
-                            validate: (value) =>
-                                value.trim().length > 0 || "Write a short message first.",
-                            onChange: () => {
-                                if (notice) setNotice(null);
-                            },
-                        })}
-                    />
-                </label>
-
-                {fieldError || notice ? (
-                    <p
-                        className={`text-sm ${notice === "Message sent."
-                            ? "text-[#8b7cff]"
-                            : "text-red-400"
-                            }`}
-                    >
-                        {fieldError || notice}
-                    </p>
-                ) : null}
-
-                <button
-                    type="submit"
-                    className={`${actionClass} self-start`}
-                    disabled={isSubmitting}
+            {sent ? (
+                <SentMail />
+            ) : (
+                <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="mt-10 flex flex-col gap-8"
                 >
-                    {isSubmitting ? "Sending" : "Submit"}
-                </button>
-            </form>
+                    <label className="flex flex-col gap-2">
+                        <span className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80">
+                            Your email
+                        </span>
+                        <FieldInput
+                            type="email"
+                            className={inputClass}
+                            maxLength={140}
+                            autoComplete="email"
+                            placeholder="you@example.com"
+                            disabled={isSubmitting}
+                            {...register("fromEmail", {
+                                required: "Enter a valid email address.",
+                                maxLength: {
+                                    value: 140,
+                                    message: "Enter a valid email address.",
+                                },
+                                pattern: {
+                                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                    message: "Enter a valid email address.",
+                                },
+                                onChange: () => {
+                                    if (notice) setNotice(null);
+                                },
+                            })}
+                        />
+                    </label>
+                    <label className="flex flex-col gap-2">
+                        <span className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80">
+                            Subject
+                        </span>
+                        <FieldInput
+                            type="text"
+                            className={inputClass}
+                            maxLength={140}
+                            placeholder="What is this about?"
+                            disabled={isSubmitting}
+                            {...register("subject", {
+                                required: "Add a subject.",
+                                maxLength: {
+                                    value: 140,
+                                    message: "That subject is too long.",
+                                },
+                                validate: (value) =>
+                                    value.trim().length > 0 || "Add a subject.",
+                                onChange: () => {
+                                    if (notice) setNotice(null);
+                                },
+                            })}
+                        />
+                    </label>
+                    <label className="flex flex-col gap-2">
+                        <span className="text-xs uppercase tracking-[0.18em] text-[#8b7cff]/80">
+                            Message
+                        </span>
+                        <FieldTextarea
+                            className={fieldClass}
+                            rows={6}
+                            maxLength={2000}
+                            placeholder="Write your message here..."
+                            disabled={isSubmitting}
+                            {...register("message", {
+                                required: "Write a short message first.",
+                                maxLength: {
+                                    value: 2000,
+                                    message: "That message is too long.",
+                                },
+                                validate: (value) =>
+                                    value.trim().length > 0 || "Write a short message first.",
+                                onChange: () => {
+                                    if (notice) setNotice(null);
+                                },
+                            })}
+                        />
+                    </label>
+
+                    {fieldError || notice ? (
+                        <p className="text-sm text-red-400">{fieldError || notice}</p>
+                    ) : null}
+
+                    <button
+                        type="submit"
+                        className={`${actionClass} self-start`}
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? "Sending" : "Submit"}
+                    </button>
+                </form>
+            )}
         </SiteModal>
+    );
+}
+
+function SentMail() {
+    return (
+        <div className="sent-mail" role="status" aria-live="polite">
+            <svg className="sent-mail-svg" viewBox="24 46 112 56" aria-hidden="true">
+                <g className="sent-mail-flight">
+                    <g className="sent-mail-letter">
+                        <rect x="46" y="20" width="68" height="36" />
+                        <path d="M56 32 H100 M56 40 H88" />
+                    </g>
+                    <path className="sent-mail-body" d="M28 50 H132 V98 H28 Z" />
+                    <path className="sent-mail-fold" d="M28 50 L80 82 L132 50" />
+                    <path className="sent-mail-flap" d="M28 50 L80 22 L132 50" />
+                </g>
+            </svg>
+            <p className="sent-mail-copy">Message sent.</p>
+        </div>
     );
 }
