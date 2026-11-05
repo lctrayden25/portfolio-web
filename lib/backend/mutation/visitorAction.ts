@@ -100,7 +100,7 @@ export async function validateVisitorToken(visitorToken: string) {
 
         if (!visitorData?.visitorUrl) throw new Error("Invalid visitor data");
 
-        if (visitorData?.usedAt) throw new Error("Visitor token has already been used")
+        // if (visitorData?.usedAt) throw new Error("Visitor token has already been used")
 
         if (visitorData?.expiresAt && new Date(visitorData.expiresAt) < new Date()) throw new Error("Visitor token has expired")
 
