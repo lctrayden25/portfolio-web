@@ -321,17 +321,19 @@ const CreateProjectForm = ({
 
 							<InputWrapper label="Images">
 								<div className="flex flex-col gap-4">
-									{imageUrl ? (
-										<div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
-											<Image
-												src={imageUrl}
-												alt=""
-												fill
-												sizes="(min-width: 768px) 720px, 100vw"
-												className="object-cover"
-											/>
-										</div>
-									) : (
+									<div className="flex flex-col gap-4">
+										{
+											imageUrl && <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
+												<Image
+													src={imageUrl ?? ""}
+													alt=""
+													fill
+													sizes="(min-width: 768px) 720px, 100vw"
+													className="object-cover"
+												/>
+											</div>
+										}
+
 										<div className="w-full min-w-0 overflow-hidden">
 											<FieldInput
 												type="file"
@@ -340,7 +342,8 @@ const CreateProjectForm = ({
 												onChange={handleImageUpload}
 											/>
 										</div>
-									)}
+									</div>
+
 									{imageUrl ? (
 										<button
 											type="button"
