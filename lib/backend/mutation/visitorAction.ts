@@ -17,7 +17,7 @@ export interface VisitorData {
     createdAt: string;
 }
 
-export type VisitorSession = Pick<VisitorData, "expiresAt" | "usedAt">
+export type VisitorSession = Pick<VisitorData, "expiresAt" | "usedAt" | "remarks">
 
 function visitorOf(doc: {
     _id: unknown;
@@ -156,13 +156,14 @@ export async function getVisitorSession(): Promise<VisitorSession | null> {
         const visitor = await Visitors.findOne({
             visitorToken: hashToken(visitorToken),
         })
-            .select("expiresAt usedAt")
-            .lean<{ expiresAt?: unknown; usedAt?: unknown } | null>();
+            .select("expiresAt usedAt remarks")
+            .lean<{ expiresAt?: unknown; usedAt?: unknown; remarks?: unknown } | null>();
         if (!visitor) return null;
 
         return {
             expiresAt: stamp(visitor.expiresAt),
             usedAt: stamp(visitor.usedAt) || null,
+            remarks: text(visitor.remarks),
         };
     } catch (error) {
         console.error(error);
