@@ -40,7 +40,7 @@ export default function SiteModal({
 				role="dialog"
 				aria-modal="true"
 				aria-labelledby={labelledBy}
-				className={`relative z-10 w-full overflow-hidden border border-zinc-800 bg-[#0e1016] p-8 shadow-[0_0_80px_rgba(139,124,255,0.16)] transition duration-200 motion-reduce:transition-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff] before:to-transparent ${panelClassName} ${shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+				className={`relative z-10 w-full overflow-auto border border-zinc-800 bg-[#0e1016] p-8 shadow-[0_0_80px_rgba(139,124,255,0.16)] transition duration-200 motion-reduce:transition-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#8b7cff] before:to-transparent ${panelClassName} ${shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
 					}`}
 			>
 				{children}
