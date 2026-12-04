@@ -74,7 +74,7 @@ export default function VisitorSessionModal({
 						id="visitor-session-title"
 						className="mt-3 text-2xl text-zinc-100"
 					>
-						Welcome{session.remarks ? `, ${session.remarks}` : ", Guest"}
+						Welcome{session.name ? `, ${session.name}` : ", Guest"}
 					</h3>
 				</div>
 				<button type="button" className={siteModalCloseClass} onClick={onClose}>

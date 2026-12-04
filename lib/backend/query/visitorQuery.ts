@@ -12,7 +12,7 @@ export async function getVisitorData() {
     try {
         await dbConnect();
         const visitors = await Visitors.find()
-            .select("visitorToken visitorUrl expiresAt usedAt remarks type createdAt")
+            .select("visitorToken visitorUrl expiresAt usedAt name remarks type createdAt")
             .sort({ createdAt: -1 })
             .lean();
 
@@ -22,6 +22,7 @@ export async function getVisitorData() {
                 visitorUrl: text(visitor.visitorUrl),
                 expiresAt: stamp(visitor.expiresAt),
                 usedAt: stamp(visitor.usedAt) || null,
+                name: text(visitor.name) || null,
                 remarks: text(visitor.remarks) || null,
                 type: isVisitorType(visitor.type) ? visitor.type : VisitorType.TESTER,
                 createdAt: stamp(visitor.createdAt),

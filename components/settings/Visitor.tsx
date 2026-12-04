@@ -57,6 +57,7 @@ const Visitor = ({
     initialVisitorData: VisitorData[] | null;
 }) => {
     const [remarks, setRemarks] = useState("");
+    const [name, setName] = useState("");
     const [type, setType] = useState<VisitorType | null>(VisitorType.TESTER);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -67,6 +68,11 @@ const Visitor = ({
 
     const onGenerateVisitorURL = async () => {
         if (!window.location.host || saving) return;
+        const trimmedName = name.trim();
+        if (!trimmedName) {
+            setError("Add a name for this link.");
+            return;
+        }
         setSaving(true);
         setError(null);
         try {
@@ -75,7 +81,8 @@ const Visitor = ({
             const result = await generateVisitorTokenUrl(
                 origin,
                 trimmed || null,
-                type || undefined
+                type || undefined,
+                trimmedName
             );
             if ("error" in result && result.error) {
                 setError(result.error);
@@ -88,12 +95,14 @@ const Visitor = ({
                         visitorUrl: result.visitorUrl,
                         expiresAt: result.expiresAt,
                         usedAt: result.usedAt,
+                        name: result.name,
                         remarks: result.remarks,
                         type: result.type,
                         createdAt: result.createdAt,
                     },
                     ...current,
                 ]);
+                setName("");
                 setRemarks("");
                 setType(null);
             }
@@ -118,7 +127,8 @@ const Visitor = ({
 
     const onDismissVisitorToken = async (visitor: VisitorData) => {
         if (!visitor.visitorToken) return;
-        if (isVisitorDismissed(visitor) || saving) return;
+        // if (isVisitorDismissed(visitor) || saving) return;
+        if (saving) return;
         setSaving(true);
         setError(null);
         try {
@@ -187,12 +197,23 @@ const Visitor = ({
                         isSearchable={false}
                     />
                 </InputWrapper>
-                <InputWrapper label="Remark">
+                <InputWrapper label="Name">
                     <FieldTextarea
                         className={fieldClass}
                         rows={4}
                         maxLength={500}
                         placeholder="Who is this link for?"
+                        value={name}
+                        disabled={saving}
+                        onChange={(event) => setName(event.target.value)}
+                    />
+                </InputWrapper>
+                <InputWrapper label="Remark">
+                    <FieldTextarea
+                        className={fieldClass}
+                        rows={4}
+                        maxLength={500}
+                        placeholder="Add some remarks for this link"
                         value={remarks}
                         disabled={saving}
                         onChange={(event) => setRemarks(event.target.value)}
@@ -228,8 +249,13 @@ const Visitor = ({
                                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                         <div className="min-w-0">
                                             <p className="text-zinc-100">
-                                                {visitor.remarks?.trim() || "No remark"}
+                                                {visitor.name?.trim() || "No name"}
                                             </p>
+                                            {visitor.remarks?.trim() ? (
+                                                <p className="mt-2 text-sm text-zinc-400">
+                                                    {visitor.remarks}
+                                                </p>
+                                            ) : null}
                                             <p className="mt-2 break-all text-sm text-zinc-500">
                                                 {visitor.visitorUrl}
                                             </p>
@@ -281,18 +307,17 @@ const Visitor = ({
                                                         ? "Copied"
                                                         : "Copy URL"}
                                                 </button>
-                                                {!isVisitorDismissed(visitor) ? (
-                                                    <button
-                                                        type="button"
-                                                        className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
-                                                        disabled={saving}
-                                                        onClick={() =>
-                                                            onDismissVisitorToken(visitor)
-                                                        }
-                                                    >
-                                                        Dismiss
-                                                    </button>
-                                                ) : null}
+                                                <button
+                                                    type="button"
+                                                    className={`${textButtonClass} text-zinc-400 hover:text-zinc-100`}
+                                                    disabled={saving}
+                                                    onClick={() =>
+                                                        onDismissVisitorToken(visitor)
+                                                    }
+                                                >
+                                                    Dismiss
+                                                </button>
+
                                             </>
                                         }
                                         onConfirm={() => onDeleteVisitorToken(visitor)}

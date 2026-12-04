@@ -12,12 +12,13 @@ export interface VisitorData {
     visitorUrl: string;
     expiresAt: string | null;
     usedAt: string | null;
+    name: string | null;
     remarks: string | null;
     type: VisitorType;
     createdAt: string;
 }
 
-export type VisitorSession = Pick<VisitorData, "expiresAt" | "usedAt" | "remarks">
+export type VisitorSession = Pick<VisitorData, "expiresAt" | "usedAt" | "name" | "remarks">
 
 function visitorOf(doc: {
     _id: unknown;
@@ -25,6 +26,7 @@ function visitorOf(doc: {
     visitorUrl: unknown;
     expiresAt: unknown;
     usedAt: unknown;
+    name: unknown;
     remarks: unknown;
     type: unknown;
     createdAt: unknown;
@@ -35,6 +37,7 @@ function visitorOf(doc: {
         visitorUrl: text(doc.visitorUrl),
         expiresAt: stamp(doc.expiresAt),
         usedAt: stamp(doc.usedAt),
+        name: text(doc.name) || null,
         remarks: text(doc.remarks),
         type: isVisitorType(doc.type) ? doc.type : VisitorType.TESTER,
         createdAt: stamp(doc.createdAt),
@@ -45,6 +48,7 @@ export async function generateVisitorTokenUrl(
     origin: string,
     remarks: string | null = null,
     type: VisitorType = VisitorType.TESTER,
+    name: string | null = null,
 ) {
 
     const visitorTokenPlain = generateRandomToken()
@@ -52,6 +56,10 @@ export async function generateVisitorTokenUrl(
 
     try {
         if (!origin) return { error: "Origin is required" }
+        const visitorName = typeof name === "string" ? name.trim() : "";
+        if (!visitorName || visitorName.length > 500) {
+            return { error: "Add a name for this link." };
+        }
         if (type && !isVisitorType(type)) return { error: "Visitor type is invalid" }
         console.log({ generateVisitorTokenUrl: { visitorTokenHashed } })
 
@@ -61,6 +69,7 @@ export async function generateVisitorTokenUrl(
         const visitor = await Visitors.create({
             visitorToken: visitorTokenHashed,
             visitorUrl,
+            name: visitorName,
             remarks,
             type,
         }).then(doc => doc.toObject());
@@ -71,6 +80,7 @@ export async function generateVisitorTokenUrl(
             visitorUrl,
             expiresAt: null,
             usedAt: null,
+            name: visitorName,
             remarks,
             type,
             createdAt: stamp(visitor.createdAt),
@@ -156,13 +166,14 @@ export async function getVisitorSession(): Promise<VisitorSession | null> {
         const visitor = await Visitors.findOne({
             visitorToken: hashToken(visitorToken),
         })
-            .select("expiresAt usedAt remarks")
-            .lean<{ expiresAt?: unknown; usedAt?: unknown; remarks?: unknown } | null>();
+            .select("expiresAt usedAt name remarks")
+            .lean<{ expiresAt?: unknown; usedAt?: unknown; name?: unknown; remarks?: unknown } | null>();
         if (!visitor) return null;
 
         return {
             expiresAt: stamp(visitor.expiresAt),
             usedAt: stamp(visitor.usedAt) || null,
+            name: text(visitor.name) || null,
             remarks: text(visitor.remarks),
         };
     } catch (error) {

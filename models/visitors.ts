@@ -19,6 +19,11 @@ const visitorsSchema = new Schema({
         type: Date,
         default: null
     },
+    name: {
+        type: String,
+        required: false,
+        default: null
+    },
     remarks: {
         type: String,
         required: false,
