@@ -116,7 +116,9 @@ export async function validateVisitorToken(visitorToken: string) {
 
         const usedAt = new Date().toISOString();
         const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 3).toISOString();
-        await Visitors.updateOne({ visitorToken: visitorTokenHashed }, { $set: { usedAt, expiresAt } });
+        if (!visitorData?.usedAt || !visitorData?.expiresAt) {
+            await Visitors.updateOne({ visitorToken: visitorTokenHashed }, { $set: { usedAt, expiresAt } });
+        }
 
         // Cookie must be set on the Route Handler's NextResponse, not here.
         await refreshVisitorData();
